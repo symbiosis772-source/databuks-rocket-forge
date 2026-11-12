@@ -1,8 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Compass, ShieldCheck } from "lucide-react";
-import workstationWebp from "@/assets/tech-workstation-hero.webp";
-import workstationJpg from "@/assets/tech-workstation-hero.jpg";
+import { HeroSoftwareSystemAnimation } from "@/components/animations/HeroSoftwareSystemAnimation";
 
 export const HomeHero: React.FC = () => {
   return (
@@ -14,7 +13,7 @@ export const HomeHero: React.FC = () => {
       />
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Headline and Value Proposition */}
           <div className="lg:col-span-6 space-y-6 md:space-y-7 animate-in fade-in slide-in-from-bottom-3 duration-500">
             {/* Eyebrow Label */}
@@ -33,7 +32,7 @@ export const HomeHero: React.FC = () => {
               </span>
             </h1>
 
-            {/* Supporting Copy */}
+            {/* Supporting Copy addressing businesses worldwide */}
             <p className="text-base sm:text-lg md:text-[18px] text-[#555555] dark:text-[#B5B5B5] leading-[1.65] max-w-xl">
               DataBuks builds websites, custom applications and AI-powered workflows for businesses and founders worldwide.
             </p>
@@ -69,22 +68,9 @@ export const HomeHero: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Authentic Modern Workstation Photograph */}
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl lg:rounded-3xl overflow-hidden border border-[#DADADA] dark:border-[#303030] shadow-card bg-[#F1F1F1] dark:bg-[#171717] relative group">
-              <picture>
-                <source srcSet={workstationWebp} type="image/webp" />
-                <img
-                  src={workstationJpg}
-                  alt="Modern software development workstation with high-resolution code editor and ambient blue backlighting"
-                  className="w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  width="1200"
-                  height="896"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </picture>
-            </div>
+          {/* Right Column: Modern Animated Software-System Illustration */}
+          <div className="lg:col-span-6 w-full">
+            <HeroSoftwareSystemAnimation />
           </div>
         </div>
       </div>

@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { siteConfig } from "@/config/siteConfig";
-import techVoiceMic from "@/assets/tech-voice-mic.webp";
+import SalesAgentProductAnimation from "@/components/animations/SalesAgentProductAnimation";
+import VoiceAgentProductAnimation from "@/components/animations/VoiceAgentProductAnimation";
 import {
   ArrowRight,
   ExternalLink,
@@ -115,65 +116,9 @@ export const Products: React.FC = () => {
                 </div>
               </div>
 
-              {/* Visual: Lead Flow with Connected Nodes */}
-              <div className="lg:col-span-6">
-                <div className="rounded-2xl border border-[#DADADA] dark:border-[#303030] bg-[#FFFFFF] dark:bg-[#171717] p-6 sm:p-8 shadow-card space-y-5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#DADADA] dark:border-[#303030]">
-                    <div className="flex items-center gap-2">
-                      <Bot className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                      <span className="text-xs font-bold text-[#111111] dark:text-[#F5F5F5]">Lead Flow Topology</span>
-                    </div>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F1F1F1] dark:bg-[#111111] text-[#555555] dark:text-[#B5B5B5] border border-[#DADADA] dark:border-[#303030]">
-                      Concept preview
-                    </span>
-                  </div>
-
-                  {/* Connected Node Architecture Diagram */}
-                  <div className="bg-[#FAFAFA] dark:bg-[#090909] rounded-xl p-5 sm:p-6 text-[#111111] dark:text-[#F5F5F5] space-y-4 relative overflow-hidden border border-[#DADADA] dark:border-[#303030]">
-                    {/* Decorative subtle node lines */}
-                    <svg className="absolute inset-0 w-full h-full opacity-20 dark:opacity-30 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                      <line x1="15%" y1="20%" x2="50%" y2="50%" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
-                      <line x1="50%" y1="50%" x2="85%" y2="20%" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
-                      <line x1="50%" y1="50%" x2="50%" y2="85%" stroke="currentColor" strokeWidth="1.5" />
-                    </svg>
-
-                    {/* Nodes */}
-                    <div className="relative z-10 space-y-3">
-                      {/* Node 1: Inbound Visitor */}
-                      <div className="p-3 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] flex items-center justify-between shadow-xs">
-                        <div className="flex items-center gap-3">
-                          <div className="w-2.5 h-2.5 rounded-full bg-[#111111] dark:bg-[#F5F5F5] animate-pulse" />
-                          <span className="text-xs font-medium text-[#111111] dark:text-[#F5F5F5]">Inbound Visitor Session</span>
-                        </div>
-                        <span className="text-[10px] font-mono text-[#555555] dark:text-[#B5B5B5]">Intent: B2B Quote</span>
-                      </div>
-
-                      {/* Node 2: Autonomous Agent Analysis */}
-                      <div className="p-3.5 rounded-lg bg-[#F1F1F1] dark:bg-[#111111] border border-[#111111] dark:border-[#F5F5F5] space-y-1.5 shadow-sm">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#111111] dark:text-[#F5F5F5]">Contextual Dialogue Agent</span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#111111] text-white dark:bg-[#F5F5F5] dark:text-[#090909]">Active</span>
-                        </div>
-                        <p className="text-[11px] text-[#555555] dark:text-[#B5B5B5] leading-snug">
-                          Verifies product specifications, confirms delivery city, and scores purchase readiness.
-                        </p>
-                      </div>
-
-                      {/* Node 3: Structured Lead Routing */}
-                      <div className="p-3 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] flex items-center justify-between shadow-xs">
-                        <div className="flex items-center gap-2">
-                          <Workflow className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
-                          <span className="text-xs font-medium text-[#111111] dark:text-[#F5F5F5]">Verified Lead Handover</span>
-                        </div>
-                        <span className="text-[10px] font-mono font-medium text-[#111111] dark:text-[#F5F5F5]">WhatsApp Alert Dispatched</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-[#555555] dark:text-[#B5B5B5] text-center pt-1">
-                    Concept preview illustrating planned multi-stage qualification and routing architecture.
-                  </p>
-                </div>
+              {/* Visual: Animated Lead Flow with Connected Nodes */}
+              <div className="lg:col-span-6 w-full">
+                <SalesAgentProductAnimation />
               </div>
             </div>
           </div>
@@ -183,85 +128,9 @@ export const Products: React.FC = () => {
         <section id="voice-agent" className="py-16 md:py-24 border-b border-[#DADADA] dark:border-[#303030] bg-[#F1F1F1] dark:bg-[#111111] transition-colors duration-200">
           <div className="max-w-[1240px] mx-auto px-5 md:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Visual: Studio Microphone + Waveform */}
-              <div className="lg:col-span-6 order-2 lg:order-1">
-                <div className="rounded-2xl border border-[#DADADA] dark:border-[#303030] bg-[#FFFFFF] dark:bg-[#171717] p-6 sm:p-8 shadow-card space-y-5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#DADADA] dark:border-[#303030]">
-                    <div className="flex items-center gap-2">
-                      <Mic className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                      <span className="text-xs font-bold text-[#111111] dark:text-[#F5F5F5]">Voice Interface Architecture</span>
-                    </div>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F1F1F1] dark:bg-[#090909] text-[#555555] dark:text-[#B5B5B5] border border-[#DADADA] dark:border-[#303030]">
-                      Concept preview
-                    </span>
-                  </div>
-
-                  {/* Studio Audio Hardware Photograph */}
-                  <div className="relative rounded-xl overflow-hidden border border-[#DADADA] dark:border-[#303030] aspect-[16/9] bg-[#090909]">
-                    <img
-                      src={techVoiceMic}
-                      alt="Professional studio broadcast microphone setup representing high-fidelity voice processing"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                      <span className="text-xs font-mono text-white bg-black/70 px-2 py-0.5 rounded backdrop-blur-sm border border-white/20">
-                        High-Fidelity Audio Telephony
-                      </span>
-                      <span className="text-[10px] font-mono text-gray-200">
-                        Ultra-low latency
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Waveform & Conversational Node Frame */}
-                  <div className="bg-[#FAFAFA] dark:bg-[#090909] rounded-xl p-4 sm:p-5 text-[#111111] dark:text-[#F5F5F5] space-y-3 border border-[#DADADA] dark:border-[#303030]">
-                    {/* Visual Luminous Waveform in Monochrome */}
-                    <div className="h-12 flex items-center justify-center gap-1.5 px-4 bg-[#F1F1F1] dark:bg-[#111111] rounded-lg border border-[#DADADA] dark:border-[#303030]">
-                      {[18, 32, 45, 28, 55, 38, 62, 48, 30, 52, 60, 42, 26, 36, 20].map((h, i) => (
-                        <div
-                          key={i}
-                          className="w-1.5 rounded-full transition-all duration-300 bg-[#111111] dark:bg-[#F5F5F5]"
-                          style={{
-                            height: `${h}%`,
-                            opacity: (i % 2 === 0 ? 0.9 : 0.4) + (i % 3 === 0 ? 0.1 : 0),
-                          }}
-                        />
-                      ))}
-                    </div>
-
-                    {/* Dialogue Steps */}
-                    <div className="space-y-2 pt-1">
-                      <div className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] flex items-center justify-between text-xs shadow-xs">
-                        <div className="flex items-center gap-2">
-                          <Radio className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
-                          <span className="text-[#111111] dark:text-[#F5F5F5]">Caller: "Need appointment for dental checkup"</span>
-                        </div>
-                        <span className="text-[10px] font-mono text-[#555555] dark:text-[#B5B5B5]">Speech-to-Text</span>
-                      </div>
-
-                      <div className="p-2.5 rounded-lg bg-[#F1F1F1] dark:bg-[#111111] border border-[#111111] dark:border-[#F5F5F5] space-y-1 text-xs">
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold text-[#111111] dark:text-[#F5F5F5]">Voice Assistant Response</span>
-                          <span className="text-[10px] text-[#555555] dark:text-[#B5B5B5] font-mono">Natural conversational tone</span>
-                        </div>
-                        <p className="text-[11px] text-[#555555] dark:text-[#B5B5B5]">
-                          "We have openings this Thursday at 2:30 PM. Would that suit your schedule?"
-                        </p>
-                      </div>
-
-                      <div className="p-2 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] flex items-center justify-between text-[11px] shadow-xs">
-                        <span className="text-[#555555] dark:text-[#B5B5B5]">Action: Calendar Slot Reserved</span>
-                        <span className="text-[#111111] dark:text-[#F5F5F5] font-mono">SMS Confirmation Sent</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-[#555555] dark:text-[#B5B5B5] text-center pt-1">
-                    Concept preview of conversational telephony flow and automated appointment reservation.
-                  </p>
-                </div>
+              {/* Visual: Voice Agent Animated Waveform & Dialogue Flow */}
+              <div className="lg:col-span-6 order-2 lg:order-1 w-full">
+                <VoiceAgentProductAnimation />
               </div>
 
               {/* Product Info */}

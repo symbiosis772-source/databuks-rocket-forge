@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { aiSolutionsData, AiSolution, SolutionCategory } from "@/data/aiSolutionsData";
 import { SolutionDetailModal } from "@/components/ai/SolutionDetailModal";
+import { AiArchitectureDiagrams } from "@/components/animations/AiArchitectureDiagrams";
 import { siteConfig } from "@/config/siteConfig";
 
 export const AiSolutions: React.FC = () => {
@@ -136,75 +137,9 @@ export const AiSolutions: React.FC = () => {
               </div>
             </div>
 
-            {/* Architecture Diagram: Readable and Responsive */}
-            <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] mb-5 text-center sm:text-left">
-                System Workflow Architecture
-              </div>
-
-              {/* Desktop Horizontal Flow / Mobile Vertical Flow */}
-              <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-                {/* Node 1: Business knowledge + Connected tools */}
-                <div className="w-full lg:w-1/3 p-4 sm:p-5 rounded-xl bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-center space-y-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-                    Source Layer
-                  </span>
-                  <div className="text-sm sm:text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                    Business Knowledge + Connected Tools
-                  </div>
-                  <div className="text-xs text-[#555555] dark:text-[#B5B5B5]">
-                    Drive, Notion, CRM, SQL, APIs
-                  </div>
-                </div>
-
-                {/* Connector Arrow */}
-                <div className="flex items-center justify-center shrink-0">
-                  <div className="hidden lg:flex items-center gap-1 text-[#555555] dark:text-[#B5B5B5]">
-                    <div className="w-6 h-0.5 bg-[#DADADA] dark:bg-[#303030]" />
-                    <ArrowRight className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                  </div>
-                  <div className="lg:hidden text-[#111111] dark:text-[#F5F5F5]">
-                    <ArrowDown className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* Node 2: AI Workflow */}
-                <div className="w-full lg:w-1/3 p-4 sm:p-5 rounded-xl bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-center space-y-1 relative">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-                    Execution Layer
-                  </span>
-                  <div className="text-sm sm:text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                    AI Workflow & Reasoning
-                  </div>
-                  <div className="text-xs text-[#555555] dark:text-[#B5B5B5]">
-                    Vector retrieval, guardrails, role boundaries
-                  </div>
-                </div>
-
-                {/* Connector Arrow */}
-                <div className="flex items-center justify-center shrink-0">
-                  <div className="hidden lg:flex items-center gap-1 text-[#555555] dark:text-[#B5B5B5]">
-                    <div className="w-6 h-0.5 bg-[#DADADA] dark:bg-[#303030]" />
-                    <ArrowRight className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                  </div>
-                  <div className="lg:hidden text-[#111111] dark:text-[#F5F5F5]">
-                    <ArrowDown className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* Node 3: Answer, Action or Human Review */}
-                <div className="w-full lg:w-1/3 p-4 sm:p-5 rounded-xl bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-center space-y-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-                    Outcome Layer
-                  </span>
-                  <div className="text-sm sm:text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                    Answer, Action or Human Review
-                  </div>
-                  <div className="text-xs text-[#555555] dark:text-[#B5B5B5]">
-                    Cited response, ticket triage, staff escalation
-                  </div>
-                </div>
-              </div>
+            {/* Interactive Animated Architecture Diagrams */}
+            <div className="mt-12">
+              <AiArchitectureDiagrams />
             </div>
           </div>
         </section>
@@ -568,3 +503,4 @@ export const AiSolutions: React.FC = () => {
 };
 
 export default AiSolutions;
+

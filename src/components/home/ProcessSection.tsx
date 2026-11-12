@@ -1,7 +1,6 @@
 import React from "react";
 import { Clock } from "lucide-react";
-import procWebp from "@/assets/tech-processor-circuits.webp";
-import procJpg from "@/assets/tech-processor-circuits.jpg";
+import ProcessTimelineAnimation from "@/components/animations/ProcessTimelineAnimation";
 
 export const ProcessSection: React.FC = () => {
   const steps = [
@@ -30,7 +29,7 @@ export const ProcessSection: React.FC = () => {
   return (
     <section id="process" className="bg-[#F1F1F1] dark:bg-[#111111] py-16 md:py-24 border-b border-[#DADADA] dark:border-[#303030] scroll-mt-24 transition-colors duration-200">
       <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-        {/* Section Header & Supporting Technology Photo */}
+        {/* Section Header & Animated Delivery Pipeline Visual */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-14 md:mb-16">
           <div className="lg:col-span-6 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
@@ -44,21 +43,9 @@ export const ProcessSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Supporting Technology Photo: High-Performance Architecture */}
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl lg:rounded-3xl overflow-hidden border border-[#DADADA] dark:border-[#303030] shadow-subtle bg-[#FFFFFF] dark:bg-[#171717]">
-              <picture>
-                <source srcSet={procWebp} type="image/webp" />
-                <img
-                  src={procJpg}
-                  alt="High-performance processor silicon and precision circuit architecture representing robust software engineering"
-                  className="w-full aspect-[16/10] sm:aspect-[16/9] object-cover object-center"
-                  width="1376"
-                  height="768"
-                  loading="lazy"
-                />
-              </picture>
-            </div>
+          {/* Animated Delivery Process Illustration */}
+          <div className="lg:col-span-6 w-full">
+            <ProcessTimelineAnimation />
           </div>
         </div>
 

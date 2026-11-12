@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { siteConfig } from "@/config/siteConfig";
+import ContactConnectionAnimation from "@/components/animations/ContactConnectionAnimation";
 import {
   Send,
   MessageSquare,
@@ -124,7 +125,7 @@ export const Contact: React.FC = () => {
         <title>Let’s Understand Your Project — Contact DataBuks Nagpur</title>
         <meta
           name="description"
-          content="Discuss your website, custom software application, or business automation project with DataBuks. Direct developer consultation in English and Hindi. Based in Nagpur, India. Working worldwide."
+          content="Discuss your website, custom software application, or business automation project with DataBuks. Direct developer consultation in English and Hindi. Based in Nagpur, India."
         />
         <link rel="canonical" href="https://databuks.org/contact" />
       </Helmet>
@@ -320,6 +321,8 @@ export const Contact: React.FC = () => {
 
               {/* Right Column: Direct Contact & WhatsApp Alternatives */}
               <div className="lg:col-span-5 space-y-6">
+                <ContactConnectionAnimation />
+
                 {/* Fast WhatsApp Box */}
                 <div className="bg-[#F1F1F1] dark:bg-[#111111] rounded-2xl p-6 sm:p-7 border border-[#DADADA] dark:border-[#303030] space-y-4 shadow-subtle">
                   <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] text-[#111111] dark:text-[#F5F5F5] flex items-center justify-center shadow-xs">

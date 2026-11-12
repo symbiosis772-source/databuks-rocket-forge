@@ -1,16 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  Globe,
-  Layers,
-  Workflow,
-  Cpu,
-  CheckCircle2,
-  Laptop,
-  Database,
-  UserCheck,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import WebsiteDevelopmentAnimation from "@/components/animations/WebsiteDevelopmentAnimation";
+import AppSoftwareAnimation from "@/components/animations/AppSoftwareAnimation";
+import AutomationWorkflowAnimation from "@/components/animations/AutomationWorkflowAnimation";
+import AiRagAssistantAnimation from "@/components/animations/AiRagAssistantAnimation";
 
 export const HomeServices: React.FC = () => {
   const services = [
@@ -24,40 +18,7 @@ export const HomeServices: React.FC = () => {
         "Business websites and digital catalogues",
         "Online stores and enquiry landing pages",
       ],
-      renderVisual: () => (
-        <div className="p-3.5 rounded-xl bg-[#FAFAFA] dark:bg-[#090909] border border-[#DADADA] dark:border-[#303030] space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#555555] dark:text-[#B5B5B5]">
-            <span className="flex items-center gap-1.5 font-semibold text-[#111111] dark:text-[#F5F5F5]">
-              <Laptop className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
-              Responsive Web Layout
-            </span>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-medium">Mobile-Ready</span>
-          </div>
-          <div className="flex items-end gap-3 pt-1">
-            <div className="flex-1 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] p-2 space-y-1.5 shadow-subtle">
-              <div className="flex items-center gap-1 pb-1 border-b border-[#DADADA] dark:border-[#303030]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DADADA] dark:bg-[#303030]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DADADA] dark:bg-[#303030]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DADADA] dark:bg-[#303030]" />
-                <div className="h-2 w-16 bg-[#F1F1F1] dark:bg-[#111111] rounded ml-1" />
-              </div>
-              <div className="h-6 rounded bg-[#F1F1F1] dark:bg-[#111111] flex items-center px-1.5 justify-between">
-                <div className="h-2 w-12 bg-[#DADADA] dark:bg-[#303030] rounded" />
-                <div className="h-3.5 px-2 bg-[#111111] text-white dark:bg-[#F5F5F5] dark:text-[#090909] rounded text-[8px] flex items-center justify-center font-bold">Enquire</div>
-              </div>
-              <div className="grid grid-cols-2 gap-1">
-                <div className="h-5 rounded bg-[#F1F1F1] dark:bg-[#111111]" />
-                <div className="h-5 rounded bg-[#F1F1F1] dark:bg-[#111111]" />
-              </div>
-            </div>
-            <div className="w-14 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] p-1.5 space-y-1 shadow-subtle">
-              <div className="w-4 h-1 bg-[#DADADA] dark:bg-[#303030] rounded-full mx-auto" />
-              <div className="h-4 rounded bg-[#F1F1F1] dark:bg-[#111111]" />
-              <div className="h-3 rounded bg-[#111111]/20 dark:bg-[#F5F5F5]/20" />
-            </div>
-          </div>
-        </div>
-      ),
+      renderVisual: () => <WebsiteDevelopmentAnimation />,
     },
     {
       number: "02",
@@ -69,37 +30,7 @@ export const HomeServices: React.FC = () => {
         "Booking tools and customer self-service portals",
         "Operational dashboards and distributor portals",
       ],
-      renderVisual: () => (
-        <div className="p-3.5 rounded-xl bg-[#FAFAFA] dark:bg-[#090909] border border-[#DADADA] dark:border-[#303030] space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#555555] dark:text-[#B5B5B5]">
-            <span className="flex items-center gap-1.5 font-semibold text-[#111111] dark:text-[#F5F5F5]">
-              <Layers className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
-              Dashboard & Role Interface
-            </span>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-medium">Task-Oriented</span>
-          </div>
-          <div className="rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] p-2 space-y-1.5 shadow-subtle">
-            <div className="flex items-center justify-between pb-1 border-b border-[#DADADA] dark:border-[#303030] text-[9px] text-[#555555] dark:text-[#B5B5B5]">
-              <span className="font-semibold text-[#111111] dark:text-[#F5F5F5]">Orders & Operations</span>
-              <span className="px-1.5 py-0.2 rounded bg-[#F1F1F1] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] border border-[#DADADA] dark:border-[#303030]">Admin View</span>
-            </div>
-            <div className="grid grid-cols-3 gap-1">
-              <div className="p-1 rounded bg-[#F1F1F1] dark:bg-[#111111] text-[9px]">
-                <div className="text-[#555555] dark:text-[#B5B5B5]">Active</div>
-                <div className="font-bold text-[#111111] dark:text-[#F5F5F5]">24 Tasks</div>
-              </div>
-              <div className="p-1 rounded bg-[#F1F1F1] dark:bg-[#111111] text-[9px]">
-                <div className="text-[#555555] dark:text-[#B5B5B5]">Dispatched</div>
-                <div className="font-bold text-[#111111] dark:text-[#F5F5F5]">18 Orders</div>
-              </div>
-              <div className="p-1 rounded bg-[#F1F1F1] dark:bg-[#111111] text-[9px]">
-                <div className="text-[#555555] dark:text-[#B5B5B5]">Staff</div>
-                <div className="font-bold text-[#111111] dark:text-[#F5F5F5]">6 Online</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ),
+      renderVisual: () => <AppSoftwareAnimation />,
     },
     {
       number: "03",
@@ -111,33 +42,7 @@ export const HomeServices: React.FC = () => {
         "Enquiry routing and instant WhatsApp alerts",
         "CRM updates, invoice sync and recurring reports",
       ],
-      renderVisual: () => (
-        <div className="p-3.5 rounded-xl bg-[#FAFAFA] dark:bg-[#090909] border border-[#DADADA] dark:border-[#303030] space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#555555] dark:text-[#B5B5B5]">
-            <span className="flex items-center gap-1.5 font-semibold text-[#111111] dark:text-[#F5F5F5]">
-              <Workflow className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
-              Connected Workflow
-            </span>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-medium">Zero Manual Entry</span>
-          </div>
-          <div className="flex items-center justify-between gap-1.5 pt-1 text-center text-[9px]">
-            <div className="flex-1 p-1.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-subtle">
-              <span className="font-bold text-[#111111] dark:text-[#F5F5F5] block">Web Form</span>
-              <span className="text-[#555555] dark:text-[#B5B5B5] text-[8px]">New Lead</span>
-            </div>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-bold">→</span>
-            <div className="flex-1 p-1.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#111111]/30 dark:border-[#F5F5F5]/30 shadow-subtle">
-              <span className="font-bold text-[#111111] dark:text-[#F5F5F5] block">Sync Node</span>
-              <span className="text-[#555555] dark:text-[#B5B5B5] text-[8px]">WhatsApp & Sheets</span>
-            </div>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-bold">→</span>
-            <div className="flex-1 p-1.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-subtle">
-              <span className="font-bold text-[#111111] dark:text-[#F5F5F5] block">Sales Rep</span>
-              <span className="text-[#555555] dark:text-[#B5B5B5] text-[8px]">Notification</span>
-            </div>
-          </div>
-        </div>
-      ),
+      renderVisual: () => <AutomationWorkflowAnimation />,
     },
     {
       number: "04",
@@ -149,36 +54,7 @@ export const HomeServices: React.FC = () => {
         "Knowledge search across company manuals and catalogues",
         "Enquiry assistance with direct handover to human staff",
       ],
-      renderVisual: () => (
-        <div className="p-3.5 rounded-xl bg-[#FAFAFA] dark:bg-[#090909] border border-[#DADADA] dark:border-[#303030] space-y-2">
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#555555] dark:text-[#B5B5B5]">
-            <span className="flex items-center gap-1.5 font-semibold text-[#111111] dark:text-[#F5F5F5]">
-              <Cpu className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
-              Knowledge & Human Handover
-            </span>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-medium">Reliable Oversight</span>
-          </div>
-          <div className="flex items-center justify-between gap-1.5 pt-1 text-center text-[9px]">
-            <div className="flex-1 p-1.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-subtle flex flex-col items-center">
-              <Database className="w-3 h-3 text-[#555555] dark:text-[#B5B5B5] mb-0.5" />
-              <span className="font-bold text-[#111111] dark:text-[#F5F5F5]">Knowledge</span>
-              <span className="text-[#555555] dark:text-[#B5B5B5] text-[8px]">Catalog / Docs</span>
-            </div>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-bold">→</span>
-            <div className="flex-1 p-1.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#111111]/30 dark:border-[#F5F5F5]/30 shadow-subtle flex flex-col items-center">
-              <Cpu className="w-3 h-3 text-[#111111] dark:text-[#F5F5F5] mb-0.5" />
-              <span className="font-bold text-[#111111] dark:text-[#F5F5F5]">Assistant</span>
-              <span className="text-[#555555] dark:text-[#B5B5B5] text-[8px]">Guided Answer</span>
-            </div>
-            <span className="text-[#111111] dark:text-[#F5F5F5] font-bold">→</span>
-            <div className="flex-1 p-1.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-subtle flex flex-col items-center">
-              <UserCheck className="w-3 h-3 text-[#111111] dark:text-[#F5F5F5] mb-0.5" />
-              <span className="font-bold text-[#111111] dark:text-[#F5F5F5]">Team Member</span>
-              <span className="text-[#555555] dark:text-[#B5B5B5] text-[8px]">Human Review</span>
-            </div>
-          </div>
-        </div>
-      ),
+      renderVisual: () => <AiRagAssistantAnimation />,
     },
   ];
 
@@ -257,7 +133,7 @@ export const HomeServices: React.FC = () => {
                   </ul>
                 </div>
 
-                {/* Small Illustrative Visual */}
+                {/* Coordinated Animated Service Visual */}
                 <div className="pt-2">
                   {item.renderVisual()}
                 </div>
