@@ -1,4 +1,4 @@
-﻿import React from "react";
+﻿import React, { useState } from "react";
 import {
   WebsiteServiceIllustration,
   AppServiceIllustration,
@@ -11,6 +11,8 @@ interface ServiceExplanatoryVisualProps {
 }
 
 export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> = ({ slug }) => {
+  const [appState, setAppState] = useState<"portal" | "dashboard">("portal");
+
   const details: Record<
     string,
     {
@@ -40,7 +42,7 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
         "Dedicated views for daily operations",
         "Consistent sync across web and mobile",
       ],
-      renderIllustration: () => <AppServiceIllustration />,
+      renderIllustration: () => <AppServiceIllustration appViewMode={appState} />,
     },
     "business-automation": {
       label: "Illustrative automation flow",
@@ -69,14 +71,47 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
   const active = details[slug] || details["website-development"];
 
   return (
-    <div className="rounded-2xl border border-[#DFCBC5] dark:border-[#65404D] bg-[#FFFAF6] dark:bg-[#2C1721] p-5 sm:p-7 shadow-card space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DFCBC5] dark:border-[#65404D]">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#74243D] dark:text-[#EFBAC6]">
+    <div className="rounded-2xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#12221E] p-5 sm:p-7 shadow-card space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#D7DFD8] dark:border-[#2F4940]">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA]">
           {active.label}
         </span>
-        <span className="text-xs text-[#665057] dark:text-[#D3B9BF]">
-          Concept preview
-        </span>
+
+        {slug === "app-software-development" ? (
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs text-[#52605B] dark:text-[#B1C7BE]">
+              Concept preview
+            </span>
+            <div className="inline-flex items-center gap-1.5" role="tablist" aria-label="Application state preview">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={appState === "portal"}
+                aria-label="Primary portal state"
+                onClick={() => setAppState("portal")}
+                className={`w-2.5 h-2.5 rounded-full transition-colors duration-200 focus-ring ${appState === "portal"
+                    ? "bg-[#146B58] dark:bg-[#B3F5DA]"
+                    : "bg-[#D7DFD8] dark:bg-[#2F4940]"
+                  }`}
+              />
+              <button
+                type="button"
+                role="tab"
+                aria-selected={appState === "dashboard"}
+                aria-label="Operational dashboard state"
+                onClick={() => setAppState("dashboard")}
+                className={`w-2.5 h-2.5 rounded-full transition-colors duration-200 focus-ring ${appState === "dashboard"
+                    ? "bg-[#146B58] dark:bg-[#B3F5DA]"
+                    : "bg-[#D7DFD8] dark:bg-[#2F4940]"
+                  }`}
+              />
+            </div>
+          </div>
+        ) : (
+          <span className="text-xs text-[#52605B] dark:text-[#B1C7BE]">
+            Concept preview
+          </span>
+        )}
       </div>
 
       {active.renderIllustration()}
@@ -85,9 +120,9 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
         {active.steps.map((stepText, idx) => (
           <div
             key={stepText}
-            className="p-3.5 rounded-xl bg-[#F8EDE4] dark:bg-[#24141C] border border-[#DFCBC5] dark:border-[#65404D] flex items-center gap-3 text-xs sm:text-sm font-medium text-[#2B191F] dark:text-[#FFF1E8]"
+            className="p-3.5 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0B1513] dark:text-[#F5F2E9]"
           >
-            <span className="w-6 h-6 rounded-lg bg-[#74243D]/10 dark:bg-[#EFBAC6]/20 text-[#74243D] dark:text-[#FFF1E8] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-lg bg-[#146B58]/10 dark:bg-[#B3F5DA]/20 text-[#146B58] dark:text-[#B3F5DA] font-mono text-xs font-bold flex items-center justify-center shrink-0">
               {idx + 1}
             </span>
             <span>{stepText}</span>
@@ -95,7 +130,7 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
         ))}
       </div>
 
-      <p className="text-xs sm:text-sm text-[#665057] dark:text-[#D3B9BF]">
+      <p className="text-xs sm:text-sm text-[#52605B] dark:text-[#B1C7BE]">
         {active.caption}
       </p>
     </div>

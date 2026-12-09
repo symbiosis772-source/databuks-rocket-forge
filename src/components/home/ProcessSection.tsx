@@ -33,17 +33,17 @@ export const ProcessSection: React.FC = () => {
   return (
     <section
       id="process"
-      className="bg-[#F8EDE4] dark:bg-[#1C1117] py-16 md:py-24 border-b border-[#DFCBC5] dark:border-[#65404D] scroll-mt-24 transition-colors duration-200"
+      className="bg-[#FFFEFA] dark:bg-[#12221E] py-16 md:py-24 border-b border-[#D7DFD8] dark:border-[#2F4940] scroll-mt-24 transition-colors duration-200"
     >
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-6 md:px-8">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
         <RevealGroup className="max-w-2xl space-y-3 mb-12">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#74243D] dark:text-[#EFBAC6] block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block">
             Delivery Process
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#2B191F] dark:text-[#FFF1E8]">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9]">
             Understand → Plan → Build → Launch
           </h2>
-          <p className="text-base sm:text-[17px] text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
+          <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
             A straightforward four-stage workflow from initial scoping to production handover.
           </p>
         </RevealGroup>
@@ -52,27 +52,27 @@ export const ProcessSection: React.FC = () => {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="p-6 rounded-2xl bg-[#FFFAF6] dark:bg-[#2C1721] border border-[#DFCBC5] dark:border-[#65404D] shadow-subtle space-y-3"
+              className="p-6 rounded-2xl bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] space-y-3"
             >
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F8EDE4] dark:bg-[#1C1117] border border-[#DFCBC5] dark:border-[#65404D] text-xs font-mono font-bold text-[#74243D] dark:text-[#EFBAC6]">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#FFFEFA] dark:bg-[#12221E] border border-[#D7DFD8] dark:border-[#2F4940] text-xs font-mono font-bold text-[#146B58] dark:text-[#B3F5DA]">
                 {step.number}
               </span>
 
-              <h3 className="text-lg sm:text-xl font-bold text-[#2B191F] dark:text-[#FFF1E8]">
+              <h3 className="text-lg sm:text-xl font-bold text-[#0B1513] dark:text-[#F5F2E9]">
                 {step.title}
               </h3>
 
-              <p className="text-sm sm:text-[15px] text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
                 {step.explanation}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 p-4 rounded-xl bg-[#FFFAF6] dark:bg-[#2C1721] border border-[#DFCBC5] dark:border-[#65404D] flex items-start gap-3 max-w-3xl">
-          <Clock className="w-5 h-5 text-[#74243D] dark:text-[#EFBAC6] shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
-            <strong className="text-[#2B191F] dark:text-[#FFF1E8]">Delivery Note:</strong> Exact timing depends on project scope, review turnaround and third-party account approvals.
+        <div className="mt-10 p-4 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] flex items-start gap-3 max-w-3xl">
+          <Clock className="w-5 h-5 text-[#146B58] dark:text-[#B3F5DA] shrink-0 mt-0.5" />
+          <p className="text-xs sm:text-sm text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
+            <strong className="text-[#0B1513] dark:text-[#F5F2E9]">Delivery Note:</strong> Exact timing depends on project scope, review turnaround and third-party account approvals.
           </p>
         </div>
       </div>

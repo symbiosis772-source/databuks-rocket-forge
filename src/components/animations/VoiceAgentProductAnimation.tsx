@@ -13,23 +13,23 @@ export const VoiceAgentProductAnimation: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="rounded-2xl border border-[#DFCBC5] dark:border-[#65404D] bg-[#FFFAF6] dark:bg-[#2C1721] p-5 sm:p-6 shadow-card space-y-4 transition-colors duration-200"
+      className="rounded-2xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#12221E] p-5 sm:p-6 shadow-card space-y-4 transition-colors duration-200"
     >
-      <div className="flex items-center justify-between pb-3 border-b border-[#DFCBC5] dark:border-[#65404D]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#D7DFD8] dark:border-[#2F4940]">
         <div className="flex items-center gap-2">
-          <Mic className="w-4 h-4 text-[#74243D] dark:text-[#EFBAC6]" />
-          <span className="text-xs font-bold text-[#2B191F] dark:text-[#FFF1E8]">
+          <Mic className="w-4 h-4 text-[#146B58] dark:text-[#B3F5DA]" />
+          <span className="text-xs font-bold text-[#0B1513] dark:text-[#F5F2E9]">
             Customizable Voice Conversation Flow
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F2E2D6] dark:bg-[#24141C] text-[#74243D] dark:text-[#FFF1E8] border border-[#DFCBC5] dark:border-[#65404D]">
+          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EDE9DE] dark:bg-[#0E1B18] text-[#146B58] dark:text-[#F5F2E9] border border-[#D7DFD8] dark:border-[#2F4940]">
             Concept preview
           </span>
           <button
             type="button"
             onClick={replay}
-            className="p-1.5 rounded-lg text-[#665057] dark:text-[#D3B9BF] hover:text-[#74243D] dark:hover:text-[#FFF1E8] hover:bg-[#F2E2D6] dark:hover:bg-[#24141C] transition-colors focus-ring"
+            className="p-1.5 rounded-lg text-[#52605B] dark:text-[#B1C7BE] hover:text-[#146B58] dark:hover:text-[#F5F2E9] hover:bg-[#EDE9DE] dark:hover:bg-[#0E1B18] transition-colors focus-ring"
             title="Replay conversation"
             aria-label="Replay Voice Agent preview"
           >
@@ -39,11 +39,11 @@ export const VoiceAgentProductAnimation: React.FC = () => {
       </div>
 
       {/* Warm Beige & Maroon Stage */}
-      <div className="relative bg-[#F2E2D6]/70 dark:bg-[#24141C] rounded-xl p-4 sm:p-5 border border-[#DFCBC5] dark:border-[#65404D] space-y-4 overflow-hidden">
+      <div className="relative bg-[#EDE9DE]/70 dark:bg-[#0E1B18] rounded-xl p-4 sm:p-5 border border-[#D7DFD8] dark:border-[#2F4940] space-y-4 overflow-hidden">
         {/* Waveform Visualization */}
-        <div className="p-4 rounded-xl bg-[#FFFAF6] dark:bg-[#2C1721] border border-[#DFCBC5] dark:border-[#65404D] flex flex-col items-center justify-center space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#665057] dark:text-[#D3B9BF]">
-            <Volume2 className="w-3.5 h-3.5 text-[#74243D] dark:text-[#EFBAC6]" />
+        <div className="p-4 rounded-xl bg-[#FFFEFA] dark:bg-[#12221E] border border-[#D7DFD8] dark:border-[#2F4940] flex flex-col items-center justify-center space-y-2.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#52605B] dark:text-[#B1C7BE]">
+            <Volume2 className="w-3.5 h-3.5 text-[#146B58] dark:text-[#B3F5DA]" />
             <span>
               {waveActive ? "Sample voice interaction active" : "Conversation completed"}
             </span>
@@ -69,8 +69,8 @@ export const VoiceAgentProductAnimation: React.FC = () => {
                 }}
                 className={`w-1.5 rounded-full ${
                   idx % 2 === 0
-                    ? "bg-[#74243D] dark:bg-[#FFF1E8]"
-                    : "bg-[#C87D55] dark:bg-[#EFBAC6]"
+                    ? "bg-[#146B58] dark:bg-[#F5F2E9]"
+                    : "bg-[#146B58] dark:bg-[#B3F5DA]"
                 }`}
                 style={{
                   height: prefersReducedMotion ? Math.max(10, Math.round(height * 0.42)) : undefined,
@@ -86,12 +86,12 @@ export const VoiceAgentProductAnimation: React.FC = () => {
             initial={false}
             animate={{ opacity: step >= 1 || step === 0 || prefersReducedMotion ? 1 : 0.5 }}
             transition={{ duration: 0.35, ease: MOTION_EASE }}
-            className="p-3 rounded-xl bg-[#FFFAF6] dark:bg-[#2C1721] border border-[#DFCBC5] dark:border-[#65404D] text-xs space-y-1"
+            className="p-3 rounded-xl bg-[#FFFEFA] dark:bg-[#12221E] border border-[#D7DFD8] dark:border-[#2F4940] text-xs space-y-1"
           >
-            <div className="flex items-center justify-between text-[10px] font-semibold text-[#74243D] dark:text-[#EFBAC6]">
+            <div className="flex items-center justify-between text-[10px] font-semibold text-[#146B58] dark:text-[#B3F5DA]">
               <span>Caller question (sample)</span>
             </div>
-            <p className="text-[#2B191F] dark:text-[#FFF1E8]">
+            <p className="text-[#0B1513] dark:text-[#F5F2E9]">
               &ldquo;Hi, I'd like to book an appointment for a product walkthrough next Tuesday.&rdquo;
             </p>
           </motion.div>
@@ -103,12 +103,12 @@ export const VoiceAgentProductAnimation: React.FC = () => {
               y: step >= 2 || prefersReducedMotion ? 0 : 4,
             }}
             transition={{ duration: 0.35, ease: MOTION_EASE }}
-            className="p-3 rounded-xl bg-[#F8EDE4] dark:bg-[#1C1117] border border-[#DFCBC5] dark:border-[#65404D] text-xs space-y-1"
+            className="p-3 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] text-xs space-y-1"
           >
-            <div className="flex items-center justify-between text-[10px] font-semibold text-[#665057] dark:text-[#D3B9BF]">
+            <div className="flex items-center justify-between text-[10px] font-semibold text-[#52605B] dark:text-[#B1C7BE]">
               <span>Voice assistant response (sample)</span>
             </div>
-            <p className="text-[#2B191F] dark:text-[#FFF1E8]">
+            <p className="text-[#0B1513] dark:text-[#F5F2E9]">
               &ldquo;Tuesday afternoon has open slots. Would 2:00 PM work for your team, or would you prefer to speak with a specialist first?&rdquo;
             </p>
           </motion.div>
@@ -119,22 +119,22 @@ export const VoiceAgentProductAnimation: React.FC = () => {
               opacity: step >= 4 || prefersReducedMotion ? 1 : 0.55,
             }}
             transition={{ duration: 0.35, ease: MOTION_EASE }}
-            className="p-3 rounded-xl bg-[#FFFAF6] dark:bg-[#2C1721] border border-[#74243D]/55 dark:border-[#EFBAC6]/60 flex items-center justify-between text-xs shadow-subtle"
+            className="p-3 rounded-xl bg-[#FFFEFA] dark:bg-[#12221E] border border-[#146B58]/55 dark:border-[#B3F5DA]/60 flex items-center justify-between text-xs shadow-subtle"
           >
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#74243D] dark:text-[#EFBAC6] shrink-0" />
-              <span className="font-bold text-[#2B191F] dark:text-[#FFF1E8]">
+              <CheckCircle2 className="w-4 h-4 text-[#146B58] dark:text-[#B3F5DA] shrink-0" />
+              <span className="font-bold text-[#0B1513] dark:text-[#F5F2E9]">
                 Summary recorded & passed to team
               </span>
             </div>
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#74243D] text-white dark:bg-[#FFF1E8] dark:text-[#37101E]">
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#146B58] text-white dark:bg-[#F5F2E9] dark:text-[#0B1513]">
               Settled
             </span>
           </motion.div>
         </div>
       </div>
 
-      <p className="text-xs text-[#665057] dark:text-[#D3B9BF] text-center">
+      <p className="text-xs text-[#52605B] dark:text-[#B1C7BE] text-center">
         Concept preview: Customisation options are discussed and configured around your business conversations.
       </p>
     </div>

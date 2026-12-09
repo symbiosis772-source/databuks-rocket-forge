@@ -6,40 +6,39 @@ import AiCapabilitiesDiagram from "@/components/illustrations/AiCapabilitiesDiag
 
 export const HomeAiSection: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#37101E] text-[#FFF1E8] border-b border-[#65404D] transition-colors duration-200">
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-6 md:px-8">
-        <RevealGroup className="space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2C101A] border border-[#65404D] text-[#EFBAC6] text-xs font-semibold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-[#C87D55]" />
-                <span>AI Feature</span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-[40px] lg:leading-[1.15] font-bold tracking-tight text-[#FFF1E8]">
-                Company knowledge connected to practical AI workflows.
-              </h2>
-
-              <p className="text-base sm:text-[17px] text-[#D3B9BF] leading-relaxed">
-                We build retrieval-augmented generation (RAG) systems, custom AI agents and connected automations shaped around your approved files and tools.
-              </p>
+    <section className="py-16 md:py-24 bg-[#F5F2E9] dark:bg-[#0B1513] border-b border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
+        <RevealGroup className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Offset Left Copy Block */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFEFA] dark:bg-[#12221E] border border-[#D7DFD8] dark:border-[#2F4940] text-[#146B58] dark:text-[#B3F5DA] text-xs font-semibold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>AI Feature</span>
             </div>
 
-            <div className="shrink-0">
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] lg:leading-[1.12] font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9]">
+              Company knowledge connected to practical AI workflows.
+            </h2>
+
+            <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
+              We build retrieval-augmented generation (RAG) systems, custom AI agents and connected automations shaped around your approved files and tools.
+            </p>
+
+            <div className="pt-1">
               <Link
                 to="/ai-solutions"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#37101E] bg-[#FFF1E8] hover:bg-[#F8EDE4] rounded-xl shadow-subtle transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EFBAC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#37101E] group"
+                className="btn-primary px-6 py-3.5 text-sm sm:text-base group"
               >
                 <span>Explore AI Solutions</span>
-                <span className="btn-arrow-slot" aria-hidden="true">
-                  <ArrowRight className="w-4 h-4 btn-arrow-primary" />
-                  <ArrowRight className="w-4 h-4 btn-arrow-incoming" />
-                </span>
+                <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <AiCapabilitiesDiagram />
+          {/* Offset Right Deep-Forest Workflow Panel */}
+          <div className="lg:col-span-7 w-full">
+            <AiCapabilitiesDiagram />
+          </div>
         </RevealGroup>
       </div>
     </section>

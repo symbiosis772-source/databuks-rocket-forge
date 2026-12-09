@@ -42,27 +42,27 @@ export const HomeServices: React.FC = () => {
   return (
     <section
       id="services"
-      className="bg-[#FFFAF6] dark:bg-[#2C1721] py-16 md:py-24 border-b border-[#DFCBC5] dark:border-[#65404D] transition-colors duration-200"
+      className="bg-[#FFFEFA] dark:bg-[#12221E] py-16 md:py-24 border-b border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200"
     >
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-6 md:px-8">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
         <RevealGroup className="max-w-2xl space-y-3 mb-10 md:mb-12">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#74243D] dark:text-[#EFBAC6] block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block">
             Services
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[40px] lg:leading-[1.15] font-bold tracking-tight text-[#2B191F] dark:text-[#FFF1E8]">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] lg:leading-[1.12] font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9]">
             Four practical ways we build for your business.
           </h2>
-          <p className="text-base sm:text-[17px] text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
+          <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
             From your public website to internal systems, automations and AI assistants grounded in your business data.
           </p>
         </RevealGroup>
 
-        {/* Four Open Rows with Fine Dividers (Evermade Reference) */}
-        <div className="border-y border-[#DFCBC5] dark:border-[#65404D] divide-y divide-[#DFCBC5] dark:divide-[#65404D]">
+        {/* Four Open Editorial Rows with Fine Dividers */}
+        <div className="border-y border-[#D7DFD8] dark:border-[#2F4940] divide-y divide-[#D7DFD8] dark:divide-[#2F4940]">
           {services.map((service) => (
             <div
               key={service.path}
-              className="group relative transition-colors duration-200 hover:bg-[#F8EDE4]/85 focus-within:bg-[#F8EDE4]/85 dark:hover:bg-[#37101E]/55 dark:focus-within:bg-[#37101E]/55 -mx-3 sm:-mx-4 px-3 sm:px-4 rounded-xl"
+              className="group relative transition-colors duration-200 hover:bg-[#F5F2E9] focus-within:bg-[#F5F2E9] dark:hover:bg-[#0B1513]/65 dark:focus-within:bg-[#0B1513]/65 -mx-3 sm:-mx-4 px-3 sm:px-4 rounded-xl"
             >
               <Link
                 to={service.path}
@@ -70,29 +70,29 @@ export const HomeServices: React.FC = () => {
               >
                 {/* Index & Title */}
                 <div className="lg:col-span-4 flex items-baseline gap-4">
-                  <span className="text-xs font-mono font-semibold text-[#C87D55] dark:text-[#EFBAC6] shrink-0">
+                  <span className="text-xs font-mono font-semibold text-[#146B58] dark:text-[#B3F5DA] shrink-0">
                     {service.number}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#2B191F] dark:text-[#FFF1E8] group-hover:text-[#74243D] dark:group-hover:text-[#EFBAC6] transition-colors duration-200">
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9] group-hover:text-[#146B58] dark:group-hover:text-[#B3F5DA] transition-colors duration-200">
                     {service.title}
                   </h3>
                 </div>
 
-                {/* Business Outcome + One Practical Example */}
+                {/* Business Outcome + Practical Example */}
                 <div className="lg:col-span-5 space-y-1.5 pl-8 lg:pl-0">
-                  <p className="text-base text-[#2B191F] dark:text-[#FFF1E8] leading-relaxed">
+                  <p className="text-base text-[#0B1513] dark:text-[#F5F2E9] leading-relaxed">
                     {service.outcome}
                   </p>
-                  <p className="text-sm text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
+                  <p className="text-sm text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
                     {service.example}
                   </p>
                 </div>
 
                 {/* Clear Route Link */}
                 <div className="lg:col-span-3 flex lg:justify-end pl-8 lg:pl-0 pt-1 lg:pt-0">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#74243D] dark:text-[#FFF1E8] group-hover:underline">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#146B58] dark:text-[#B3F5DA] group-hover:underline">
                     <span>{service.linkLabel}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[4px] group-focus-visible:translate-x-[4px]" />
+                    <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px]" />
                   </span>
                 </div>
               </Link>

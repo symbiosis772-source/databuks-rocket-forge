@@ -31,26 +31,26 @@ export const Home: React.FC = () => {
         <link rel="canonical" href="https://databuks.org/" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#F8EDE4] dark:bg-[#1C1117] text-[#2B191F] dark:text-[#FFF1E8] transition-colors duration-200">
-        {/* 1. Split Editorial & Cinematic 3D Artwork Hero */}
+      <main className="min-h-screen bg-[#F5F2E9] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] transition-colors duration-200">
+        {/* 1. Deep Forest Split Hero */}
         <HomeHero />
 
         {/* 2. Four Open Service Rows */}
         <HomeServices />
 
-        {/* 3. Full-Width Deep Wine AI Feature Band */}
+        {/* 3. Offset AI Feature */}
         <HomeAiSection />
 
-        {/* 4. Understand -> Plan -> Build -> Launch */}
+        {/* 4. Delivery Process */}
         <ProcessSection />
 
-        {/* 5. Compact Invitation to View Real Client Work */}
+        {/* 5. Work Invitation */}
         <WorkInvitation />
 
         {/* 6. Useful FAQs */}
         <FaqSection />
 
-        {/* 7. Clear Project Enquiry */}
+        {/* 7. Closing Enquiry */}
         <FinalCtaSection />
       </main>
     </>
