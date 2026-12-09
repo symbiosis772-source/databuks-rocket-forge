@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Globe, Layers, Workflow, Bot, ArrowRight, CheckCircle2 } from "lucide-react";
@@ -79,53 +79,53 @@ export const Services: React.FC = () => {
         <link rel="canonical" href="https://databuks.org/services" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FBF3EB] dark:bg-[#191214] text-[#302125] dark:text-[#FFF5EE] transition-colors duration-200">
-        <section className="bg-[#F1E2D6] dark:bg-[#24191D] border-b border-[#DDC7C1] dark:border-[#50363F] py-16 md:py-20 transition-colors duration-200">
+      <main className="min-h-screen bg-[#F8EDE4] dark:bg-[#1C1117] text-[#2B191F] dark:text-[#FFF1E8] transition-colors duration-200">
+        <section className="bg-[#F2E2D6] dark:bg-[#24141C] border-b border-[#DFCBC5] dark:border-[#65404D] py-16 md:py-20 transition-colors duration-200">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8">
             <RevealGroup className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#70283D] dark:text-[#D6A0AB] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#74243D] dark:text-[#EFBAC6] block">
                 Capabilities
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#70283D] dark:text-[#FFF5EE] font-heading">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#74243D] dark:text-[#FFF1E8] font-heading">
                 Software development and business automation services.
               </h1>
-              <p className="text-base sm:text-[17px] text-[#705D60] dark:text-[#D1BDBF] leading-relaxed">
+              <p className="text-base sm:text-[17px] text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
                 From your first business website to custom operational software and automated workflows, we deliver practical software shaped around how your team works.
               </p>
             </RevealGroup>
           </div>
         </section>
 
-        <section className="py-16 md:py-20 bg-[#FBF3EB] dark:bg-[#191214] transition-colors duration-200">
+        <section className="py-16 md:py-20 bg-[#F8EDE4] dark:bg-[#1C1117] transition-colors duration-200">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 space-y-8">
             {services.map((s, index) => {
               const Icon = s.icon;
               return (
                 <SpotlightCard
                   key={s.slug}
-                  className="bg-[#FFFCF8] dark:bg-[#2D2025] rounded-2xl p-6 sm:p-8 md:p-10 border border-[#DDC7C1] dark:border-[#50363F] shadow-card"
+                  className="bg-[#FFFAF6] dark:bg-[#2C1721] rounded-2xl p-6 sm:p-8 md:p-10 border border-[#DFCBC5] dark:border-[#65404D] shadow-card"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div className="lg:col-span-7 space-y-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-[#F1E2D6] dark:bg-[#24191D] text-[#70283D] dark:text-[#F0D5C4] border border-[#C58F95]/50 dark:border-[#50363F] flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-xl bg-[#F2E2D6] dark:bg-[#24141C] text-[#74243D] dark:text-[#FFF1E8] border border-[#C87D55]/50 dark:border-[#65404D] flex items-center justify-center">
                           <Icon className="w-6 h-6" />
                         </div>
                         <div>
-                          <span className="text-xs font-mono text-[#705D60] dark:text-[#D1BDBF]">
+                          <span className="text-xs font-mono text-[#665057] dark:text-[#D3B9BF]">
                             Service 0{index + 1}
                           </span>
-                          <h2 className="text-2xl font-bold text-[#70283D] dark:text-[#FFF5EE] font-heading">
+                          <h2 className="text-2xl font-bold text-[#74243D] dark:text-[#FFF1E8] font-heading">
                             {s.title}
                           </h2>
                         </div>
                       </div>
 
-                      <p className="text-sm sm:text-base font-semibold text-[#302125] dark:text-[#FFF5EE]">
+                      <p className="text-sm sm:text-base font-semibold text-[#2B191F] dark:text-[#FFF1E8]">
                         {s.tagline}
                       </p>
 
-                      <p className="text-sm sm:text-[15px] text-[#705D60] dark:text-[#D1BDBF] leading-relaxed">
+                      <p className="text-sm sm:text-[15px] text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
                         {s.description}
                       </p>
 
@@ -140,14 +140,14 @@ export const Services: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-5 bg-[#FBF3EB] dark:bg-[#24191D] p-6 rounded-xl border border-[#DDC7C1] dark:border-[#50363F]">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#70283D] dark:text-[#D6A0AB] block mb-3">
+                    <div className="lg:col-span-5 bg-[#F8EDE4] dark:bg-[#24141C] p-6 rounded-xl border border-[#DFCBC5] dark:border-[#65404D]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#74243D] dark:text-[#EFBAC6] block mb-3">
                         Typical Deliverables:
                       </span>
                       <ul className="space-y-2.5">
                         {s.deliverables.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[#302125] dark:text-[#FFF5EE]">
-                            <CheckCircle2 className="w-4 h-4 text-[#70283D] dark:text-[#D6A0AB] shrink-0 mt-0.5" />
+                          <li key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[#2B191F] dark:text-[#FFF1E8]">
+                            <CheckCircle2 className="w-4 h-4 text-[#74243D] dark:text-[#EFBAC6] shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -160,12 +160,12 @@ export const Services: React.FC = () => {
           </div>
         </section>
 
-        <section className="bg-[#F1E2D6] dark:bg-[#24191D] text-[#302125] dark:text-[#FFF5EE] py-14 md:py-16 border-t border-[#DDC7C1] dark:border-[#50363F] transition-colors duration-200">
+        <section className="bg-[#F2E2D6] dark:bg-[#24141C] text-[#2B191F] dark:text-[#FFF1E8] py-14 md:py-16 border-t border-[#DFCBC5] dark:border-[#65404D] transition-colors duration-200">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 text-center max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#70283D] dark:text-[#FFF5EE]">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#74243D] dark:text-[#FFF1E8]">
               Have a project in mind?
             </h2>
-            <p className="text-[#705D60] dark:text-[#D1BDBF] text-sm md:text-base mt-2.5 leading-relaxed">
+            <p className="text-[#665057] dark:text-[#D3B9BF] text-sm md:text-base mt-2.5 leading-relaxed">
               Tell us what you want to build or automate. We’ll discuss scope, provide a written estimate, and outline clear delivery milestones.
             </p>
             <div className="pt-6">

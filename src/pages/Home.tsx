@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import HomeHero from "@/components/home/HomeHero";
 import HomeServices from "@/components/home/HomeServices";
-import ProblemSolutionSection from "@/components/home/ProblemSolutionSection";
 import HomeAiSection from "@/components/home/HomeAiSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import WorkInvitation from "@/components/home/WorkInvitation";
@@ -24,37 +23,34 @@ export const Home: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>DataBuks — Thoughtful Websites, Apps and AI for Your Business</title>
+        <title>DataBuks — Websites, Apps and AI That Work Together</title>
         <meta
           name="description"
-          content="We build websites, custom software and AI-powered workflows for businesses and founders worldwide. Based in Nagpur, India. Working worldwide."
+          content="DataBuks builds websites, custom software and AI workflows for businesses worldwide. Based in Nagpur, India. Working worldwide."
         />
         <link rel="canonical" href="https://databuks.org/" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FBF3EB] dark:bg-[#191214] text-[#302125] dark:text-[#FFF5EE] transition-colors duration-200">
-        {/* 1. Editorial Hero */}
+      <main className="min-h-screen bg-[#F8EDE4] dark:bg-[#1C1117] text-[#2B191F] dark:text-[#FFF1E8] transition-colors duration-200">
+        {/* 1. Split Editorial & Cinematic 3D Artwork Hero */}
         <HomeHero />
 
-        {/* 2. Four Services */}
+        {/* 2. Four Open Service Rows */}
         <HomeServices />
 
-        {/* 3. Business Problems and Solutions */}
-        <ProblemSolutionSection />
-
-        {/* 4. AI Capabilities Preview */}
+        {/* 3. Full-Width Deep Wine AI Feature Band */}
         <HomeAiSection />
 
-        {/* 5. Short Delivery Process */}
+        {/* 4. Understand -> Plan -> Build -> Launch */}
         <ProcessSection />
 
-        {/* 6. Portfolio Invitation */}
+        {/* 5. Compact Invitation to View Real Client Work */}
         <WorkInvitation />
 
-        {/* 7. Five Useful FAQs */}
+        {/* 6. Useful FAQs */}
         <FaqSection />
 
-        {/* 8. Deep Maroon Closing CTA */}
+        {/* 7. Clear Project Enquiry */}
         <FinalCtaSection />
       </main>
     </>

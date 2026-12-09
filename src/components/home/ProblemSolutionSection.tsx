@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe, Workflow, BookOpen } from "lucide-react";
 import { RevealGroup, SpotlightCard } from "@/components/motion/MotionPrimitives";
@@ -32,16 +32,16 @@ export const ProblemSolutionSection: React.FC = () => {
   ];
 
   return (
-    <section className="bg-[#FBF3EB] dark:bg-[#191214] py-16 md:py-24 border-b border-[#DDC7C1] dark:border-[#50363F] transition-colors duration-200">
+    <section className="bg-[#F8EDE4] dark:bg-[#1C1117] py-16 md:py-24 border-b border-[#DFCBC5] dark:border-[#65404D] transition-colors duration-200">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8">
         <RevealGroup className="max-w-2xl space-y-3 mb-10 md:mb-12">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#70283D] dark:text-[#D6A0AB] block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#74243D] dark:text-[#EFBAC6] block">
             Where We Help
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#70283D] dark:text-[#FFF5EE]">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#74243D] dark:text-[#FFF1E8]">
             What would you like to improve?
           </h2>
-          <p className="text-base sm:text-[17px] text-[#705D60] dark:text-[#D1BDBF] leading-relaxed">
+          <p className="text-base sm:text-[17px] text-[#665057] dark:text-[#D3B9BF] leading-relaxed">
             Three common business needs and how practical software solves them.
           </p>
         </RevealGroup>
@@ -52,26 +52,26 @@ export const ProblemSolutionSection: React.FC = () => {
             return (
               <SpotlightCard
                 key={item.need}
-                className="rounded-2xl bg-[#FFFCF8] dark:bg-[#2D2025] border border-[#DDC7C1] dark:border-[#50363F] p-6 sm:p-7 shadow-card flex flex-col justify-between group"
+                className="rounded-2xl bg-[#FFFAF6] dark:bg-[#2C1721] border border-[#DFCBC5] dark:border-[#65404D] p-6 sm:p-7 shadow-card flex flex-col justify-between group"
               >
                 <div className="space-y-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#F1E2D6] dark:bg-[#24191D] border border-[#C58F95]/50 dark:border-[#50363F] flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#70283D] dark:text-[#F0D5C4]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#F2E2D6] dark:bg-[#24141C] border border-[#C87D55]/50 dark:border-[#65404D] flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-[#74243D] dark:text-[#FFF1E8]" />
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-[#70283D] dark:text-[#FFF5EE]">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#74243D] dark:text-[#FFF1E8]">
                     {item.need}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-[#302125] dark:text-[#D1BDBF] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#2B191F] dark:text-[#D3B9BF] leading-relaxed">
                     {item.solution}
                   </p>
                 </div>
 
-                <div className="pt-5 mt-6 border-t border-[#DDC7C1] dark:border-[#50363F]">
+                <div className="pt-5 mt-6 border-t border-[#DFCBC5] dark:border-[#65404D]">
                   <Link
                     to={item.link}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#70283D] dark:text-[#F0D5C4] hover:underline focus-ring rounded"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#74243D] dark:text-[#FFF1E8] hover:underline focus-ring rounded"
                   >
                     <span>{item.serviceName}</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />

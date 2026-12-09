@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { siteConfig } from "@/config/siteConfig";
 
 export const WhatsAppButton: React.FC = () => {
@@ -8,7 +8,7 @@ export const WhatsAppButton: React.FC = () => {
         href={siteConfig.brand.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-40 w-12 h-12 sm:w-14 sm:h-14 bg-[#70283D] hover:bg-[#561D2E] dark:bg-[#F0D5C4] dark:hover:bg-[#E5C1AB] text-white dark:text-[#30101A] border border-[#DDC7C1]/40 dark:border-[#50363F] rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-ring"
+        className="fixed bottom-5 right-5 z-40 w-12 h-12 sm:w-14 sm:h-14 bg-[#74243D] hover:bg-[#5C1B30] dark:bg-[#FFF1E8] dark:hover:bg-[#E5C1AB] text-white dark:text-[#37101E] border border-[#DFCBC5]/40 dark:border-[#65404D] rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-ring"
         aria-label="Chat with DataBuks on WhatsApp"
         title="Chat on WhatsApp"
       >

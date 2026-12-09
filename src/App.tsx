@@ -37,8 +37,8 @@ export const App = () => (
           <Header />
           <Suspense
             fallback={
-              <div className="min-h-screen bg-[#FBF3EB] dark:bg-[#191214] flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full border-2 border-[#70283D] dark:border-[#F0D5C4] border-t-transparent animate-spin" />
+              <div className="min-h-screen bg-[#F8EDE4] dark:bg-[#1C1117] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full border-2 border-[#74243D] dark:border-[#FFF1E8] border-t-transparent animate-spin" />
               </div>
             }
           >

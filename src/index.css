@@ -4,67 +4,67 @@
 
 @layer base {
   :root {
-    /* Light Theme (Main Direction): Warm Peach-Beige & Deep Maroon */
-    --background: 30 67% 95%;           /* #FBF3EB */
-    --foreground: 344 19% 16%;          /* #302125 */
+    /* Light Theme: Warm Peach-Beige, Cream & Deep Maroon */
+    --background: 27 62% 93%;           /* #F8EDE4 */
+    --foreground: 340 27% 13%;          /* #2B191F */
 
-    --card: 36 100% 99%;                /* #FFFCF8 */
-    --card-foreground: 344 19% 16%;     /* #302125 */
+    --card: 27 100% 98%;                /* #FFFAF6 */
+    --card-foreground: 340 27% 13%;     /* #2B191F */
 
-    --popover: 36 100% 99%;             /* #FFFCF8 */
-    --popover-foreground: 344 19% 16%;
+    --popover: 27 100% 98%;             /* #FFFAF6 */
+    --popover-foreground: 340 27% 13%;
 
-    --primary: 343 47% 30%;             /* #70283D */
+    --primary: 341 53% 30%;             /* #74243D */
     --primary-foreground: 0 0% 100%;    /* #FFFFFF */
 
-    --secondary: 27 48% 89%;            /* #F1E2D6 */
-    --secondary-foreground: 344 19% 16%;
+    --secondary: 26 49% 89%;            /* #F2E2D6 */
+    --secondary-foreground: 340 27% 13%;
 
-    --muted: 27 48% 89%;                /* #F1E2D6 */
-    --muted-foreground: 351 9% 40%;     /* #705D60 */
+    --muted: 26 49% 89%;                /* #F2E2D6 */
+    --muted-foreground: 341 12% 36%;    /* #665057 */
 
-    --accent: 353 32% 67%;              /* #C58F95 */
-    --accent-foreground: 344 19% 16%;
+    --accent: 21 50% 56%;               /* #C87D55 (copper accent only) */
+    --accent-foreground: 340 27% 13%;
 
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 13 30% 81%;               /* #DDC7C1 */
-    --input: 13 30% 81%;                /* #DDC7C1 */
-    --ring: 343 47% 30%;                /* #70283D */
+    --border: 14 29% 82%;               /* #DFCBC5 */
+    --input: 14 29% 82%;                /* #DFCBC5 */
+    --ring: 341 53% 30%;                /* #74243D */
 
     --radius: 0.75rem;
   }
 
   .dark {
-    /* Dark Theme: Warm Espresso-Plum & Soft Cream-Maroon */
-    --background: 343 16% 8%;           /* #191214 */
-    --foreground: 25 100% 97%;          /* #FFF5EE */
+    /* Dark Theme: Warm Near-Black, Wine Surface & Cream */
+    --background: 327 24% 9%;           /* #1C1117 */
+    --foreground: 23 100% 95%;          /* #FFF1E8 */
 
-    --card: 337 17% 15%;                /* #2D2025 */
-    --card-foreground: 25 100% 97%;     /* #FFF5EE */
+    --card: 331 31% 13%;                /* #2C1721 */
+    --card-foreground: 23 100% 95%;     /* #FFF1E8 */
 
-    --popover: 337 17% 15%;
-    --popover-foreground: 25 100% 97%;
+    --popover: 331 31% 13%;
+    --popover-foreground: 23 100% 95%;
 
-    --primary: 23 59% 85%;              /* #F0D5C4 */
-    --primary-foreground: 340 50% 14%;  /* Dark maroon text */
+    --primary: 23 100% 95%;             /* #FFF1E8 */
+    --primary-foreground: 338 55% 14%;  /* #37101E deep wine */
 
-    --secondary: 338 19% 12%;           /* #24191D */
-    --secondary-foreground: 25 100% 97%;
+    --secondary: 331 31% 13%;           /* #2C1721 */
+    --secondary-foreground: 23 100% 95%;
 
-    --muted: 338 19% 12%;
-    --muted-foreground: 354 19% 78%;    /* #D1BDBF */
+    --muted: 331 31% 13%;
+    --muted-foreground: 346 21% 78%;    /* #D3B9BF */
 
-    --accent: 348 39% 73%;              /* #D6A0AB */
-    --accent-foreground: 343 16% 8%;
+    --accent: 347 63% 83%;              /* #EFBAC6 dusty rose */
+    --accent-foreground: 327 24% 9%;
 
     --destructive: 0 62.8% 36%;
-    --destructive-foreground: 25 100% 97%;
+    --destructive-foreground: 23 100% 95%;
 
-    --border: 339 19% 26%;              /* #50363F */
-    --input: 339 19% 26%;
-    --ring: 23 59% 85%;                 /* #F0D5C4 */
+    --border: 339 22% 32%;              /* #65404D */
+    --input: 339 22% 32%;
+    --ring: 347 63% 83%;                /* #EFBAC6 */
   }
 
   * {
@@ -92,21 +92,32 @@
 
 /* Accessible Focus Ring */
 .focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70283D] dark:focus-visible:ring-[#F0D5C4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF3EB] dark:focus-visible:ring-offset-[#191214];
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#74243D] dark:focus-visible:ring-[#EFBAC6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8EDE4] dark:focus-visible:ring-offset-[#1C1117];
 }
 
 /* Warm Maroon Primary Button & Fine Border Secondary Button (160-200ms) */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-white bg-[#70283D] hover:bg-[#561D2E] dark:bg-[#F0D5C4] dark:text-[#30101A] dark:hover:bg-[#E5C1AB] rounded-xl shadow-subtle transition-[background-color,color,box-shadow] duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-white bg-[#74243D] hover:bg-[#5C1B30] dark:bg-[#FFF1E8] dark:text-[#37101E] dark:hover:bg-[#F8EDE4] rounded-xl shadow-subtle transition-[background-color,color,box-shadow] duration-200 ease-out focus-ring;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#70283D] dark:text-[#F0D5C4] bg-transparent hover:bg-[#70283D]/[0.06] dark:hover:bg-[#F0D5C4]/10 border border-[#70283D]/70 dark:border-[#F0D5C4]/60 hover:border-[#70283D] dark:hover:border-[#F0D5C4] rounded-xl transition-[background-color,border-color,color] duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#74243D] dark:text-[#FFF1E8] bg-transparent hover:bg-[#74243D]/[0.06] dark:hover:bg-[#FFF1E8]/10 border border-[#74243D]/70 dark:border-[#65404D] hover:border-[#74243D] dark:hover:border-[#EFBAC6] rounded-xl transition-[background-color,border-color,color] duration-200 ease-out focus-ring;
+}
+
+/* 21st.dev-inspired Arrow Reveal inside Primary CTA without dimension change */
+.btn-arrow-slot {
+  @apply relative inline-flex w-4 h-4 overflow-hidden items-center justify-center shrink-0;
+}
+.btn-arrow-primary {
+  @apply transition-transform duration-200 ease-out translate-x-0 group-hover:translate-x-5 group-focus-visible:translate-x-5;
+}
+.btn-arrow-incoming {
+  @apply absolute transition-transform duration-200 ease-out -translate-x-5 group-hover:translate-x-0 group-focus-visible:translate-x-0;
 }
 
 /* Gentle Service & Editorial Card Lift: maximum 3px lift + border/shadow highlight + keyboard focus equivalence */
 .card-hover {
-  @apply transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-[3px] focus-within:-translate-y-[3px] hover:border-[#70283D]/45 dark:hover:border-[#D6A0AB]/55 hover:shadow-card focus-within:border-[#70283D]/55 dark:focus-within:border-[#D6A0AB]/65 focus-within:shadow-card;
+  @apply transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-[3px] focus-within:-translate-y-[3px] hover:border-[#74243D]/45 dark:hover:border-[#EFBAC6]/65 hover:shadow-card focus-within:border-[#74243D]/55 dark:focus-within:border-[#EFBAC6]/75 focus-within:shadow-card;
 }
 
 /* Respect prefers-reduced-motion */
