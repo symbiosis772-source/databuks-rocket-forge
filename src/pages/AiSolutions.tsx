@@ -11,14 +11,13 @@ import {
   ArrowDown,
   Shield,
   FileSearch,
-  CheckCircle2,
-  ExternalLink,
   MessageSquare,
   HelpCircle,
 } from "lucide-react";
 import { aiSolutionsData, AiSolution, SolutionCategory } from "@/data/aiSolutionsData";
 import { SolutionDetailModal } from "@/components/ai/SolutionDetailModal";
 import { AiArchitectureDiagrams } from "@/components/animations/AiArchitectureDiagrams";
+import { RevealGroup, SpotlightCard } from "@/components/motion/MotionPrimitives";
 import { siteConfig } from "@/config/siteConfig";
 
 export const AiSolutions: React.FC = () => {
@@ -50,134 +49,128 @@ export const AiSolutions: React.FC = () => {
         <title>Custom AI Solutions & Workflow Automation — DataBuks</title>
         <meta
           name="description"
-          content="Custom RAG knowledge assistants, task-oriented AI agents, and deterministic business automation engineered for businesses worldwide. Based in Nagpur, India."
+          content="Custom RAG knowledge assistants, AI agents, and connected workflow automations built for businesses and founders worldwide."
         />
         <link rel="canonical" href="https://databuks.org/ai-solutions" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] transition-colors duration-200">
-        {/* ========================================================
-            1. HUB HERO SECTION
-            ======================================================== */}
-        <section className="bg-[#F1F1F1] dark:bg-[#111111] border-b border-[#DADADA] dark:border-[#303030] py-16 md:py-24 transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-            <div className="max-w-3xl space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] text-[#111111] dark:text-[#F5F5F5] text-xs font-semibold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
+      <main className="min-h-screen bg-[#F7F9FF] dark:bg-[#080C18] text-[#15203A] dark:text-[#F4F7FF] transition-colors duration-200">
+        {/* 1. HUB HERO SECTION */}
+        <section className="bg-[#EDF1FC] dark:bg-[#10172A] border-b border-[#D9E1F1] dark:border-[#2B3853] py-16 md:py-24 transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+            <RevealGroup className="max-w-3xl space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] text-[#15203A] dark:text-[#F4F7FF] text-xs font-semibold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-[#5146E5] dark:text-[#62DDEB]" />
                 <span>Custom AI Development</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] font-heading leading-[1.15]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF] font-heading leading-[1.12]">
                 AI systems built around your business knowledge and workflows.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
+              <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
                 We build retrieval-augmented generation systems, AI agents and connected automations that help teams find information, handle enquiries and complete defined business tasks.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                 <Link
                   to="/contact?service=ai-solutions"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#111111] hover:bg-[#262626] dark:bg-[#F5F5F5] dark:text-[#090909] dark:hover:bg-[#E5E5E5] rounded-xl shadow-subtle transition-all focus-ring active:scale-[0.99] group"
+                  className="btn-primary px-6 py-3.5 text-sm group"
                 >
                   <span>Discuss an AI Project</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
                 </Link>
 
                 <button
                   type="button"
                   onClick={scrollToCatalogue}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#111111] dark:text-[#F5F5F5] bg-[#FFFFFF] dark:bg-[#171717] hover:bg-[#EAEAEA] dark:hover:bg-[#222222] border border-[#DADADA] dark:border-[#303030] rounded-xl shadow-subtle transition-colors focus-ring"
+                  className="btn-secondary px-6 py-3.5 text-sm bg-[#FFFFFF]/80 dark:bg-[#151E33]"
                 >
                   <span>Explore Solutions</span>
-                  <ArrowDown className="w-4 h-4" />
+                  <ArrowDown className="w-4 h-4 text-[#5146E5] dark:text-[#62DDEB]" />
                 </button>
               </div>
-            </div>
+            </RevealGroup>
 
-            {/* 3-Part Card Explanation */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-14 pt-10 border-t border-[#DADADA] dark:border-[#303030]">
-              {/* Card 1: RAG */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F1F1] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <Database className="w-5 h-5 text-[#111111] dark:text-[#F5F5F5]" />
+            {/* 3-Part Explanation Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-14 pt-10 border-t border-[#D9E1F1] dark:border-[#2B3853]">
+              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] flex items-center justify-center">
+                  <Database className="w-5 h-5 text-[#087C8B] dark:text-[#62DDEB]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#111111] dark:text-[#F5F5F5]">
+                <h2 className="text-lg font-bold text-[#15203A] dark:text-[#F4F7FF]">
                   RAG Systems
-                </h3>
-                <p className="text-sm text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Find relevant information in your approved documents and use it to support answers with citations.
+                </h2>
+                <p className="text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                  Find relevant information in your approved documents and use it to support answers with references.
                 </p>
               </div>
 
-              {/* Card 2: AI Agents */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F1F1] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <Bot className="w-5 h-5 text-[#111111] dark:text-[#F5F5F5]" />
+              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] flex items-center justify-center">
+                  <Bot className="w-5 h-5 text-[#5146E5] dark:text-[#635BFF]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#111111] dark:text-[#F5F5F5]">
+                <h2 className="text-lg font-bold text-[#15203A] dark:text-[#F4F7FF]">
                   AI Agents
-                </h3>
-                <p className="text-sm text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Use business tools to carry out defined tasks within agreed permissions and role boundaries.
+                </h2>
+                <p className="text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                  Use business tools to carry out defined tasks within agreed permissions and human review points.
                 </p>
               </div>
 
-              {/* Card 3: Automation */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F1F1] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <Cpu className="w-5 h-5 text-[#111111] dark:text-[#F5F5F5]" />
+              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] flex items-center justify-center">
+                  <Cpu className="w-5 h-5 text-[#087C8B] dark:text-[#62DDEB]" />
                 </div>
-                <h3 className="text-lg font-bold text-[#111111] dark:text-[#F5F5F5]">
+                <h2 className="text-lg font-bold text-[#15203A] dark:text-[#F4F7FF]">
                   Automation
-                </h3>
-                <p className="text-sm text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Move information between systems and trigger repeatable actions reliably without human friction.
+                </h2>
+                <p className="text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                  Move information between systems and trigger repeatable actions cleanly across your tools.
                 </p>
               </div>
             </div>
 
-            {/* Interactive Animated Architecture Diagrams */}
+            {/* Interactive Diagrams */}
             <div className="mt-12">
               <AiArchitectureDiagrams />
             </div>
           </div>
         </section>
 
-        {/* ========================================================
-            2. FILTERABLE SOLUTION CATALOGUE
-            ======================================================== */}
-        <section id="solutions-catalogue" className="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#090909] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8 space-y-10">
-            {/* Catalogue Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#DADADA] dark:border-[#303030] pb-8">
+        {/* 2. FILTERABLE SOLUTION CATALOGUE */}
+        <section id="solutions-catalogue" className="py-16 md:py-24 bg-[#F7F9FF] dark:bg-[#080C18] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 space-y-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9E1F1] dark:border-[#2B3853] pb-8">
               <div className="max-w-2xl space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-                  Solution Examples
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
+                  Solution Catalogue
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] font-heading">
-                  12 AI & automation architectures we can build for your business.
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF] font-heading">
+                  Examples of solutions we can build.
                 </h2>
-                <p className="text-sm text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Examples of solutions we can build. Each system is custom developed and deployed within your own infrastructure or cloud. Not off-the-shelf software or live demos.
+                <p className="text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                  Illustrative solution examples tailored around your documents, workflows, and permissions—not pre-built demos or finished client deployments.
                 </p>
               </div>
 
-              {/* Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2">
+              {/* Accessible Filter Tabs */}
+              <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter solutions by category">
                 {categories.map((cat) => (
                   <button
                     key={cat}
                     type="button"
+                    role="tab"
+                    aria-selected={selectedCategory === cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 text-xs font-semibold rounded-lg border transition-all ${
+                    className={`px-4 py-2 text-xs font-semibold rounded-lg border transition-colors duration-200 focus-ring ${
                       selectedCategory === cat
-                        ? "bg-[#111111] text-[#FFFFFF] dark:bg-[#F5F5F5] dark:text-[#090909] border-[#111111] dark:border-[#F5F5F5] shadow-subtle"
-                        : "bg-[#FFFFFF] text-[#555555] dark:bg-[#171717] dark:text-[#B5B5B5] border-[#DADADA] dark:border-[#303030] hover:text-[#111111] dark:hover:text-[#F5F5F5]"
+                        ? "bg-[#5146E5] dark:bg-[#635BFF] text-white border-transparent shadow-subtle"
+                        : "bg-[#FFFFFF] text-[#52617B] dark:bg-[#151E33] dark:text-[#B6C2D9] border-[#D9E1F1] dark:border-[#2B3853] hover:text-[#15203A] dark:hover:text-[#F4F7FF]"
                     }`}
                   >
                     {cat}
-                    <span className="ml-1.5 opacity-60">
+                    <span className="ml-1.5 opacity-75">
                       ({cat === "All" ? aiSolutionsData.length : aiSolutionsData.filter((i) => i.category === cat).length})
                     </span>
                   </button>
@@ -188,312 +181,260 @@ export const AiSolutions: React.FC = () => {
             {/* Catalogue Cards Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredSolutions.map((solution) => (
-                <div
+                <SpotlightCard
                   key={solution.id}
-                  className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card flex flex-col justify-between hover:border-[#111111] dark:hover:border-[#F5F5F5] transition-all duration-200 group"
+                  className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card flex flex-col justify-between group"
                 >
-                  <div className="space-y-4">
-                    {/* Category Pill */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F1F1F1] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-[#555555] dark:text-[#B5B5B5]">
-                        {solution.category}
-                      </span>
-                    </div>
+                  <div className="flex flex-col h-full justify-between">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] text-[#5146E5] dark:text-[#62DDEB]">
+                          {solution.category}
+                        </span>
+                      </div>
 
-                    {/* Name */}
-                    <h3 className="text-lg font-bold text-[#111111] dark:text-[#F5F5F5] group-hover:text-[#111111] dark:group-hover:text-white transition-colors">
-                      {solution.name}
-                    </h3>
+                      <h3 className="text-lg font-bold text-[#15203A] dark:text-[#F4F7FF] group-hover:text-[#5146E5] dark:group-hover:text-[#62DDEB] transition-colors">
+                        {solution.name}
+                      </h3>
 
-                    {/* Problem Statement */}
-                    <div className="p-3 rounded-lg bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                      <span className="font-semibold text-[#111111] dark:text-[#F5F5F5] block mb-0.5">
-                        Problem:
-                      </span>
-                      {solution.problem}
-                    </div>
+                      <div className="p-3 rounded-lg bg-[#F7F9FF] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] text-xs text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                        <span className="font-semibold text-[#15203A] dark:text-[#F4F7FF] block mb-0.5">
+                          Problem:
+                        </span>
+                        {solution.problem}
+                      </div>
 
-                    {/* Short Explanation */}
-                    <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                      {solution.shortExplanation}
-                    </p>
+                      <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                        {solution.shortExplanation}
+                      </p>
 
-                    {/* Workflow Step Preview */}
-                    <div className="pt-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block mb-2">
-                        Workflow Sequence:
-                      </span>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        {solution.steps.map((st, i) => (
-                          <div
-                            key={i}
-                            className="text-[11px] px-2 py-1 rounded bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-[#111111] dark:text-[#F5F5F5] truncate"
-                            title={`${st.name} (${st.type})`}
-                          >
-                            <span className="opacity-50 mr-1">{i + 1}.</span>
-                            {st.name}
-                          </div>
-                        ))}
+                      <div className="pt-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#52617B] dark:text-[#B6C2D9] block mb-2">
+                          Example flow:
+                        </span>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {solution.steps.map((st, i) => (
+                            <div
+                              key={i}
+                              className="text-[11px] px-2 py-1 rounded bg-[#EDF1FC]/70 dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] text-[#15203A] dark:text-[#F4F7FF] truncate"
+                              title={st.name}
+                            >
+                              <span className="text-[#5146E5] dark:text-[#62DDEB] font-semibold mr-1">
+                                {i + 1}.
+                              </span>
+                              {st.name}
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Card Action */}
-                  <div className="pt-6 mt-4 border-t border-[#DADADA] dark:border-[#303030]">
-                    <button
-                      type="button"
-                      onClick={() => setActiveModalSolution(solution)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] hover:bg-[#111111] hover:text-white dark:hover:bg-[#F5F5F5] dark:hover:text-[#090909] transition-all"
-                    >
-                      <span>Explore solution</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="pt-5 mt-5 border-t border-[#D9E1F1] dark:border-[#2B3853]">
+                      <button
+                        type="button"
+                        onClick={() => setActiveModalSolution(solution)}
+                        className="w-full btn-secondary px-4 py-2.5 text-xs bg-[#F7F9FF] dark:bg-[#10172A] group-hover:border-[#5146E5]/50 dark:group-hover:border-[#635BFF]/60"
+                      >
+                        <span>Explore solution</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-[3px]" />
+                      </button>
+                    </div>
                   </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. DELIVERY APPROACH */}
+        <section className="py-16 md:py-24 bg-[#EDF1FC] dark:bg-[#10172A] border-y border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 space-y-12">
+            <div className="max-w-2xl space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
+                How We Deliver
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF] font-heading">
+                A clear four-stage delivery approach.
+              </h2>
+              <p className="text-sm md:text-base text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                Every system is scoped around defined data sources, clear permissions, and practical testing before deployment.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  stage: "01",
+                  title: "Understand the workflow",
+                  desc: "Identify users, goals, approved data sources and boundaries.",
+                },
+                {
+                  stage: "02",
+                  title: "Build a focused prototype",
+                  desc: "Test the approach against representative business questions or tasks.",
+                },
+                {
+                  stage: "03",
+                  title: "Evaluate and integrate",
+                  desc: "Check retrieval quality, answer grounding, task behaviour and system connections.",
+                },
+                {
+                  stage: "04",
+                  title: "Deploy and improve",
+                  desc: "Agree monitoring, maintenance, ownership and ongoing operating costs.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.stage}
+                  className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-3"
+                >
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB]">
+                    Stage {item.stage}
+                  </span>
+                  <h3 className="text-base font-bold text-[#15203A] dark:text-[#F4F7FF]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ========================================================
-            3. DELIVERY APPROACH (4-STAGE PROCESS)
-            ======================================================== */}
-        <section className="py-16 md:py-24 bg-[#F1F1F1] dark:bg-[#111111] border-y border-[#DADADA] dark:border-[#303030] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8 space-y-12">
+        {/* 4. DESIGN CONSIDERATIONS */}
+        <section className="py-16 md:py-24 bg-[#F7F9FF] dark:bg-[#080C18] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 space-y-12">
             <div className="max-w-2xl space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-                How We Deliver
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
+                Project Considerations
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] font-heading">
-                A disciplined four-stage development process.
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF] font-heading">
+                Practical safeguards we plan for every project.
               </h2>
-              <p className="text-sm md:text-base text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                We avoid speculative prototypes. Every AI implementation is scoped against defined inputs, deterministic boundaries, and measurable outcomes.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {/* Stage 1 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5]">
-                  Stage 01
-                </span>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Understand the workflow
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Map the exact inputs, documents, role permissions, and target tools. Determine where AI adds leverage and where deterministic logic is required.
-                </p>
-              </div>
-
-              {/* Stage 2 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5]">
-                  Stage 02
-                </span>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Build a focused prototype
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Implement vector indexing, retrieval pipelines, or tool calling on sample business data to validate response accuracy and grounding before rollout.
-                </p>
-              </div>
-
-              {/* Stage 3 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5]">
-                  Stage 03
-                </span>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Evaluate and integrate
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Benchmark citation fidelity, simulate edge cases, test guardrails, and connect the workflow to your internal systems via webhooks or APIs.
-                </p>
-              </div>
-
-              {/* Stage 4 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5]">
-                  Stage 04
-                </span>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Deploy and improve
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Deploy to your chosen cloud or on-prem environment. Establish monitoring, token cost tracking, human escalation queues, and training for your staff.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            4. CONCRETE CONSIDERATIONS & CREDIBILITY SECTION
-            ======================================================== */}
-        <section className="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#090909] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8 space-y-12">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-                Engineering Principles
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] font-heading">
-                Real considerations for deploying AI in production.
-              </h2>
-              <p className="text-sm md:text-base text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                We believe in straightforward engineering over marketing hype. Here is how we address real-world reliability, security, and operational expenses.
+              <p className="text-sm md:text-base text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                Capabilities are configured according to each project's scope rather than applied blindly.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Consideration 1 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <Shield className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Access Permissions & Security
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Systems only query documents and tools the assigned user role is authorized to see. Sensitive internal records remain isolated behind role-based access control.
-                </p>
-              </div>
-
-              {/* Consideration 2 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <FileSearch className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Source References & Citations
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Rather than generating unsupported statements, answers cite specific source documents, sections, or manual pages so your team can verify any claim instantly.
-                </p>
-              </div>
-
-              {/* Consideration 3 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <HelpCircle className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Missing Information Handling
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  When relevant documentation is absent, the system explicitly states it cannot answer and flags the missing topic for review—preventing fabricated answers.
-                </p>
-              </div>
-
-              {/* Consideration 4 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <Bot className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Human Review & Escalation
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  High-stakes operational decisions (such as refunds, contract changes, or customer complaints) always pause for explicit human authorization.
-                </p>
-              </div>
-
-              {/* Consideration 5 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <Layers className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Audit Trails & Observability
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Every user prompt, retrieved context chunk, confidence score, and external tool trigger is logged with transparent tracing for quality assurance.
-                </p>
-              </div>
-
-              {/* Consideration 6 */}
-              <div className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card space-y-3">
-                <div className="w-8 h-8 rounded-lg bg-[#FAFAFA] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center">
-                  <Cpu className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-                </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Predictable Operating Costs
-                </h3>
-                <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  We design with model-tier selection (e.g., small local models for classification, frontier models only for complex synthesis) to keep monthly inference fees controlled.
-                </p>
-              </div>
+              {[
+                {
+                  icon: Shield,
+                  title: "Access permissions",
+                  desc: "Ensure systems only retrieve files or trigger tools matching the signed-in user's role.",
+                },
+                {
+                  icon: FileSearch,
+                  title: "Source references",
+                  desc: "Cite relevant company documents or manual sections where applicable so staff can verify quickly.",
+                },
+                {
+                  icon: HelpCircle,
+                  title: "When information is missing",
+                  desc: "Instruct assistants to clearly say when approved documents do not contain an answer.",
+                },
+                {
+                  icon: Bot,
+                  title: "Human review & escalation",
+                  desc: "Keep sensitive business decisions or uncertain cases routed to your team for review.",
+                },
+                {
+                  icon: Layers,
+                  title: "Logging & monitoring",
+                  desc: "Track queries, retrieved sources, and workflow execution steps appropriate to your compliance needs.",
+                },
+                {
+                  icon: Cpu,
+                  title: "Operating & model costs",
+                  desc: "Plan API usage, vector hosting, and integration limits transparently before launch.",
+                },
+              ].map((card) => {
+                const Icon = card.icon;
+                return (
+                  <div
+                    key={card.title}
+                    className="p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-3"
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] flex items-center justify-center">
+                      <Icon className="w-4 h-4 text-[#5146E5] dark:text-[#62DDEB]" />
+                    </div>
+                    <h3 className="text-base font-bold text-[#15203A] dark:text-[#F4F7FF]">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                      {card.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* ========================================================
-            5. UPCOMING IN-HOUSE PRODUCTS CROSS-LINK
-            ======================================================== */}
-        <section className="py-12 bg-[#F1F1F1] dark:bg-[#111111] border-t border-[#DADADA] dark:border-[#303030] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-            <div className="p-8 sm:p-10 rounded-2xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        {/* 5. UPCOMING IN-HOUSE PRODUCTS CROSS-LINK */}
+        <section className="py-12 bg-[#EDF1FC] dark:bg-[#10172A] border-t border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+            <div className="p-8 sm:p-10 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="max-w-2xl space-y-2">
-                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F1F1F1] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-[#111111] dark:text-[#F5F5F5]">
-                  In-House Products
+                <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] text-[#5146E5] dark:text-[#62DDEB]">
+                  Upcoming Products
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#111111] dark:text-[#F5F5F5]">
-                  Looking for our upcoming products?
+                <h3 className="text-xl sm:text-2xl font-bold text-[#15203A] dark:text-[#F4F7FF]">
+                  Looking for our in-house AI products?
                 </h3>
-                <p className="text-sm text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                  Alongside custom engineering client projects, DataBuks is actively developing two dedicated in-house products: our autonomous Sales Agent and customizable Voice Agent.
+                <p className="text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                  Explore our Sales Agent and Customizable Voice Agent currently in development.
                 </p>
               </div>
 
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold rounded-xl border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] hover:bg-[#111111] hover:text-white dark:hover:bg-[#F5F5F5] dark:hover:text-[#090909] transition-all shrink-0"
+                className="btn-secondary px-5 py-3 text-xs shrink-0 group"
               >
-                <span>Explore Products by DataBuks</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>View Products by DataBuks</span>
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-[3px]" />
               </Link>
             </div>
           </div>
         </section>
 
-        {/* ========================================================
-            6. FINAL CALL TO ACTION
-            ======================================================== */}
-        <section className="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#090909] border-t border-[#DADADA] dark:border-[#303030] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8 text-center space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] font-heading max-w-2xl mx-auto">
+        {/* 6. FINAL CTA */}
+        <section className="py-16 md:py-24 bg-[#F7F9FF] dark:bg-[#080C18] border-t border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 text-center space-y-6">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF] font-heading max-w-2xl mx-auto">
               Ready to connect your business workflows to AI?
             </h2>
-            <p className="text-base text-[#555555] dark:text-[#B5B5B5] max-w-xl mx-auto leading-relaxed">
-              Tell us what your team spends time searching for, triaging, or repeating manually. We'll outline a practical architecture and initial prototype.
+            <p className="text-base text-[#52617B] dark:text-[#B6C2D9] max-w-xl mx-auto leading-relaxed">
+              Tell us what your team spends time searching for, triaging, or repeating manually. We'll discuss a practical approach.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
               <Link
                 to="/contact?service=ai-solutions"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#111111] hover:bg-[#262626] dark:bg-[#F5F5F5] dark:text-[#090909] dark:hover:bg-[#E5E5E5] rounded-xl shadow-subtle transition-all focus-ring active:scale-[0.99] group"
+                className="w-full sm:w-auto btn-primary px-6 py-3.5 text-sm group"
               >
                 <span>Discuss an AI Project</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
               </Link>
 
               <a
                 href={`${siteConfig.brand.whatsappUrl}%20regarding%20AI%20Solutions`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#111111] dark:text-[#F5F5F5] bg-[#FFFFFF] dark:bg-[#171717] hover:bg-[#EAEAEA] dark:hover:bg-[#222222] border border-[#DADADA] dark:border-[#303030] rounded-xl shadow-subtle transition-colors focus-ring"
+                className="w-full sm:w-auto btn-secondary px-6 py-3.5 text-sm bg-[#FFFFFF]/80 dark:bg-[#151E33]"
               >
-                <MessageSquare className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
+                <MessageSquare className="w-4 h-4 text-[#087C8B] dark:text-[#62DDEB]" />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>
-            <p className="text-xs text-[#555555] dark:text-[#B5B5B5] pt-4">
-              Engineering studio in Nagpur, India • Working worldwide
+            <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] pt-4">
+              Based in Nagpur, India. Working worldwide.
             </p>
           </div>
         </section>
       </main>
 
-      {/* Solution Detail Modal */}
       <SolutionDetailModal
         solution={activeModalSolution}
         onClose={() => setActiveModalSolution(null)}
@@ -503,4 +444,3 @@ export const AiSolutions: React.FC = () => {
 };
 
 export default AiSolutions;
-

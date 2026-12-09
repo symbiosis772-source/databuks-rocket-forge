@@ -12,12 +12,19 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
-    // 1. Check localStorage first
-    const stored = typeof window !== "undefined" ? localStorage.getItem("databuks-theme") : null;
-    if (stored === "dark") {
-      return "dark";
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("databuks-theme");
+        if (stored === "dark" || stored === "light") {
+          return stored;
+        }
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          return "dark";
+        }
+      } catch {
+        // ignore storage errors
+      }
     }
-    // 2. Strictly default to "light" (White & Black)
     return "light";
   });
 
@@ -30,24 +37,30 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.remove("dark");
       root.style.colorScheme = "light";
     }
-    try {
-      localStorage.setItem("databuks-theme", t);
-    } catch (e) {
-      // ignore localstorage errors
-    }
   };
 
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
 
-
-
   const toggleTheme = () => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+    setThemeState((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("databuks-theme", next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
   };
 
   const setTheme = (t: Theme) => {
+    try {
+      localStorage.setItem("databuks-theme", t);
+    } catch {
+      // ignore storage errors
+    }
     setThemeState(t);
   };
 

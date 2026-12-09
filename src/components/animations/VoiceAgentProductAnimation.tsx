@@ -1,153 +1,147 @@
-import React, { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Mic, PhoneCall, CheckCircle2, RotateCcw, Volume2 } from "lucide-react";
+import React from "react";
+import { motion } from "framer-motion";
+import { Mic, CheckCircle2, RotateCcw, Volume2 } from "lucide-react";
+import { MOTION_EASE, useArtworkPlayback } from "@/components/motion/MotionPrimitives";
 
 export const VoiceAgentProductAnimation: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
-  const [cycle, setCycle] = useState(0);
-  const [step, setStep] = useState(prefersReducedMotion ? 4 : 1);
+  const { containerRef, step, isSettled, isPaused, prefersReducedMotion, replay } =
+    useArtworkPlayback(4, 900);
 
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setStep(4);
-      return;
-    }
-    setStep(1);
-    const t2 = setTimeout(() => setStep(2), 1200);
-    const t3 = setTimeout(() => setStep(3), 2600);
-    const t4 = setTimeout(() => setStep(4), 4200);
-    return () => {
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
-    };
-  }, [cycle, prefersReducedMotion]);
-
-  // Waveform bars heights for live speech visualization
-  const waveformBars = [14, 28, 45, 20, 50, 32, 16, 42, 60, 35, 18, 48, 22, 10];
+  const waveformBars = [14, 28, 42, 22, 46, 30, 18, 40, 52, 34, 20, 44, 24, 14];
+  const waveActive = !prefersReducedMotion && !isPaused && !isSettled && step >= 1;
 
   return (
-    <div className="rounded-2xl border border-[#DADADA] dark:border-[#303030] bg-[#FFFFFF] dark:bg-[#171717] p-5 sm:p-7 shadow-card space-y-4 transition-colors duration-200">
+    <div
+      ref={containerRef}
+      className="rounded-3xl border border-[#D9E1F1] dark:border-[#2B3853] bg-[#FFFFFF] dark:bg-[#151E33] p-5 sm:p-6 shadow-card space-y-4 transition-colors duration-200"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#DADADA] dark:border-[#303030]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#D9E1F1] dark:border-[#2B3853]">
         <div className="flex items-center gap-2">
-          <Mic className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-          <span className="text-xs font-bold text-[#111111] dark:text-[#F5F5F5]">
-            Customizable Voice Agent Interface
+          <Mic className="w-4 h-4 text-[#087C8B] dark:text-[#62DDEB]" />
+          <span className="text-xs font-bold text-[#15203A] dark:text-[#F4F7FF]">
+            Customizable Voice Conversation Flow
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#FAFAFA] dark:bg-[#111111] text-[#555555] dark:text-[#B5B5B5] border border-[#DADADA] dark:border-[#303030]">
+          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EDF1FC] dark:bg-[#10172A] text-[#5146E5] dark:text-[#62DDEB] border border-[#D9E1F1] dark:border-[#2B3853]">
             Concept preview
           </span>
           <button
             type="button"
-            onClick={() => setCycle((c) => c + 1)}
-            className="p-1 rounded text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5]"
+            onClick={replay}
+            className="p-1.5 rounded-lg text-[#52617B] dark:text-[#B6C2D9] hover:text-[#15203A] dark:hover:text-[#F4F7FF] hover:bg-[#EDF1FC] dark:hover:bg-[#10172A] transition-colors focus-ring"
             title="Replay conversation"
-            aria-label="Replay conversation"
+            aria-label="Replay Voice Agent preview"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Main Animated Canvas */}
-      <div
-        key={cycle}
-        className="relative bg-[#FAFAFA] dark:bg-[#090909] rounded-xl p-4 sm:p-5 border border-[#DADADA] dark:border-[#303030] space-y-4"
-      >
-        {/* Animated Audio Waveform */}
-        <div className="p-4 rounded-xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] flex flex-col items-center justify-center space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#555555] dark:text-[#B5B5B5]">
-            <Volume2 className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
+      {/* Dimensional Canvas */}
+      <div className="relative bg-[#0B1124] rounded-2xl p-4 sm:p-5 border border-[#2B3853] space-y-4 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-[#62DDEB]/15 blur-[60px] pointer-events-none"
+        />
+
+        {/* Luminous Waveform Bar Visualization (briefly animates, then settles cleanly) */}
+        <div className="relative z-10 p-4 rounded-xl bg-[#10172A] border border-[#2B3853] flex flex-col items-center justify-center space-y-2.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#B6C2D9]">
+            <Volume2 className="w-3.5 h-3.5 text-[#62DDEB]" />
             <span>
-              {step < 4 ? "Live Audio Stream (Sampling at 24kHz)" : "Call Settled • Summary Generated"}
+              {waveActive ? "Sample voice interaction active" : "Conversation completed"}
             </span>
           </div>
 
-          {/* Waveform Bars */}
-          <div className="flex items-center justify-center gap-1.5 h-12 w-full max-w-xs">
+          <div className="flex items-center justify-center gap-1.5 h-12 w-full max-w-xs" aria-hidden="true">
             {waveformBars.map((height, idx) => (
               <motion.div
                 key={idx}
                 animate={
-                  step < 4 && !prefersReducedMotion
+                  waveActive
                     ? {
-                        height: [10, height, 12],
-                        opacity: [0.4, 1, 0.5],
+                        height: [12, height, 14],
+                        opacity: [0.55, 1, 0.6],
                       }
-                    : { height: 12, opacity: 0.3 }
+                    : { height: Math.max(10, Math.round(height * 0.42)), opacity: 0.75 }
                 }
                 transition={{
-                  repeat: step < 4 ? Infinity : 0,
+                  repeat: waveActive ? Infinity : 0,
                   repeatType: "reverse",
-                  duration: 0.45 + (idx % 4) * 0.12,
-                  delay: (idx * 0.04),
+                  duration: 0.5 + (idx % 4) * 0.12,
+                  delay: idx * 0.04,
                 }}
-                className="w-1.5 rounded-full bg-[#111111] dark:bg-[#F5F5F5]"
-                style={{ height: prefersReducedMotion ? 12 : undefined }}
+                className={`w-1.5 rounded-full ${
+                  idx % 2 === 0 ? "bg-[#62DDEB]" : "bg-[#635BFF]"
+                }`}
+                style={{
+                  height: prefersReducedMotion ? Math.max(10, Math.round(height * 0.42)) : undefined,
+                }}
               />
             ))}
           </div>
         </div>
 
-        {/* Live Conversation Transcript Simulation */}
-        <div className="space-y-2">
-          {/* User utterance */}
+        {/* Sample Conversation Steps */}
+        <div className="relative z-10 space-y-2.5">
           <motion.div
-            animate={{ opacity: step >= 1 ? 1 : 0.4 }}
-            className="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] text-xs space-y-1"
+            initial={false}
+            animate={{ opacity: step >= 1 || step === 0 || prefersReducedMotion ? 1 : 0.45 }}
+            transition={{ duration: 0.35, ease: MOTION_EASE }}
+            className="p-3 rounded-xl bg-[#151E33] border border-[#2B3853] text-xs space-y-1"
           >
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#555555] dark:text-[#B5B5B5]">
-              <span>Customer Voice Input</span>
-              <span>00:03</span>
+            <div className="flex items-center justify-between text-[10px] font-medium text-[#62DDEB]">
+              <span>Caller question (sample)</span>
             </div>
-            <p className="text-[#111111] dark:text-[#F5F5F5]">
-              &ldquo;Hello, I'd like to check dispatch status for our Nagpur pipeline order.&rdquo;
+            <p className="text-[#F4F7FF]">
+              &ldquo;Hi, I'd like to book an appointment for a product walkthrough next Tuesday.&rdquo;
             </p>
           </motion.div>
 
-          {/* Voice Agent reply */}
           <motion.div
+            initial={false}
             animate={{
-              opacity: step >= 2 ? 1 : 0.3,
-              y: step >= 2 ? 0 : 3,
+              opacity: step >= 2 || prefersReducedMotion ? 1 : 0.45,
+              y: step >= 2 || prefersReducedMotion ? 0 : 4,
             }}
-            className="p-2.5 rounded-lg bg-[#F1F1F1] dark:bg-[#111111] border border-[#DADADA] dark:border-[#303030] text-xs space-y-1"
+            transition={{ duration: 0.35, ease: MOTION_EASE }}
+            className="p-3 rounded-xl bg-[#1A2540] border border-[#3B4C70] text-xs space-y-1"
           >
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#555555] dark:text-[#B5B5B5]">
-              <span>Voice Agent Speech (Neural TTS)</span>
-              <span>00:07</span>
+            <div className="flex items-center justify-between text-[10px] font-medium text-[#A5B4FC]">
+              <span>Voice assistant response (sample)</span>
             </div>
-            <p className="text-[#111111] dark:text-[#F5F5F5]">
-              &ldquo;I found Order #8104. It cleared inspection this morning and is loaded for transit tomorrow at 9 AM.&rdquo;
+            <p className="text-[#F4F7FF]">
+              &ldquo;Tuesday afternoon has open slots. Would 2:00 PM work for your team, or would you prefer to speak with a specialist first?&rdquo;
             </p>
           </motion.div>
 
-          {/* Settled State Confirmation */}
           <motion.div
+            initial={false}
             animate={{
-              opacity: step >= 4 ? 1 : 0.3,
-              scale: step >= 4 ? 1 : 0.98,
+              opacity: step >= 4 || prefersReducedMotion ? 1 : 0.45,
+              borderColor:
+                step >= 4 || prefersReducedMotion ? "rgba(98, 221, 235, 0.7)" : "#2B3853",
             }}
-            className="p-3 rounded-xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#111111] dark:border-[#F5F5F5] flex items-center justify-between text-xs"
+            transition={{ duration: 0.35, ease: MOTION_EASE }}
+            className="p-3 rounded-xl bg-[#10172A] border border-[#2B3853] flex items-center justify-between text-xs"
           >
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
-              <span className="font-bold text-[#111111] dark:text-[#F5F5F5]">
-                Call Completed • Audio & Transcript Logged
+              <CheckCircle2 className="w-4 h-4 text-[#62DDEB] shrink-0" />
+              <span className="font-semibold text-[#F4F7FF]">
+                Summary recorded & passed to team
               </span>
             </div>
-            <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#111111] text-white dark:bg-[#F5F5F5] dark:text-[#090909]">
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#635BFF] text-white">
               Settled
             </span>
           </motion.div>
         </div>
       </div>
 
-      <p className="text-xs text-[#555555] dark:text-[#B5B5B5] text-center">
-        Concept preview: Natural voice interaction configured around your business FAQs, orders, and appointment schedules.
+      <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] text-center">
+        Concept preview: Customisation options are discussed and configured around your business conversations.
       </p>
     </div>
   );

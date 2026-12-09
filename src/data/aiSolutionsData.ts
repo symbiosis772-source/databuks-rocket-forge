@@ -244,7 +244,7 @@ export const aiSolutionsData: AiSolution[] = [
     steps: [
       { name: "Document Ingest", type: "input", detail: "PDF, scan, or image upload" },
       { name: "Structured Parsing", type: "ai", detail: "Extracts key-value pairs & line items" },
-      { name: "Validation Check", type: "deterministic", detail: "Mathematical & schema validation" },
+      { name: "Detail Check", type: "deterministic", detail: "Mathematical & format validation" },
       { name: "Review or Commit", type: "human", detail: "High-confidence auto-commit; exceptions to review" },
     ],
     whoIsThisFor: "Finance teams, freight forwarders, property administrators, and back-office operations processing repetitive vendor paperwork.",
@@ -259,7 +259,7 @@ export const aiSolutionsData: AiSolution[] = [
       "Confidence scoring per extracted field",
       "Lightweight human-in-the-loop review interface for exceptions",
     ],
-    limitationsAndReview: "Low-confidence extractions or documents failing schema validation are automatically isolated for manual review before any database commit.",
+    limitationsAndReview: "Uncertain extractions or documents failing format checks are automatically isolated for manual review before any database update.",
   },
 
   // ----------------------------------------------------

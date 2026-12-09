@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import HomeHero from "@/components/home/HomeHero";
 import HomeServices from "@/components/home/HomeServices";
-import HomeAiSection from "@/components/home/HomeAiSection";
 import ProblemSolutionSection from "@/components/home/ProblemSolutionSection";
+import HomeAiSection from "@/components/home/HomeAiSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import WorkInvitation from "@/components/home/WorkInvitation";
 import FaqSection from "@/components/home/FaqSection";
@@ -24,37 +24,37 @@ export const Home: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>DataBuks — Technology That Works For Your Business</title>
+        <title>DataBuks — Websites, Apps and AI for Your Business</title>
         <meta
           name="description"
-          content="DataBuks builds websites, applications and connected workflows for businesses and founders worldwide—helping you serve customers and simplify everyday operations. Based in Nagpur, India. Working worldwide."
+          content="We build websites, custom software, RAG systems and automated workflows for businesses and founders worldwide. Based in Nagpur, India. Working worldwide."
         />
         <link rel="canonical" href="https://databuks.org/" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] transition-colors duration-200">
-        {/* 1. Hero with Cinematic Digital Network Artwork & Agency Offer */}
+      <main className="min-h-screen bg-[#F7F9FF] dark:bg-[#080C18] text-[#15203A] dark:text-[#F4F7FF] transition-colors duration-200">
+        {/* 1. Hero with Dimensional Connected-Software Artwork */}
         <HomeHero />
 
-        {/* 2. Four Services with Practical Business Needs & Examples */}
+        {/* 2. Services in Balanced 2x2 Grid */}
         <HomeServices />
 
-        {/* 2.5 Concise AI Capabilities Section */}
-        <HomeAiSection />
-
-        {/* 3. Compact Problem-to-Solution Section */}
+        {/* 3. Business Problem -> Solution Interactive Feature */}
         <ProblemSolutionSection />
 
-        {/* 4. One Concise Delivery Process with Secondary Systems Artwork */}
+        {/* 4. AI Capabilities Feature */}
+        <HomeAiSection />
+
+        {/* 5. Compact Delivery Process */}
         <ProcessSection />
 
-        {/* 5. Link to Real Client Work */}
+        {/* 6. Portfolio Invitation */}
         <WorkInvitation />
 
-        {/* 6. Five Useful FAQs */}
+        {/* 7. Five Useful FAQs */}
         <FaqSection />
 
-        {/* 7. Final Enquiry Call to Action */}
+        {/* 8. Final Enquiry CTA */}
         <FinalCtaSection />
       </main>
     </>

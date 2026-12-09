@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { siteConfig } from "@/config/siteConfig";
 import ContactConnectionAnimation from "@/components/animations/ContactConnectionAnimation";
+import { RevealGroup } from "@/components/motion/MotionPrimitives";
 import {
   Send,
   MessageSquare,
@@ -37,7 +38,6 @@ export const Contact: React.FC = () => {
 
     if (solutionParam) {
       setService("AI Agents & Integrations");
-      // Format solution slug into a readable title (e.g. company-knowledge-assistant -> Company Knowledge Assistant)
       const formattedTitle = solutionParam
         .split("-")
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
@@ -45,7 +45,7 @@ export const Contact: React.FC = () => {
       setDescription(
         (prev) =>
           prev ||
-          `I am interested in discussing the "${formattedTitle}" solution for our business. Here are details about our workflow, documents, and current bottlenecks:`
+          `I am interested in discussing the "${formattedTitle}" solution for our business. Here are details about our workflow, documents, and current needs:`
       );
     } else if (serviceParam || productParam) {
       const lower = (serviceParam || productParam || "").toLowerCase();
@@ -62,7 +62,6 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     setErrorMessage(null);
 
-    // Validation
     if (!name.trim()) {
       setErrorMessage("Please enter your name.");
       return;
@@ -85,7 +84,6 @@ export const Contact: React.FC = () => {
 
     setLoading(true);
 
-    // Reliable enquiry acceptance without budget field
     setTimeout(() => {
       try {
         const lead = {
@@ -105,7 +103,7 @@ export const Contact: React.FC = () => {
 
         setLoading(false);
         setSubmitted(true);
-      } catch (err) {
+      } catch {
         setLoading(false);
         setErrorMessage("Something went wrong saving your enquiry. Please use our direct WhatsApp option below.");
       }
@@ -119,60 +117,63 @@ export const Contact: React.FC = () => {
     window.open(`https://wa.me/918788606608?text=${text}`, "_blank");
   };
 
+  const inputClass =
+    "w-full px-4 py-3 rounded-xl border border-[#D9E1F1] dark:border-[#2B3853] bg-[#F7F9FF] dark:bg-[#080C18] text-[#15203A] dark:text-[#F4F7FF] placeholder:text-[#52617B]/65 dark:placeholder:text-[#B6C2D9]/60 text-sm focus:outline-none focus:border-[#5146E5] dark:focus:border-[#635BFF] focus:ring-2 focus:ring-[#5146E5]/20 dark:focus:ring-[#635BFF]/25 transition-colors";
+
   return (
     <>
       <Helmet>
-        <title>Let’s Understand Your Project — Contact DataBuks Nagpur</title>
+        <title>Let’s Understand Your Project — Contact DataBuks</title>
         <meta
           name="description"
-          content="Discuss your website, custom software application, or business automation project with DataBuks. Direct developer consultation in English and Hindi. Based in Nagpur, India."
+          content="Discuss your website, custom software application, or AI workflow project with DataBuks. Direct developer consultation in English and Hindi."
         />
         <link rel="canonical" href="https://databuks.org/contact" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] transition-colors duration-200">
+      <main className="min-h-screen bg-[#F7F9FF] dark:bg-[#080C18] text-[#15203A] dark:text-[#F4F7FF] transition-colors duration-200">
         {/* Header Hero */}
-        <section className="bg-[#F1F1F1] dark:bg-[#111111] border-b border-[#DADADA] dark:border-[#303030] py-14 md:py-18 transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-            <div className="max-w-3xl space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
+        <section className="bg-[#EDF1FC] dark:bg-[#10172A] border-b border-[#D9E1F1] dark:border-[#2B3853] py-14 md:py-18 transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+            <RevealGroup className="max-w-3xl space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
                 Start a Conversation
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF]">
                 Let’s understand your project.
               </h1>
-              <p className="text-base sm:text-lg text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                Tell us what you're looking to build. We'll review your requirements and respond with straightforward questions or an initial consultation.
+              <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                Tell us what you're looking to build. We'll review your requirements and respond with straightforward questions or schedule an initial conversation.
               </p>
-            </div>
+            </RevealGroup>
           </div>
         </section>
 
-        {/* Main Content Area */}
-        <section className="py-12 md:py-18 bg-[#FAFAFA] dark:bg-[#090909] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+        {/* Main Content */}
+        <section className="py-12 md:py-18 bg-[#F7F9FF] dark:bg-[#080C18] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              {/* Left Column: Contact Form */}
-              <div className="lg:col-span-7 bg-[#FFFFFF] dark:bg-[#171717] rounded-2xl p-6 sm:p-8 md:p-10 border border-[#DADADA] dark:border-[#303030] shadow-card">
+              {/* Left Column: Form */}
+              <div className="lg:col-span-7 bg-[#FFFFFF] dark:bg-[#151E33] rounded-2xl p-6 sm:p-8 md:p-10 border border-[#D9E1F1] dark:border-[#2B3853] shadow-card">
                 {submitted ? (
                   <div className="py-8 text-center space-y-4 animate-in fade-in duration-300">
-                    <div className="w-16 h-16 rounded-full bg-[#F1F1F1] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] border border-[#DADADA] dark:border-[#303030] flex items-center justify-center mx-auto shadow-subtle">
+                    <div className="w-16 h-16 rounded-full bg-[#EDF1FC] dark:bg-[#10172A] text-[#087C8B] dark:text-[#62DDEB] border border-[#D9E1F1] dark:border-[#2B3853] flex items-center justify-center mx-auto shadow-subtle">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h2 className="text-2xl font-bold text-[#111111] dark:text-[#F5F5F5]">
+                    <h2 className="text-2xl font-bold text-[#15203A] dark:text-[#F4F7FF]">
                       Thank you, {name}!
                     </h2>
-                    <p className="text-sm md:text-base text-[#555555] dark:text-[#B5B5B5] max-w-md mx-auto leading-relaxed">
-                      We have received your project details. A member of our development team will review your requirements and reach out via your preferred method ({preferredMethod}).
+                    <p className="text-sm md:text-base text-[#52617B] dark:text-[#B6C2D9] max-w-md mx-auto leading-relaxed">
+                      We have received your project details. A member of our team will review your requirements and reach out via your preferred method ({preferredMethod}).
                     </p>
-                    <div className="pt-4 border-t border-[#DADADA] dark:border-[#303030] max-w-md mx-auto space-y-3">
-                      <p className="text-xs text-[#555555] dark:text-[#B5B5B5]">
-                        Prefer to discuss immediately? You can also message us directly on WhatsApp with your note:
+                    <div className="pt-4 border-t border-[#D9E1F1] dark:border-[#2B3853] max-w-md mx-auto space-y-3">
+                      <p className="text-xs text-[#52617B] dark:text-[#B6C2D9]">
+                        Prefer to discuss immediately? Message us directly on WhatsApp with your note:
                       </p>
                       <button
                         type="button"
                         onClick={handleWhatsAppRedirect}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#111111] hover:bg-[#262626] dark:bg-[#F5F5F5] dark:text-[#090909] dark:hover:bg-[#E5E5E5] rounded-lg shadow-subtle transition-colors"
+                        className="btn-primary px-5 py-2.5 text-xs"
                       >
                         <MessageSquare className="w-4 h-4" />
                         <span>Open WhatsApp with your note</span>
@@ -181,18 +182,16 @@ export const Contact: React.FC = () => {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                    {/* Error Banner */}
                     {errorMessage && (
-                      <div className="p-3.5 rounded-lg bg-[#F1F1F1] dark:bg-[#111111] border border-[#111111] dark:border-[#F5F5F5] text-[#111111] dark:text-[#F5F5F5] text-xs sm:text-sm flex items-start gap-2.5">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#111111] dark:text-[#F5F5F5]" />
+                      <div className="p-3.5 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#5146E5] dark:border-[#635BFF] text-[#15203A] dark:text-[#F4F7FF] text-xs sm:text-sm flex items-start gap-2.5">
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#5146E5] dark:text-[#62DDEB]" />
                         <span>{errorMessage}</span>
                       </div>
                     )}
 
-                    {/* Name */}
                     <div>
-                      <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5] mb-1.5">
-                        Your Name <span className="text-[#555555] dark:text-[#B5B5B5]">*</span>
+                      <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF] mb-1.5">
+                        Your Name <span className="text-[#5146E5] dark:text-[#62DDEB]">*</span>
                       </label>
                       <input
                         id="name"
@@ -201,31 +200,30 @@ export const Contact: React.FC = () => {
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Ramesh Patel"
                         required
-                        className="w-full px-4 py-3 rounded-lg border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#888888] text-sm focus:outline-none focus:border-[#111111] dark:focus:border-[#F5F5F5] focus:ring-1 focus:ring-[#111111] dark:focus:ring-[#F5F5F5]"
+                        className={inputClass}
                       />
                     </div>
 
-                    {/* Email and Phone Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5] mb-1.5">
-                          WhatsApp / Phone Number <span className="text-[#555555] dark:text-[#B5B5B5]">*</span>
+                        <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF] mb-1.5">
+                          WhatsApp / Phone Number <span className="text-[#5146E5] dark:text-[#62DDEB]">*</span>
                         </label>
                         <input
                           id="phone"
                           type="tel"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          placeholder="e.g. 98765 43210"
-                          className="w-full px-4 py-3 rounded-lg border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#888888] text-sm focus:outline-none focus:border-[#111111] dark:focus:border-[#F5F5F5] focus:ring-1 focus:ring-[#111111] dark:focus:ring-[#F5F5F5]"
+                          placeholder="e.g. +91 98765 43210"
+                          className={inputClass}
                         />
-                        <span className="text-[11px] text-[#555555] dark:text-[#B5B5B5] mt-1 block">
+                        <span className="text-[11px] text-[#52617B] dark:text-[#B6C2D9] mt-1 block">
                           Provide at least phone or email
                         </span>
                       </div>
 
                       <div>
-                        <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5] mb-1.5">
+                        <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF] mb-1.5">
                           Email Address
                         </label>
                         <input
@@ -234,84 +232,79 @@ export const Contact: React.FC = () => {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@business.com"
-                          className="w-full px-4 py-3 rounded-lg border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#888888] text-sm focus:outline-none focus:border-[#111111] dark:focus:border-[#F5F5F5] focus:ring-1 focus:ring-[#111111] dark:focus:ring-[#F5F5F5]"
+                          className={inputClass}
                         />
                       </div>
                     </div>
 
-                    {/* Service Needed */}
                     <div>
-                      <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5] mb-1.5">
-                        Service Needed <span className="text-[#555555] dark:text-[#B5B5B5]">*</span>
+                      <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF] mb-1.5">
+                        Service or Product <span className="text-[#5146E5] dark:text-[#62DDEB]">*</span>
                       </label>
                       <select
                         id="service"
                         value={service}
                         onChange={(e) => setService(e.target.value)}
                         required
-                        className="w-full px-4 py-3 rounded-lg border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] text-sm focus:outline-none focus:border-[#111111] dark:focus:border-[#F5F5F5] focus:ring-1 focus:ring-[#111111] dark:focus:ring-[#F5F5F5]"
+                        className={inputClass}
                       >
-                        <option value="" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Select a service category...</option>
-                        <option value="Website Development" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Website Development (Business site, e-commerce, catalogue)</option>
-                        <option value="Apps & Custom Software" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Apps & Custom Software (Customer portal, ERP, MVP)</option>
-                        <option value="Business Automation" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Business Automation (WhatsApp alerts, CRM sync, reporting)</option>
-                        <option value="AI Agents & Integrations" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Custom AI Solutions & Agents (RAG systems, triage, workflow agents)</option>
-                        <option value="Sales Agent (In-House Product)" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Sales Agent (In-House Product — Concept / Early Access)</option>
-                        <option value="Customizable Voice Agent (In-House Product)" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Customizable Voice Agent (In-House Product — Early Access)</option>
-                        <option value="Other / Not Sure" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Other / Need guidance</option>
+                        <option value="">Select a service category...</option>
+                        <option value="Website Development">Websites & E-commerce (Business site, store, catalogue)</option>
+                        <option value="Apps & Custom Software">Apps & Custom Software (Customer portal, ERP, MVP)</option>
+                        <option value="Business Automation">Automation & Integrations (CRM sync, alerts, reporting)</option>
+                        <option value="AI Agents & Integrations">AI Agents & RAG Systems (Knowledge search, triage)</option>
+                        <option value="Sales Agent (In-House Product)">Sales Agent (Upcoming Product — Early Enquiry)</option>
+                        <option value="Customizable Voice Agent (In-House Product)">Customizable Voice Agent (Upcoming Product — Early Enquiry)</option>
+                        <option value="Other / Not Sure">Other / Need guidance</option>
                       </select>
                     </div>
 
-                    {/* Project Description */}
                     <div>
-                      <label htmlFor="description" className="block text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5] mb-1.5">
-                        Project Description <span className="text-[#555555] dark:text-[#B5B5B5]">*</span>
+                      <label htmlFor="description" className="block text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF] mb-1.5">
+                        Project Description <span className="text-[#5146E5] dark:text-[#62DDEB]">*</span>
                       </label>
                       <textarea
                         id="description"
                         rows={4}
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
-                        placeholder="Tell us what you want to achieve, key features, reference websites, or current operational bottlenecks..."
+                        placeholder="Tell us what you want to achieve, key features, reference websites, or current workflow bottlenecks..."
                         required
-                        className="w-full px-4 py-3 rounded-lg border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#888888] text-sm focus:outline-none focus:border-[#111111] dark:focus:border-[#F5F5F5] focus:ring-1 focus:ring-[#111111] dark:focus:ring-[#F5F5F5]"
+                        className={inputClass}
                       />
                     </div>
 
-                    {/* Preferred Contact Method */}
                     <div>
-                      <label htmlFor="method" className="block text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5] mb-1.5">
+                      <label htmlFor="method" className="block text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF] mb-1.5">
                         Preferred Contact Method
                       </label>
                       <select
                         id="method"
                         value={preferredMethod}
                         onChange={(e) => setPreferredMethod(e.target.value)}
-                        className="w-full px-4 py-3 rounded-lg border border-[#DADADA] dark:border-[#303030] bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] text-sm focus:outline-none focus:border-[#111111] dark:focus:border-[#F5F5F5] focus:ring-1 focus:ring-[#111111] dark:focus:ring-[#F5F5F5]"
+                        className={inputClass}
                       >
-                        <option value="WhatsApp" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">WhatsApp Message</option>
-                        <option value="Phone call" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Phone Call</option>
-                        <option value="Email" className="bg-[#FFFFFF] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5]">Email</option>
+                        <option value="WhatsApp">WhatsApp Message</option>
+                        <option value="Phone call">Phone Call</option>
+                        <option value="Email">Email</option>
                       </select>
                     </div>
 
-                    {/* Privacy Microcopy */}
-                    <p className="text-[11px] text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                      We respect your privacy. The information you share is only used to review your requirements and discuss your project. We do not sell your contact information or send spam.
+                    <p className="text-[11px] text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                      We respect your privacy. The information you share is only used to review your requirements and discuss your project.
                     </p>
 
-                    {/* Submit Button */}
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#111111] hover:bg-[#262626] dark:bg-[#F5F5F5] dark:text-[#090909] dark:hover:bg-[#E5E5E5] disabled:opacity-50 rounded-xl shadow-subtle transition-all focus-ring active:scale-[0.99] group"
+                      className="w-full btn-primary px-6 py-3.5 text-sm disabled:opacity-50 group"
                     >
                       {loading ? (
                         <span>Submitting enquiry...</span>
                       ) : (
                         <>
                           <span>Submit Project Enquiry</span>
-                          <Send className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                          <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
                         </>
                       )}
                     </button>
@@ -319,21 +312,20 @@ export const Contact: React.FC = () => {
                 )}
               </div>
 
-              {/* Right Column: Direct Contact & WhatsApp Alternatives */}
+              {/* Right Column */}
               <div className="lg:col-span-5 space-y-6">
                 <ContactConnectionAnimation />
 
-                {/* Fast WhatsApp Box */}
-                <div className="bg-[#F1F1F1] dark:bg-[#111111] rounded-2xl p-6 sm:p-7 border border-[#DADADA] dark:border-[#303030] space-y-4 shadow-subtle">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] text-[#111111] dark:text-[#F5F5F5] flex items-center justify-center shadow-xs">
+                <div className="bg-[#EDF1FC] dark:bg-[#10172A] rounded-2xl p-6 sm:p-7 border border-[#D9E1F1] dark:border-[#2B3853] space-y-4 shadow-subtle">
+                  <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] text-[#087C8B] dark:text-[#62DDEB] flex items-center justify-center shadow-xs">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#111111] dark:text-[#F5F5F5]">
+                    <h3 className="text-lg font-bold text-[#15203A] dark:text-[#F4F7FF]">
                       Prefer a quick chat?
                     </h3>
-                    <p className="text-xs md:text-sm text-[#555555] dark:text-[#B5B5B5] mt-1 leading-relaxed">
-                      You can message us directly on WhatsApp. We typically respond promptly during business hours.
+                    <p className="text-xs md:text-sm text-[#52617B] dark:text-[#B6C2D9] mt-1 leading-relaxed">
+                      You can message us directly on WhatsApp. We respond promptly during studio hours.
                     </p>
                   </div>
 
@@ -341,65 +333,63 @@ export const Contact: React.FC = () => {
                     href={siteConfig.brand.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 text-xs font-semibold text-white bg-[#111111] hover:bg-[#262626] dark:bg-[#F5F5F5] dark:text-[#090909] dark:hover:bg-[#E5E5E5] rounded-xl shadow-subtle transition-colors"
+                    className="w-full btn-primary py-3 px-4 text-xs"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Chat on WhatsApp ({siteConfig.brand.phoneDisplay})</span>
                   </a>
 
-                  <div className="pt-2 text-xs text-[#555555] dark:text-[#B5B5B5] font-semibold">
+                  <div className="pt-2 text-xs text-[#52617B] dark:text-[#B6C2D9] font-semibold">
                     ✓ {siteConfig.brand.supportedLanguages}
                   </div>
                 </div>
 
-                {/* Office & Direct Details */}
-                <div className="bg-[#FFFFFF] dark:bg-[#171717] rounded-2xl p-6 sm:p-7 border border-[#DADADA] dark:border-[#303030] space-y-4 shadow-card">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5]">
+                <div className="bg-[#FFFFFF] dark:bg-[#151E33] rounded-2xl p-6 sm:p-7 border border-[#D9E1F1] dark:border-[#2B3853] space-y-4 shadow-card">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB]">
                     Direct Contact Details
                   </h3>
 
-                  <div className="space-y-3 text-xs md:text-sm text-[#111111] dark:text-[#F5F5F5]">
+                  <div className="space-y-3 text-xs md:text-sm text-[#15203A] dark:text-[#F4F7FF]">
                     <div className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5] shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 text-[#5146E5] dark:text-[#62DDEB] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="block text-[#111111] dark:text-[#F5F5F5] font-semibold">Location</strong>
-                        <span className="text-[#555555] dark:text-[#B5B5B5]">{siteConfig.brand.addressSummary}</span>
+                        <strong className="block text-[#15203A] dark:text-[#F4F7FF] font-semibold">Location</strong>
+                        <span className="text-[#52617B] dark:text-[#B6C2D9]">{siteConfig.brand.addressSummary}</span>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <Phone className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5] shrink-0 mt-0.5" />
+                      <Phone className="w-4 h-4 text-[#5146E5] dark:text-[#62DDEB] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="block text-[#111111] dark:text-[#F5F5F5] font-semibold">Phone / WhatsApp</strong>
-                        <span className="text-[#555555] dark:text-[#B5B5B5]">{siteConfig.brand.phoneDisplay}</span>
+                        <strong className="block text-[#15203A] dark:text-[#F4F7FF] font-semibold">Phone / WhatsApp</strong>
+                        <span className="text-[#52617B] dark:text-[#B6C2D9]">{siteConfig.brand.phoneDisplay}</span>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <Mail className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5] shrink-0 mt-0.5" />
+                      <Mail className="w-4 h-4 text-[#5146E5] dark:text-[#62DDEB] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="block text-[#111111] dark:text-[#F5F5F5] font-semibold">Email</strong>
-                        <span className="text-[#555555] dark:text-[#B5B5B5]">{siteConfig.brand.email}</span>
+                        <strong className="block text-[#15203A] dark:text-[#F4F7FF] font-semibold">Email</strong>
+                        <span className="text-[#52617B] dark:text-[#B6C2D9]">{siteConfig.brand.email}</span>
                       </div>
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <Clock className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5] shrink-0 mt-0.5" />
+                      <Clock className="w-4 h-4 text-[#5146E5] dark:text-[#62DDEB] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="block text-[#111111] dark:text-[#F5F5F5] font-semibold">Working Hours</strong>
-                        <span className="text-[#555555] dark:text-[#B5B5B5]">Monday – Saturday, 10:00 AM – 7:00 PM IST</span>
+                        <strong className="block text-[#15203A] dark:text-[#F4F7FF] font-semibold">Working Hours</strong>
+                        <span className="text-[#52617B] dark:text-[#B6C2D9]">Monday – Saturday, 10:00 AM – 7:00 PM IST</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* What happens next box */}
-                <div className="bg-[#FFFFFF] dark:bg-[#171717] rounded-2xl p-6 border border-[#DADADA] dark:border-[#303030] space-y-2.5 shadow-card">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5]">
+                <div className="bg-[#FFFFFF] dark:bg-[#151E33] rounded-2xl p-6 border border-[#D9E1F1] dark:border-[#2B3853] space-y-2.5 shadow-card">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB]">
                     What happens next?
                   </h3>
-                  <ol className="space-y-2 text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed list-decimal pl-4">
-                    <li>We review your requirements and check technical feasibility.</li>
+                  <ol className="space-y-2 text-xs text-[#52617B] dark:text-[#B6C2D9] leading-relaxed list-decimal pl-4">
+                    <li>We review your requirements and check feasibility.</li>
                     <li>We reach out with clarifying questions or schedule a brief call.</li>
                     <li>We prepare a written scope breakdown and milestone estimate.</li>
                   </ol>

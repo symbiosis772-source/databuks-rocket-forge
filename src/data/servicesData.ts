@@ -39,7 +39,7 @@ export const servicesData: Record<string, ServicePageData> = {
     name: "Website Development",
     shortTagline: "Present your business clearly and give customers an easy way to enquire, book or buy.",
     heroHeadline: "Business websites built to turn visitors into real enquiries.",
-    heroSubtitle: "We design and develop clean, fast-loading websites that communicate your credibility, explain what you offer, and make it effortless for customers across India to contact you.",
+    heroSubtitle: "We design and develop clean, fast-loading websites that communicate your credibility, explain what you offer, and make it effortless for customers worldwide to contact you.",
     whoIsThisFor: {
       summary: "Ideal for growing businesses that want a polished online presence that represents their real standard of work.",
       points: [
@@ -414,8 +414,8 @@ export const servicesData: Record<string, ServicePageData> = {
         description: "An AI assistant trained strictly on your approved business documentation can answer standard inquiries accurately 24/7.",
       },
       {
-        title: "Hallucinations and unpredictable answers",
-        description: "Generic AI chatbots can make up false claims. We build retrieval-augmented systems that answer ONLY from your verified business materials with strict fallback instructions.",
+        title: "Unpredictable or ungrounded AI replies",
+        description: "Generic chatbots can guess when context is missing. We build retrieval systems that answer strictly from your approved materials and escalate when an answer is unavailable.",
       },
       {
         title: "Lack of human escalation when an enquiry gets serious",
@@ -461,7 +461,7 @@ export const servicesData: Record<string, ServicePageData> = {
       steps: [
         { number: "01", title: "Feasibility & Use-Case Definition", detail: "We identify specific, bounded tasks where AI delivers real measurable value without unnecessary risk." },
         { number: "02", title: "Data Preparation & Guardrails", detail: "We curate your reference documents, write strict system prompts, and establish fallback rules." },
-        { number: "03", title: "Prototype & Evaluation", detail: "We benchmark responses against real-world test cases to ensure accuracy and eliminate hallucinations." },
+        { number: "03", title: "Prototype & Evaluation", detail: "We test responses against real business questions to improve retrieval quality and set reliable fallback boundaries." },
         { number: "04", title: "Integration & Human Handover", detail: "We connect the solution into your live interface with smooth human escalation paths." },
       ],
       dependencies: [

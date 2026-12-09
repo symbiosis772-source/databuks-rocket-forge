@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { siteConfig } from "@/config/siteConfig";
 import AboutStudioAnimation from "@/components/animations/AboutStudioAnimation";
+import { RevealGroup } from "@/components/motion/MotionPrimitives";
 import {
   MapPin,
   CheckCircle2,
@@ -18,90 +19,95 @@ export const About: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>About DataBuks — Software Development Studio in Nagpur, India</title>
+        <title>About DataBuks — Software Development & AI Studio</title>
         <meta
           name="description"
-          content="Learn about DataBuks: an independent software studio in Nagpur, India building custom websites, web applications and automations for businesses and founders worldwide."
+          content="Learn about DataBuks: an independent software studio based in Nagpur, India building websites, custom software and AI workflows for businesses worldwide."
         />
         <link rel="canonical" href="https://databuks.org/about" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] transition-colors duration-200">
+      <main className="min-h-screen bg-[#F7F9FF] dark:bg-[#080C18] text-[#15203A] dark:text-[#F4F7FF] transition-colors duration-200">
         {/* Header Hero */}
-        <section className="bg-[#F1F1F1] dark:bg-[#111111] border-b border-[#DADADA] dark:border-[#303030] py-16 md:py-20 transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-            <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] text-[#111111] dark:text-[#F5F5F5] text-xs font-semibold">
-                <MapPin className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
+        <section className="bg-[#EDF1FC] dark:bg-[#10172A] border-b border-[#D9E1F1] dark:border-[#2B3853] py-16 md:py-20 transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+            <RevealGroup className="max-w-3xl space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] text-[#15203A] dark:text-[#F4F7FF] text-xs font-semibold">
+                <MapPin className="w-3.5 h-3.5 text-[#5146E5] dark:text-[#62DDEB]" />
                 <span>{siteConfig.brand.addressSummary}</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5] font-heading">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF] font-heading">
                 Practical software development, built around how your business works.
               </h1>
-              <p className="text-base sm:text-lg text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                DataBuks is an independent software studio in Nagpur, Maharashtra. We partner with Indian business owners, distributors, and startup founders to design and build websites, custom operational portals, and workflow automations.
+              <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                DataBuks is an independent software studio based in Nagpur, India. We partner with business owners, operations teams and founders worldwide to build websites, custom applications, and AI workflows.
               </p>
-            </div>
+            </RevealGroup>
           </div>
         </section>
 
-        {/* Narrative Section: What We Do & Who We Help */}
-        <section className="py-16 md:py-20 bg-[#FAFAFA] dark:bg-[#090909] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+        {/* Narrative Section */}
+        <section className="py-16 md:py-20 bg-[#F7F9FF] dark:bg-[#080C18] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              {/* Left Column: Narrative */}
-              <div className="lg:col-span-7 space-y-6 text-[#111111] dark:text-[#F5F5F5] leading-relaxed text-sm sm:text-base">
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] dark:text-[#F5F5F5] font-heading">
+              <div className="lg:col-span-7 space-y-6 text-[#15203A] dark:text-[#F4F7FF] leading-relaxed text-sm sm:text-base">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#15203A] dark:text-[#F4F7FF] font-heading">
                   Why DataBuks exists.
                 </h2>
-                <p className="text-[#555555] dark:text-[#B5B5B5]">
-                  Many Indian businesses find themselves stuck between two bad options: expensive agencies that charge hefty fees for generic designs with layers of non-technical account managers, or rigid off-the-shelf software packages that force operations into an awkward template.
+                <p className="text-[#52617B] dark:text-[#B6C2D9]">
+                  Many growing businesses find themselves stuck between two poor choices: large agencies with layers of non-technical account managers and bloated retainers, or rigid off-the-shelf software packages that force teams into awkward workarounds.
                 </p>
-                <p className="text-[#555555] dark:text-[#B5B5B5]">
-                  DataBuks provides a direct, capable alternative. When you engage DataBuks, you work directly with the developers and designers building your project. We listen to the exact way you handle enquiries, process orders, or distribute products, and build software that aligns with your real business process.
+                <p className="text-[#52617B] dark:text-[#B6C2D9]">
+                  DataBuks provides a direct alternative. You speak directly with the developers and designers building your system. We listen to how you handle enquiries, orders and internal workflows, and deliver dependable software shaped around those tasks.
                 </p>
 
-                <h3 className="text-xl font-bold text-[#111111] dark:text-[#F5F5F5] font-heading pt-4">
-                  Who we help.
+                <h3 className="text-xl font-bold text-[#15203A] dark:text-[#F4F7FF] font-heading pt-4">
+                  Who we work with.
                 </h3>
-                <p className="text-[#555555] dark:text-[#B5B5B5]">
-                  Our work primarily serves growing Indian SMEs, B2B wholesale distributors, education providers, professional service firms, and early-stage founders looking to validate a software MVP.
+                <p className="text-[#52617B] dark:text-[#B6C2D9]">
+                  We work with growing companies, B2B distributors, education providers, service firms, and founders worldwide launching digital products or modernising operations.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                   {[
-                    "Wholesale distributors needing trader portals",
-                    "Service firms replacing outdated brochure sites",
-                    "E-commerce brands seeking mobile checkouts",
-                    "Founders building custom web application MVPs",
-                    "Businesses connecting WhatsApp & CRM pipelines",
-                    "Educational academies tracking student portals",
+                    "Distributors needing order & partner portals",
+                    "Service firms replacing dated websites",
+                    "E-commerce brands building clean storefronts",
+                    "Founders launching custom web applications",
+                    "Teams automating CRM & enquiry routing",
+                    "Organisations adding grounded AI search",
                   ].map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 bg-[#FFFFFF] dark:bg-[#171717] p-3 rounded-lg border border-[#DADADA] dark:border-[#303030] text-xs text-[#111111] dark:text-[#F5F5F5] shadow-xs">
-                      <CheckCircle2 className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5] shrink-0 mt-0.5" />
+                    <div
+                      key={idx}
+                      className="flex items-start gap-2 bg-[#FFFFFF] dark:bg-[#151E33] p-3.5 rounded-xl border border-[#D9E1F1] dark:border-[#2B3853] text-xs text-[#15203A] dark:text-[#F4F7FF] shadow-subtle"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#087C8B] dark:text-[#62DDEB] shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Right Column: Studio Architecture Animation & Key Commitments */}
+              {/* Right Column */}
               <div className="lg:col-span-5 space-y-6">
                 <AboutStudioAnimation />
 
-                <div className="bg-[#FFFFFF] dark:bg-[#171717] rounded-2xl p-6 sm:p-7 border border-[#DADADA] dark:border-[#303030] shadow-card space-y-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-                    Verified Operating Commitments
+                <div className="bg-[#FFFFFF] dark:bg-[#151E33] rounded-2xl p-6 sm:p-7 border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
+                    How We Work
                   </span>
 
                   <div className="space-y-4">
                     {siteConfig.workingPractices.map((practice) => (
-                      <div key={practice.title} className="border-b border-[#DADADA] dark:border-[#303030] pb-3 last:border-b-0 last:pb-0">
-                        <h4 className="text-sm font-bold text-[#111111] dark:text-[#F5F5F5] flex items-center gap-2">
-                          <ShieldCheck className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
+                      <div
+                        key={practice.title}
+                        className="border-b border-[#D9E1F1] dark:border-[#2B3853] pb-3 last:border-b-0 last:pb-0"
+                      >
+                        <h4 className="text-sm font-bold text-[#15203A] dark:text-[#F4F7FF] flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-[#087C8B] dark:text-[#62DDEB]" />
                           <span>{practice.title}</span>
                         </h4>
-                        <p className="text-xs text-[#555555] dark:text-[#B5B5B5] mt-1 leading-relaxed">
+                        <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] mt-1 leading-relaxed">
                           {practice.description}
                         </p>
                       </div>
@@ -109,19 +115,19 @@ export const About: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Location Fact Box */}
-                <div className="bg-[#F1F1F1] dark:bg-[#111111] rounded-2xl p-6 border border-[#DADADA] dark:border-[#303030] space-y-3 shadow-subtle">
-                  <div className="flex items-center gap-2 text-[#111111] dark:text-[#F5F5F5] text-xs font-bold uppercase tracking-wider">
+                {/* Location Box */}
+                <div className="bg-[#EDF1FC] dark:bg-[#10172A] rounded-2xl p-6 border border-[#D9E1F1] dark:border-[#2B3853] space-y-3 shadow-subtle">
+                  <div className="flex items-center gap-2 text-[#5146E5] dark:text-[#62DDEB] text-xs font-bold uppercase tracking-wider">
                     <MapPin className="w-4 h-4" />
-                    <span>Location & Availability</span>
+                    <span>Studio Location</span>
                   </div>
-                  <h4 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5]">
-                    Proudly based in Nagpur, Maharashtra
+                  <h4 className="text-base font-bold text-[#15203A] dark:text-[#F4F7FF]">
+                    Based in Nagpur, India. Working worldwide.
                   </h4>
-                  <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-                    We work with clients locally across Vidarbha and remotely throughout India. All consultations are available in both English and Hindi.
+                  <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+                    We collaborate closely with clients locally and remotely across time zones. Consultations are available in English and Hindi.
                   </p>
-                  <div className="pt-1 text-xs font-semibold text-[#111111] dark:text-[#F5F5F5]">
+                  <div className="pt-1 text-xs font-semibold text-[#15203A] dark:text-[#F4F7FF]">
                     Phone & WhatsApp: {siteConfig.brand.phoneDisplay}
                   </div>
                 </div>
@@ -131,54 +137,54 @@ export const About: React.FC = () => {
         </section>
 
         {/* Technical Philosophy */}
-        <section className="bg-[#F1F1F1] dark:bg-[#111111] py-16 md:py-20 border-y border-[#DADADA] dark:border-[#303030] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8">
+        <section className="bg-[#EDF1FC] dark:bg-[#10172A] py-16 md:py-20 border-y border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
             <div className="max-w-2xl mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] mb-2 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] mb-2 block">
                 Engineering Approach
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#111111] dark:text-[#F5F5F5] font-heading">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#15203A] dark:text-[#F4F7FF] font-heading">
                 Technology choices you can maintain long term.
               </h2>
-              <p className="text-sm md:text-base text-[#555555] dark:text-[#B5B5B5] mt-2 leading-relaxed">
-                We avoid fragile proprietary platforms or experimental frameworks that make future maintenance difficult.
+              <p className="text-sm md:text-base text-[#52617B] dark:text-[#B6C2D9] mt-2 leading-relaxed">
+                We rely on proven web foundations so your software remains fast, secure, and straightforward for any developer to extend.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#FFFFFF] dark:bg-[#171717] p-6 rounded-2xl border border-[#DADADA] dark:border-[#303030] shadow-card">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F1F1] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] flex items-center justify-center mb-4 border border-[#DADADA] dark:border-[#303030]">
+              <div className="bg-[#FFFFFF] dark:bg-[#151E33] p-6 rounded-2xl border border-[#D9E1F1] dark:border-[#2B3853] shadow-card">
+                <div className="w-10 h-10 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] text-[#5146E5] dark:text-[#62DDEB] flex items-center justify-center mb-4 border border-[#D9E1F1] dark:border-[#2B3853]">
                   <Code2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5] font-heading">
-                  Standard Web Standards
+                <h3 className="text-base font-bold text-[#15203A] dark:text-[#F4F7FF] font-heading">
+                  Modern Web Foundations
                 </h3>
-                <p className="text-xs md:text-sm text-[#555555] dark:text-[#B5B5B5] mt-2 leading-relaxed">
-                  We build frontend applications using React, Next.js, TypeScript, and Tailwind CSS. Clean, readable code that any senior engineer can inspect and build upon.
+                <p className="text-xs md:text-sm text-[#52617B] dark:text-[#B6C2D9] mt-2 leading-relaxed">
+                  Applications built with React, Next.js, TypeScript and clean CSS. Readable codebases that you own completely.
                 </p>
               </div>
 
-              <div className="bg-[#FFFFFF] dark:bg-[#171717] p-6 rounded-2xl border border-[#DADADA] dark:border-[#303030] shadow-card">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F1F1] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] flex items-center justify-center mb-4 border border-[#DADADA] dark:border-[#303030]">
+              <div className="bg-[#FFFFFF] dark:bg-[#151E33] p-6 rounded-2xl border border-[#D9E1F1] dark:border-[#2B3853] shadow-card">
+                <div className="w-10 h-10 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] text-[#087C8B] dark:text-[#62DDEB] flex items-center justify-center mb-4 border border-[#D9E1F1] dark:border-[#2B3853]">
                   <Layers className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5] font-heading">
-                  Robust Database Design
+                <h3 className="text-base font-bold text-[#15203A] dark:text-[#F4F7FF] font-heading">
+                  Dependable Data Architecture
                 </h3>
-                <p className="text-xs md:text-sm text-[#555555] dark:text-[#B5B5B5] mt-2 leading-relaxed">
-                  We utilize battle-tested relational databases (PostgreSQL, Supabase) with strict foreign keys, role constraints, and automated daily backup routines.
+                <p className="text-xs md:text-sm text-[#52617B] dark:text-[#B6C2D9] mt-2 leading-relaxed">
+                  Structured PostgreSQL databases with role-based permissions, clean relationships, and dependable backup policies.
                 </p>
               </div>
 
-              <div className="bg-[#FFFFFF] dark:bg-[#171717] p-6 rounded-2xl border border-[#DADADA] dark:border-[#303030] shadow-card">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F1F1] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] flex items-center justify-center mb-4 border border-[#DADADA] dark:border-[#303030]">
+              <div className="bg-[#FFFFFF] dark:bg-[#151E33] p-6 rounded-2xl border border-[#D9E1F1] dark:border-[#2B3853] shadow-card">
+                <div className="w-10 h-10 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] text-[#5146E5] dark:text-[#635BFF] flex items-center justify-center mb-4 border border-[#D9E1F1] dark:border-[#2B3853]">
                   <Cpu className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#111111] dark:text-[#F5F5F5] font-heading">
+                <h3 className="text-base font-bold text-[#15203A] dark:text-[#F4F7FF] font-heading">
                   Practical Integrations
                 </h3>
-                <p className="text-xs md:text-sm text-[#555555] dark:text-[#B5B5B5] mt-2 leading-relaxed">
-                  Official WhatsApp Business Cloud APIs, Indian payment gateways (Razorpay/UPI), and resilient webhooks built with automatic retry queues.
+                <p className="text-xs md:text-sm text-[#52617B] dark:text-[#B6C2D9] mt-2 leading-relaxed">
+                  Clean connections to payment gateways, CRM tools, messaging APIs, and AI providers with proper fallback handling.
                 </p>
               </div>
             </div>
@@ -186,29 +192,29 @@ export const About: React.FC = () => {
         </section>
 
         {/* CTA */}
-        <section className="bg-[#FAFAFA] dark:bg-[#090909] text-[#111111] dark:text-[#F5F5F5] py-14 md:py-16 border-b border-[#DADADA] dark:border-[#303030] transition-colors duration-200">
-          <div className="max-w-[1240px] mx-auto px-5 md:px-8 text-center max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#111111] dark:text-[#F5F5F5]">
+        <section className="bg-[#F7F9FF] dark:bg-[#080C18] text-[#15203A] dark:text-[#F4F7FF] py-14 md:py-16 border-b border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 text-center max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#15203A] dark:text-[#F4F7FF]">
               Let's talk about what you want to build.
             </h2>
-            <p className="text-[#555555] dark:text-[#B5B5B5] text-sm md:text-base mt-2.5 leading-relaxed">
-              Whether you need a fresh website or an internal tool to streamline daily operations, start with a quick message.
+            <p className="text-[#52617B] dark:text-[#B6C2D9] text-sm md:text-base mt-2.5 leading-relaxed">
+              Whether you need a fresh website, custom app, or connected workflow, start with a straightforward conversation.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-6">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#111111] hover:bg-[#262626] dark:bg-[#F5F5F5] dark:text-[#090909] dark:hover:bg-[#E5E5E5] rounded-xl shadow-subtle transition-all focus-ring active:scale-[0.99] group"
+                className="w-full sm:w-auto btn-primary px-6 py-3.5 text-sm group"
               >
                 <span>Discuss Your Project</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
               </Link>
               <a
                 href={siteConfig.brand.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#111111] dark:text-[#F5F5F5] bg-[#FFFFFF] dark:bg-[#171717] hover:bg-[#EAEAEA] dark:hover:bg-[#1F1F1F] border border-[#DADADA] dark:border-[#303030] rounded-xl transition-colors shadow-subtle"
+                className="w-full sm:w-auto btn-secondary px-5 py-3.5 text-sm bg-[#FFFFFF]/70 dark:bg-[#151E33]/70"
               >
-                <MessageSquare className="w-4 h-4 text-[#111111] dark:text-[#F5F5F5]" />
+                <MessageSquare className="w-4 h-4 text-[#087C8B] dark:text-[#62DDEB]" />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>

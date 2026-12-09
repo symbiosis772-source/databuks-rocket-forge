@@ -1,86 +1,88 @@
 import React from "react";
 import { Clock } from "lucide-react";
-import ProcessTimelineAnimation from "@/components/animations/ProcessTimelineAnimation";
+import { RevealGroup } from "@/components/motion/MotionPrimitives";
 
 export const ProcessSection: React.FC = () => {
   const steps = [
     {
       number: "01",
       title: "Understand",
-      explanation: "We discuss your target audience, current operations, and specific business problems to define what the software or website must accomplish.",
+      explanation:
+        "We learn how your business works, who will use the software, and what outcome matters most.",
     },
     {
       number: "02",
-      title: "Define scope",
-      explanation: "We document exact screens, required third-party APIs, milestone dates, and deliver a fixed-scope estimate before coding starts.",
+      title: "Define",
+      explanation:
+        "We map out the screens, integrations and milestone schedule in a clear written proposal.",
     },
     {
       number: "03",
-      title: "Design & build",
-      explanation: "We develop in structured milestones, providing interactive staging previews so you can test features and provide direct feedback.",
+      title: "Build",
+      explanation:
+        "We develop in steady milestones with staging previews so you review real working software early.",
     },
     {
       number: "04",
-      title: "Test & launch",
-      explanation: "We conduct quality testing, deploy to your domain, hand over 100% of the source code, and agree on clear post-launch support.",
+      title: "Launch",
+      explanation:
+        "We test thoroughly, launch on your domain, hand over your code, and support what comes next.",
     },
   ];
 
   return (
-    <section id="process" className="bg-[#F1F1F1] dark:bg-[#111111] py-16 md:py-24 border-b border-[#DADADA] dark:border-[#303030] scroll-mt-24 transition-colors duration-200">
-      <div className="max-w-[1240px] mx-auto px-5 md:px-8">
-        {/* Section Header & Animated Delivery Pipeline Visual */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-14 md:mb-16">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#555555] dark:text-[#B5B5B5] block">
-              Structured Workflow
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] lg:leading-[1.14] font-bold tracking-tight text-[#111111] dark:text-[#F5F5F5]">
-              A clear path from discussion to delivery.
-            </h2>
-            <p className="text-base sm:text-lg text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-              Every project follows a defined four-stage process so you always know what is being built, what dependencies exist, and what comes next.
-            </p>
-          </div>
+    <section
+      id="process"
+      className="bg-[#F7F9FF] dark:bg-[#080C18] py-16 md:py-24 border-b border-[#D9E1F1] dark:border-[#2B3853] scroll-mt-24 transition-colors duration-200"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+        <RevealGroup className="max-w-2xl space-y-3 mb-12 md:mb-14">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
+            Delivery Process
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF]">
+            Understand → Define → Build → Launch
+          </h2>
+          <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+            A calm, predictable path from initial conversation to working software.
+          </p>
+        </RevealGroup>
 
-          {/* Animated Delivery Process Illustration */}
-          <div className="lg:col-span-6 w-full">
-            <ProcessTimelineAnimation />
-          </div>
-        </div>
+        {/* Restrained 4-Stage Timeline */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 relative">
+          {/* Desktop subtle horizontal connector behind steps */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-6 left-8 right-8 h-px bg-[#D9E1F1] dark:bg-[#2B3853]"
+          />
 
-        {/* 4 Stages: Clean horizontal on desktop, vertical on mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 relative">
-          {steps.map((step, idx) => (
+          {steps.map((step) => (
             <div
               key={step.number}
-              className="space-y-3.5 pt-4 border-t-2 border-[#111111] dark:border-[#F5F5F5] relative"
+              className="relative p-6 rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-2xl sm:text-3xl font-mono font-bold text-[#111111] dark:text-[#F5F5F5]">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] text-sm font-mono font-bold text-[#5146E5] dark:text-[#62DDEB]">
                   {step.number}
-                </span>
-                <span className="text-[11px] font-mono text-[#555555] dark:text-[#B5B5B5] uppercase tracking-wider">
-                  Stage {idx + 1}
                 </span>
               </div>
 
-              <h3 className="text-lg sm:text-xl font-bold text-[#111111] dark:text-[#F5F5F5]">
+              <h3 className="text-lg sm:text-xl font-bold text-[#15203A] dark:text-[#F4F7FF]">
                 {step.title}
               </h3>
 
-              <p className="text-sm text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
+              <p className="text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
                 {step.explanation}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Realistic Timing Notice */}
-        <div className="mt-12 p-4 rounded-xl bg-[#FFFFFF] dark:bg-[#171717] border border-[#DADADA] dark:border-[#303030] flex items-start gap-3 max-w-3xl shadow-xs">
-          <Clock className="w-5 h-5 text-[#111111] dark:text-[#F5F5F5] shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-            <strong className="text-[#111111] dark:text-[#F5F5F5]">Delivery Note:</strong> Exact delivery duration depends on your overall scope, review turnaround, and external API approvals (such as WhatsApp Business verification and payment gateway onboarding).
+        {/* Realistic Timing Note */}
+        <div className="mt-10 p-4 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] flex items-start gap-3 max-w-3xl">
+          <Clock className="w-5 h-5 text-[#5146E5] dark:text-[#62DDEB] shrink-0 mt-0.5" />
+          <p className="text-xs sm:text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+            <strong className="text-[#15203A] dark:text-[#F4F7FF]">Delivery Note:</strong> Exact timelines depend on project scope, feedback speed, and external account approvals such as payment gateways or messaging APIs.
           </p>
         </div>
       </div>

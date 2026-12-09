@@ -7,12 +7,12 @@ import { MapPin, Mail, Phone, ArrowUpRight, MessageSquare } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#F1F1F1] dark:bg-[#111111] text-[#111111] dark:text-[#F5F5F5] border-t border-[#DADADA] dark:border-[#303030]">
-      <div className="max-w-[1240px] mx-auto px-5 md:px-8 py-14 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-[#DADADA] dark:border-[#303030]">
+    <footer className="bg-[#EDF1FC] dark:bg-[#10172A] text-[#15203A] dark:text-[#F4F7FF] border-t border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
+      <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-14 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-[#D9E1F1] dark:border-[#2B3853]">
           {/* Column 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="inline-block" aria-label="DataBuks Home">
+            <Link to="/" className="inline-block rounded-lg focus-ring" aria-label="DataBuks Home">
               <img
                 src={logoDark}
                 alt="DataBuks"
@@ -28,20 +28,20 @@ export const Footer: React.FC = () => {
                 height="46"
               />
             </Link>
-            <p className="text-[#555555] dark:text-[#B5B5B5] text-sm leading-relaxed max-w-sm">
-              DataBuks builds websites, custom applications and AI-powered workflows for businesses and founders worldwide—helping you serve customers and simplify everyday operations.
+            <p className="text-[#52617B] dark:text-[#B6C2D9] text-sm leading-relaxed max-w-sm">
+              We build websites, custom software, RAG systems and automated workflows for businesses and founders worldwide.
             </p>
-            <div className="space-y-2 text-xs text-[#555555] dark:text-[#B5B5B5] pt-1">
+            <div className="space-y-2 text-xs text-[#52617B] dark:text-[#B6C2D9] pt-1">
               <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#5146E5] dark:text-[#62DDEB] shrink-0" />
                 <span>{siteConfig.brand.addressSummary}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5] shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-[#5146E5] dark:text-[#62DDEB] shrink-0" />
                 <span>{siteConfig.brand.phoneDisplay} ({siteConfig.brand.supportedLanguages})</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5] shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-[#5146E5] dark:text-[#62DDEB] shrink-0" />
                 <span>{siteConfig.brand.email}</span>
               </div>
             </div>
@@ -49,14 +49,14 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Navigation */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF]">
               Navigation
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
                   to="/"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Home
                 </Link>
@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/services"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Services
                 </Link>
@@ -72,7 +72,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/ai-solutions"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   AI Solutions
                 </Link>
@@ -80,16 +80,18 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/products"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors inline-flex items-center gap-1.5"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors inline-flex items-center gap-1.5 focus-ring rounded"
                 >
-                  <span>Products by DataBuks</span>
-                  <span className="text-[10px] px-1.5 py-0.2 bg-[#E5E5E5] dark:bg-[#171717] text-[#111111] dark:text-[#F5F5F5] border border-[#DADADA] dark:border-[#303030] rounded">Soon</span>
+                  <span>Products</span>
+                  <span className="text-[10px] px-1.5 py-0.5 bg-[#5146E5]/10 text-[#5146E5] dark:bg-[#635BFF]/25 dark:text-[#62DDEB] rounded font-semibold">
+                    Soon
+                  </span>
                 </Link>
               </li>
               <li>
                 <Link
                   to="/portfolio"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Work & Portfolio
                 </Link>
@@ -97,7 +99,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/about"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   About DataBuks
                 </Link>
@@ -105,7 +107,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/pricing"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Project Scope & Estimates
                 </Link>
@@ -113,7 +115,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/contact"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Contact Us
                 </Link>
@@ -123,14 +125,14 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Services */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF]">
               Services
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
                   to="/services/website-development"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Websites & E-commerce
                 </Link>
@@ -138,7 +140,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/services/app-software-development"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Apps & Custom Software
                 </Link>
@@ -146,7 +148,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/services/business-automation"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
                   Automation & Integrations
                 </Link>
@@ -154,23 +156,23 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/services/ai-agents"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
                 >
-                  AI Agents & Features
+                  AI Agents & RAG Systems
                 </Link>
               </li>
               <li>
                 <Link
                   to="/ai-solutions"
-                  className="text-[#555555] dark:text-[#B5B5B5] hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors font-medium"
+                  className="text-[#52617B] dark:text-[#B6C2D9] hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors font-medium focus-ring rounded"
                 >
-                  AI Solutions Hub (12 Models)
+                  Custom AI Solutions
                 </Link>
               </li>
               <li>
                 <Link
                   to="/services"
-                  className="text-[#111111] dark:text-[#F5F5F5] hover:underline transition-colors inline-flex items-center gap-1 text-xs font-semibold pt-1"
+                  className="text-[#5146E5] dark:text-[#62DDEB] hover:underline transition-colors inline-flex items-center gap-1 text-xs font-semibold pt-1 focus-ring rounded"
                 >
                   All services overview <ArrowUpRight className="w-3 h-3" />
                 </Link>
@@ -180,16 +182,16 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Start a Conversation */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF]">
               Start a Conversation
             </h3>
-            <p className="text-xs text-[#555555] dark:text-[#B5B5B5] leading-relaxed">
-              Every project starts with a practical discussion about your operational bottlenecks or digital product goals.
+            <p className="text-xs text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
+              Every project begins with a practical discussion about your goals, workflow bottlenecks, and product scope.
             </p>
             <div className="space-y-2.5 pt-2">
               <Link
                 to="/contact"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#111111] hover:bg-[#262626] dark:bg-[#F5F5F5] dark:text-[#090909] dark:hover:bg-[#E5E5E5] rounded-xl shadow-subtle transition-all"
+                className="w-full btn-primary px-4 py-2.5 text-xs"
               >
                 <span>Discuss Your Project</span>
               </Link>
@@ -197,9 +199,9 @@ export const Footer: React.FC = () => {
                 href={siteConfig.brand.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#111111] dark:text-[#F5F5F5] bg-transparent hover:bg-[#FAFAFA] dark:hover:bg-[#171717] border border-[#DADADA] dark:border-[#303030] rounded-xl transition-colors"
+                className="w-full btn-secondary px-4 py-2.5 text-xs bg-[#FFFFFF]/70 dark:bg-[#151E33]/70"
               >
-                <MessageSquare className="w-3.5 h-3.5 text-[#111111] dark:text-[#F5F5F5]" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#087C8B] dark:text-[#62DDEB]" />
                 <span>Chat on WhatsApp</span>
               </a>
             </div>
@@ -207,32 +209,32 @@ export const Footer: React.FC = () => {
 
           {/* Column 5: Operating Standards */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] dark:text-[#F5F5F5]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#15203A] dark:text-[#F4F7FF]">
               Our Approach
             </h3>
-            <ul className="space-y-2 text-xs text-[#555555] dark:text-[#B5B5B5]">
-              <li>• Fixed-scope written milestones</li>
-              <li>• Direct developer access</li>
-              <li>• Full source code ownership</li>
+            <ul className="space-y-2 text-xs text-[#52617B] dark:text-[#B6C2D9]">
+              <li>• Clear written milestones</li>
+              <li>• Direct developer communication</li>
+              <li>• Full source code handover</li>
               <li>• English & Hindi support</li>
-              <li>• Hosted on reliable global cloud</li>
+              <li>• Reliable cloud deployment</li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Legal */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#555555] dark:text-[#B5B5B5]">
+        {/* Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#52617B] dark:text-[#B6C2D9]">
           <div>
             © {new Date().getFullYear()} {siteConfig.brand.legalName}. All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <Link to="/privacy" className="hover:text-[#15203A] dark:hover:text-[#F4F7FF] transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/contact" className="hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors">
+            <Link to="/contact" className="hover:text-[#15203A] dark:hover:text-[#F4F7FF] transition-colors">
               Contact
             </Link>
-            <span className="text-[#DADADA] dark:text-[#303030]">|</span>
+            <span className="text-[#D9E1F1] dark:text-[#2B3853]">|</span>
             <span>Based in {siteConfig.brand.city}, India. Working worldwide.</span>
           </div>
         </div>
