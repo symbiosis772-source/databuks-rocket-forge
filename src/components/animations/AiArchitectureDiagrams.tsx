@@ -105,20 +105,20 @@ export const AiArchitectureDiagrams: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="p-5 sm:p-7 md:p-8 rounded-2xl bg-[#FFFFFF] dark:bg-[#1E253C] border border-[#D6DDEA] dark:border-[#313C59] shadow-card space-y-6 text-[#202640] dark:text-[#FAF8F3] transition-colors duration-200"
+      className="p-5 sm:p-7 md:p-8 rounded-2xl bg-[#0B1513] border border-[#2F4940] shadow-card space-y-6 text-[#F5F2E9]"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#D6DDEA] dark:border-[#313C59]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#2F4940]">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#3D429D] dark:text-[#C8CBFF] block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#B3F5DA] block">
             Illustrative Flows
           </span>
-          <h3 className="text-lg sm:text-xl font-bold text-[#202640] dark:text-[#FAF8F3]">
+          <h3 className="text-lg sm:text-xl font-bold text-[#F5F2E9]">
             How custom AI and automation systems work
           </h3>
         </div>
 
         <div
-          className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#FAF8F3] dark:bg-[#14182A] border border-[#D6DDEA] dark:border-[#313C59]"
+          className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#12221E] border border-[#2F4940]"
           role="tablist"
           aria-label="Workflow architecture examples"
         >
@@ -135,10 +135,10 @@ export const AiArchitectureDiagrams: React.FC = () => {
               role="tab"
               aria-selected={activeTab === tab.id}
               onClick={() => handleSelectTab(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 focus-ring ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B3F5DA] ${
                 activeTab === tab.id
-                  ? "bg-[#3D429D] text-white dark:bg-[#C8CBFF] dark:text-[#14182A] shadow-subtle"
-                  : "text-[#505B72] dark:text-[#B8C3DC] hover:text-[#3D429D] dark:hover:text-[#FAF8F3]"
+                  ? "bg-[#B3F5DA] text-[#0B1513] shadow-subtle"
+                  : "text-[#B1C7BE] hover:text-[#F5F2E9]"
               }`}
             >
               {tab.label}
@@ -148,13 +148,13 @@ export const AiArchitectureDiagrams: React.FC = () => {
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-        <div className="font-semibold text-[#202640] dark:text-[#FAF8F3]">
+        <div className="font-semibold text-[#F5F2E9]">
           {current.description}
         </div>
         <button
           type="button"
           onClick={replay}
-          className="self-start sm:self-center p-1.5 px-2.5 rounded-lg border border-[#D6DDEA] dark:border-[#313C59] text-xs font-medium text-[#505B72] dark:text-[#B8C3DC] hover:text-[#3D429D] dark:hover:text-[#C8CBFF] hover:border-[#3D429D] dark:hover:border-[#C8CBFF] inline-flex items-center gap-1 focus-ring"
+          className="self-start sm:self-center p-1.5 px-2.5 rounded-lg border border-[#2F4940] text-xs font-medium text-[#B1C7BE] hover:text-[#B3F5DA] hover:border-[#B3F5DA] inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B3F5DA]"
           aria-label="Replay diagram"
         >
           <RotateCcw className="w-3 h-3" />
@@ -162,8 +162,8 @@ export const AiArchitectureDiagrams: React.FC = () => {
         </button>
       </div>
 
-      {/* Pale Sky-Blue Workflow Stage */}
-      <div className="relative bg-[#E4EFFA] dark:bg-[#14182A] rounded-2xl p-4 sm:p-6 border border-[#D6DDEA] dark:border-[#313C59]">
+      {/* Deep Forest Workflow Stage */}
+      <div className="relative bg-[#12221E] rounded-2xl p-4 sm:p-6 border border-[#2F4940]">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {current.steps.map((st, i) => {
             const active = step >= i + 1 || prefersReducedMotion;
@@ -177,26 +177,26 @@ export const AiArchitectureDiagrams: React.FC = () => {
                   transition={{ duration: 0.35, ease: MOTION_EASE }}
                   className={`flex-1 p-4 rounded-xl border space-y-2 transition-colors ${
                     active
-                      ? "bg-[#FFFFFF] dark:bg-[#1E253C] border-[#3D429D]/45 dark:border-[#C8CBFF]/60 shadow-subtle"
-                      : "bg-[#FAF8F3]/85 dark:bg-[#1E253C]/70 border-[#D6DDEA] dark:border-[#313C59]"
+                      ? "bg-[#0B1513] border-[#B3F5DA]/65"
+                      : "bg-[#0B1513]/70 border-[#2F4940]"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono pb-1.5 border-b border-[#D6DDEA] dark:border-[#313C59]">
-                    <span className="text-[#3D429D] dark:text-[#C8CBFF] font-bold">0{i + 1}</span>
-                    <span className="px-2 py-0.5 rounded bg-[#EBEAFC] dark:bg-[#14182A] text-[#3D429D] dark:text-[#B8C3DC] border border-[#D6DDEA] dark:border-[#313C59]">
+                  <div className="flex items-center justify-between text-[10px] font-mono pb-1.5 border-b border-[#2F4940]">
+                    <span className="text-[#B3F5DA] font-bold">0{i + 1}</span>
+                    <span className="px-2 py-0.5 rounded bg-[#12221E] text-[#B1C7BE] border border-[#2F4940]">
                       {st.tag}
                     </span>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#202640] dark:text-[#FAF8F3]">
+                  <div className="text-xs sm:text-sm font-bold text-[#F5F2E9]">
                     {st.label}
                   </div>
-                  <div className="text-[11px] text-[#505B72] dark:text-[#B8C3DC] leading-relaxed">
+                  <div className="text-[11px] text-[#B1C7BE] leading-relaxed">
                     {st.detail}
                   </div>
                 </motion.div>
 
                 {i < current.steps.length - 1 && (
-                  <div className="flex items-center justify-center shrink-0 text-[#3D429D] dark:text-[#C8CBFF] py-0.5 lg:py-0">
+                  <div className="flex items-center justify-center shrink-0 text-[#B3F5DA] py-0.5 lg:py-0">
                     <ArrowRight className="w-4 h-4 hidden lg:block" />
                     <ArrowDown className="w-4 h-4 lg:hidden" />
                   </div>
@@ -206,10 +206,10 @@ export const AiArchitectureDiagrams: React.FC = () => {
           })}
         </div>
 
-        <div className="mt-5 p-3.5 rounded-xl bg-[#FFFFFF] dark:bg-[#1E253C] border border-[#D6DDEA] dark:border-[#313C59] flex items-start gap-2.5 text-xs text-[#505B72] dark:text-[#B8C3DC]">
-          <ShieldCheck className="w-4 h-4 text-[#3D429D] dark:text-[#C8CBFF] shrink-0 mt-0.5" />
+        <div className="mt-5 p-3.5 rounded-xl bg-[#0B1513] border border-[#2F4940] flex items-start gap-2.5 text-xs text-[#B1C7BE]">
+          <ShieldCheck className="w-4 h-4 text-[#B3F5DA] shrink-0 mt-0.5" />
           <div>
-            <strong className="text-[#202640] dark:text-[#FAF8F3]">Design Boundary:</strong>{" "}
+            <strong className="text-[#F5F2E9]">Design Boundary:</strong>{" "}
             {current.safeguard}
           </div>
         </div>

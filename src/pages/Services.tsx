@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Globe, Layers, Workflow, Bot, ArrowRight, CheckCircle2 } from "lucide-react";
@@ -16,7 +16,7 @@ export const Services: React.FC = () => {
       path: "/services/website-development",
       icon: Globe,
       image: imgWebsites,
-      imageAlt: "Coordinated desktop browser and mobile layout resting on a pale cool-blue studio surface",
+      imageAlt: "Layered frosted glass and brushed titanium instrument etching illustrating responsive website surfaces",
       tagline: "Present your business clearly and give customers an easy way to enquire, book or buy.",
       description:
         "Fast, responsive business websites, B2B catalogues, and e-commerce storefronts designed for clarity across desktop and mobile devices.",
@@ -33,7 +33,7 @@ export const Services: React.FC = () => {
       path: "/services/app-software-development",
       icon: Layers,
       image: imgApps,
-      imageAlt: "Modular custom application dashboard and sidebar panels resting on a pale cool-blue studio surface",
+      imageAlt: "Layered frosted glass instrument etching depicting structured application and dashboard panels",
       tagline: "Build a product for your customers or a system that helps your team work better.",
       description:
         "Custom web applications, distributor portals, operations dashboards, and startup MVPs built with clear role-based permissions.",
@@ -50,7 +50,7 @@ export const Services: React.FC = () => {
       path: "/services/business-automation",
       icon: Workflow,
       image: imgAutomation,
-      imageAlt: "Connected workflow stages linked across a pale cool-blue studio surface",
+      imageAlt: "Layered frosted glass and titanium instrument showing connected tool endpoints and pathway",
       tagline: "Connect your tools and reduce repetitive steps across sales and operations.",
       description:
         "Automate lead capture, dispatch notifications, invoice delivery, and daily management reporting between your existing tools.",
@@ -67,7 +67,7 @@ export const Services: React.FC = () => {
       path: "/services/ai-agents",
       icon: Bot,
       image: imgAi,
-      imageAlt: "Approved business documents linked to a structured answer card on a pale cool-blue studio surface",
+      imageAlt: "Frosted glass plate etching showing document sheets linked to a central optical retrieval prism",
       tagline: "Add useful AI capabilities to your business workflows, with clear boundaries and human handover.",
       description:
         "Practical knowledge assistants, document parsers, and intelligent enquiry qualification systems built with clear sourcing and human escalation.",
@@ -91,17 +91,17 @@ export const Services: React.FC = () => {
         <link rel="canonical" href="https://databuks.org/services" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FAF8F3] dark:bg-[#14182A] text-[#202640] dark:text-[#FAF8F3] transition-colors duration-200">
-        <section className="bg-[#FFFFFF] dark:bg-[#1E253C] border-b border-[#D6DDEA] dark:border-[#313C59] py-16 md:py-20 transition-colors duration-200">
+      <main className="min-h-screen bg-[#F5F2E9] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] transition-colors duration-200">
+        <section className="bg-[#FFFEFA] dark:bg-[#12221E] border-b border-[#D7DFD8] dark:border-[#2F4940] py-16 md:py-20 transition-colors duration-200">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
             <RevealGroup className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#3D429D] dark:text-[#C8CBFF] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block">
                 Capabilities
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#202640] dark:text-[#FAF8F3] font-heading">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9] font-heading">
                 Software development and business automation services.
               </h1>
-              <p className="text-base sm:text-[17px] text-[#505B72] dark:text-[#B8C3DC] leading-relaxed">
+              <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
                 From your first business website to custom operational software and automated workflows, we deliver practical software shaped around how your team works.
               </p>
             </RevealGroup>
@@ -109,39 +109,39 @@ export const Services: React.FC = () => {
         </section>
 
         {/* Four Large Editorial Rows with Fine Dividers & Right-Aligned Visuals */}
-        <section className="py-12 md:py-16 bg-[#FAF8F3] dark:bg-[#14182A] transition-colors duration-200">
+        <section className="py-12 md:py-16 bg-[#F5F2E9] dark:bg-[#0B1513] transition-colors duration-200">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <div className="border-y border-[#D6DDEA] dark:border-[#313C59] divide-y divide-[#D6DDEA] dark:divide-[#313C59]">
+            <div className="border-y border-[#D7DFD8] dark:border-[#2F4940] divide-y divide-[#D7DFD8] dark:divide-[#2F4940]">
               {services.map((s, index) => {
                 const Icon = s.icon;
                 return (
                   <article
                     key={s.slug}
-                    className="group relative py-10 md:py-12 -mx-3 sm:-mx-5 px-3 sm:px-5 rounded-2xl transition-colors duration-200 hover:bg-[#FFFFFF] focus-within:bg-[#FFFFFF] dark:hover:bg-[#1E253C] dark:focus-within:bg-[#1E253C]"
+                    className="group relative py-10 md:py-12 -mx-3 sm:-mx-5 px-3 sm:px-5 rounded-2xl transition-colors duration-200 hover:bg-[#FFFEFA] focus-within:bg-[#FFFEFA] dark:hover:bg-[#12221E] dark:focus-within:bg-[#12221E]"
                   >
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                       <div className="lg:col-span-5 space-y-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-11 h-11 rounded-xl bg-[#FAF8F3] dark:bg-[#14182A] text-[#3D429D] dark:text-[#C8CBFF] border border-[#D6DDEA] dark:border-[#313C59] flex items-center justify-center shrink-0">
+                          <div className="w-11 h-11 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] text-[#146B58] dark:text-[#B3F5DA] border border-[#D7DFD8] dark:border-[#2F4940] flex items-center justify-center shrink-0">
                             <Icon className="w-5 h-5" aria-hidden="true" />
                           </div>
                           <div>
-                            <span className="text-xs font-mono text-[#505B72] dark:text-[#B8C3DC]">
+                            <span className="text-xs font-mono text-[#52605B] dark:text-[#B1C7BE]">
                               Service 0{index + 1}
                             </span>
-                            <h2 className="text-2xl font-bold text-[#202640] dark:text-[#FAF8F3] font-heading">
-                              <Link to={s.path} className="hover:text-[#3D429D] dark:hover:text-[#C8CBFF] focus-ring rounded">
+                            <h2 className="text-2xl font-bold text-[#0B1513] dark:text-[#F5F2E9] font-heading">
+                              <Link to={s.path} className="hover:text-[#146B58] dark:hover:text-[#B3F5DA] focus-ring rounded">
                                 {s.title}
                               </Link>
                             </h2>
                           </div>
                         </div>
 
-                        <p className="text-sm sm:text-base font-semibold text-[#202640] dark:text-[#FAF8F3]">
+                        <p className="text-sm sm:text-base font-semibold text-[#0B1513] dark:text-[#F5F2E9]">
                           {s.tagline}
                         </p>
 
-                        <p className="text-sm sm:text-[15px] text-[#505B72] dark:text-[#B8C3DC] leading-relaxed">
+                        <p className="text-sm sm:text-[15px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
                           {s.description}
                         </p>
 
@@ -156,14 +156,14 @@ export const Services: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="lg:col-span-4 bg-[#FFFFFF] dark:bg-[#1E253C] group-hover:bg-[#FAF8F3] dark:group-hover:bg-[#14182A] p-5 sm:p-6 rounded-xl border border-[#D6DDEA] dark:border-[#313C59] transition-colors duration-200">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[#3D429D] dark:text-[#C8CBFF] block mb-3">
+                      <div className="lg:col-span-4 bg-[#FFFEFA] dark:bg-[#12221E] group-hover:bg-[#F5F2E9] dark:group-hover:bg-[#0B1513] p-5 sm:p-6 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block mb-3">
                           Typical Deliverables:
                         </span>
                         <ul className="space-y-2.5">
                           {s.deliverables.map((item, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[#202640] dark:text-[#FAF8F3]">
-                              <CheckCircle2 className="w-4 h-4 text-[#3D429D] dark:text-[#C8CBFF] shrink-0 mt-0.5" aria-hidden="true" />
+                            <li key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[#0B1513] dark:text-[#F5F2E9]">
+                              <CheckCircle2 className="w-4 h-4 text-[#146B58] dark:text-[#B3F5DA] shrink-0 mt-0.5" aria-hidden="true" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -171,14 +171,14 @@ export const Services: React.FC = () => {
                       </div>
 
                       <div className="lg:col-span-3">
-                        <div className="rounded-xl overflow-hidden border border-[#D6DDEA] dark:border-[#313C59] bg-[#E4EFFA] dark:bg-[#1E253C]">
+                        <div className="rounded-xl overflow-hidden border border-[#D7DFD8] dark:border-[#2F4940] bg-[#0B1513]">
                           <img
                             src={s.image}
                             alt={s.imageAlt}
-                            width="960"
+                            width="800"
                             height="600"
                             loading="lazy"
-                            className="w-full h-auto aspect-[16/10] object-cover"
+                            className="w-full h-auto aspect-[4/3] object-cover"
                           />
                         </div>
                       </div>
@@ -190,12 +190,12 @@ export const Services: React.FC = () => {
           </div>
         </section>
 
-        <section className="bg-[#FFFFFF] dark:bg-[#1E253C] text-[#202640] dark:text-[#FAF8F3] py-14 md:py-16 border-t border-[#D6DDEA] dark:border-[#313C59] transition-colors duration-200">
+        <section className="bg-[#FFFEFA] dark:bg-[#12221E] text-[#0B1513] dark:text-[#F5F2E9] py-14 md:py-16 border-t border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 text-center max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#202640] dark:text-[#FAF8F3]">
+            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#0B1513] dark:text-[#F5F2E9]">
               Have a project in mind?
             </h2>
-            <p className="text-[#505B72] dark:text-[#B8C3DC] text-sm md:text-base mt-2.5 leading-relaxed">
+            <p className="text-[#52605B] dark:text-[#B1C7BE] text-sm md:text-base mt-2.5 leading-relaxed">
               Tell us what you want to build or automate. We’ll discuss scope, provide a written estimate, and outline clear delivery milestones.
             </p>
             <div className="pt-6">

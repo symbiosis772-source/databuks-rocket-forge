@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+﻿import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logoLight from "@/assets/brand/databuks-logo-light.png";
 import logoDark from "@/assets/brand/databuks-logo.png";
@@ -48,13 +48,13 @@ export const Header: React.FC = () => {
 
   const navLinkClass = (active: boolean) =>
     `px-2.5 xl:px-3 py-2 text-[14px] xl:text-[15px] font-medium rounded-lg transition-[color,background-color] duration-200 relative focus-ring whitespace-nowrap ${active
-      ? "text-[#3D429D] dark:text-[#C8CBFF] font-semibold bg-[#EBEAFC] dark:bg-[#1E253C]"
-      : "text-[#505B72] hover:text-[#3D429D] hover:bg-[#EBEAFC]/60 dark:text-[#B8C3DC] dark:hover:text-[#FAF8F3] dark:hover:bg-[#1E253C]"
+      ? "text-[#146B58] dark:text-[#B3F5DA] font-semibold bg-[#F5F2E9] dark:bg-[#12221E]"
+      : "text-[#52605B] hover:text-[#146B58] hover:bg-[#F5F2E9]/80 dark:text-[#B1C7BE] dark:hover:text-[#F5F2E9] dark:hover:bg-[#12221E]"
     }`;
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[box-shadow,border-color] duration-200 border-b border-[#D6DDEA] dark:border-[#313C59] bg-[#FFFFFF] dark:bg-[#14182A] ${isScrolled ? "shadow-subtle" : ""
+      className={`sticky top-0 z-50 transition-[box-shadow,border-color] duration-200 border-b border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#0B1513] ${isScrolled ? "shadow-subtle" : ""
         }`}
     >
       <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 h-[74px] md:h-[86px] flex items-center justify-between gap-3">
@@ -90,7 +90,7 @@ export const Header: React.FC = () => {
           >
             Home
             {isHomeActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#3D429D] dark:bg-[#C8CBFF] rounded-full" />
+              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
             )}
           </Link>
 
@@ -112,27 +112,27 @@ export const Header: React.FC = () => {
               <span>Services</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${servicesDropdownOpen
-                    ? "rotate-180 text-[#3D429D] dark:text-[#C8CBFF]"
-                    : "text-[#505B72] dark:text-[#B8C3DC]"
+                    ? "rotate-180 text-[#146B58] dark:text-[#B3F5DA]"
+                    : "text-[#52605B] dark:text-[#B1C7BE]"
                   }`}
               />
               {isServicesActive && (
-                <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#3D429D] dark:bg-[#C8CBFF] rounded-full" />
+                <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
               )}
             </button>
 
             {servicesDropdownOpen && (
               <div
-                className="absolute top-full left-0 w-80 lg:w-96 bg-[#FFFFFF] dark:bg-[#1E253C] rounded-xl shadow-dropdown border border-[#D6DDEA] dark:border-[#313C59] py-3 px-2 mt-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                className="absolute top-full left-0 w-80 lg:w-96 bg-[#FFFEFA] dark:bg-[#12221E] rounded-xl shadow-dropdown border border-[#D7DFD8] dark:border-[#2F4940] py-3 px-2 mt-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                 role="menu"
               >
-                <div className="px-3 pb-2 mb-1 border-b border-[#D6DDEA] dark:border-[#313C59] flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#505B72] dark:text-[#B8C3DC]">
+                <div className="px-3 pb-2 mb-1 border-b border-[#D7DFD8] dark:border-[#2F4940] flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#52605B] dark:text-[#B1C7BE]">
                     Services
                   </span>
                   <Link
                     to="/services"
-                    className="text-xs font-semibold text-[#3D429D] dark:text-[#C8CBFF] hover:underline inline-flex items-center gap-1 group focus-ring rounded"
+                    className="text-xs font-semibold text-[#146B58] dark:text-[#B3F5DA] hover:underline inline-flex items-center gap-1 group focus-ring rounded"
                   >
                     <span>All Services</span>
                     <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-[3px]" />
@@ -143,32 +143,32 @@ export const Header: React.FC = () => {
                     <Link
                       key={item.path}
                       to={item.path}
-                      className="block p-2.5 rounded-lg hover:bg-[#EBEAFC]/60 dark:hover:bg-[#14182A] transition-colors duration-150 group focus-ring"
+                      className="block p-2.5 rounded-lg hover:bg-[#F5F2E9] dark:hover:bg-[#0B1513] transition-colors duration-150 group focus-ring"
                       role="menuitem"
                     >
-                      <div className="text-[14px] font-semibold text-[#202640] dark:text-[#FAF8F3] group-hover:text-[#3D429D] dark:group-hover:text-[#C8CBFF] transition-colors">
+                      <div className="text-[14px] font-semibold text-[#0B1513] dark:text-[#F5F2E9] group-hover:text-[#146B58] dark:group-hover:text-[#B3F5DA] transition-colors">
                         {item.name}
                       </div>
-                      <div className="text-xs text-[#505B72] dark:text-[#B8C3DC] mt-0.5 leading-relaxed line-clamp-2">
+                      <div className="text-xs text-[#52605B] dark:text-[#B1C7BE] mt-0.5 leading-relaxed line-clamp-2">
                         {item.description}
                       </div>
                     </Link>
                   ))}
-                  <div className="pt-1.5 mt-1.5 border-t border-[#D6DDEA] dark:border-[#313C59]">
+                  <div className="pt-1.5 mt-1.5 border-t border-[#D7DFD8] dark:border-[#2F4940]">
                     <Link
                       to="/ai-solutions"
-                      className="flex items-center justify-between p-2.5 rounded-lg bg-[#E4EFFA] dark:bg-[#14182A] hover:bg-[#EBEAFC] dark:hover:bg-[#1A2036] border border-transparent hover:border-[#3D429D]/30 dark:hover:border-[#C8CBFF]/40 transition-all duration-150 group focus-ring"
+                      className="flex items-center justify-between p-2.5 rounded-lg bg-[#F5F2E9] dark:bg-[#0B1513] hover:bg-[#EAECE7] dark:hover:bg-[#172B26] border border-transparent hover:border-[#146B58]/30 dark:hover:border-[#B3F5DA]/40 transition-all duration-150 group focus-ring"
                       role="menuitem"
                     >
                       <div>
-                        <div className="text-[13px] font-bold text-[#3D429D] dark:text-[#C8CBFF]">
+                        <div className="text-[13px] font-bold text-[#146B58] dark:text-[#B3F5DA]">
                           Custom AI Solutions
                         </div>
-                        <div className="text-[11px] text-[#505B72] dark:text-[#B8C3DC] mt-0.5">
+                        <div className="text-[11px] text-[#52605B] dark:text-[#B1C7BE] mt-0.5">
                           Explore RAG systems, AI agents & automation
                         </div>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#3D429D] dark:text-[#C8CBFF] group-hover:translate-x-[3px] transition-transform duration-200" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#146B58] dark:text-[#B3F5DA] group-hover:translate-x-[3px] transition-transform duration-200" />
                     </Link>
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export const Header: React.FC = () => {
           >
             AI Solutions
             {isAiSolutionsActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#3D429D] dark:bg-[#C8CBFF] rounded-full" />
+              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
             )}
           </Link>
 
@@ -193,11 +193,11 @@ export const Header: React.FC = () => {
             aria-current={isProductsActive ? "page" : undefined}
           >
             <span>Products</span>
-            <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-[#EBEAFC] text-[#3D429D] dark:bg-[#C8CBFF]/15 dark:text-[#C8CBFF] rounded-full">
+            <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-[#146B58]/10 text-[#146B58] dark:bg-[#B3F5DA]/15 dark:text-[#B3F5DA] rounded-full">
               Soon
             </span>
             {isProductsActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#3D429D] dark:bg-[#C8CBFF] rounded-full" />
+              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
             )}
           </Link>
 
@@ -208,7 +208,7 @@ export const Header: React.FC = () => {
           >
             Work
             {isWorkActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#3D429D] dark:bg-[#C8CBFF] rounded-full" />
+              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
             )}
           </Link>
 
@@ -219,7 +219,7 @@ export const Header: React.FC = () => {
           >
             About
             {isAboutActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#3D429D] dark:bg-[#C8CBFF] rounded-full" />
+              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
             )}
           </Link>
         </nav>
@@ -229,14 +229,14 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-[#D6DDEA] dark:border-[#313C59] bg-[#FAF8F3] dark:bg-[#1E253C] text-[#202640] dark:text-[#C8CBFF] hover:border-[#3D429D] dark:hover:border-[#C8CBFF] transition-colors duration-200 focus-ring shrink-0"
+            className="p-2.5 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#12221E] text-[#0B1513] dark:text-[#B3F5DA] hover:border-[#146B58] dark:hover:border-[#B3F5DA] transition-colors duration-200 focus-ring shrink-0"
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           >
             {theme === "dark" ? (
-              <Sun className="w-4 h-4 text-[#C8CBFF]" />
+              <Sun className="w-4 h-4 text-[#B3F5DA]" />
             ) : (
-              <Moon className="w-4 h-4 text-[#202640]" />
+              <Moon className="w-4 h-4 text-[#0B1513]" />
             )}
           </button>
 
@@ -254,13 +254,13 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-lg border border-[#D6DDEA] dark:border-[#313C59] bg-[#FAF8F3] dark:bg-[#1E253C] text-[#202640] dark:text-[#C8CBFF] hover:border-[#3D429D] dark:hover:border-[#C8CBFF] focus-ring"
+            className="p-2 rounded-lg border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#12221E] text-[#0B1513] dark:text-[#B3F5DA] hover:border-[#146B58] dark:hover:border-[#B3F5DA] focus-ring"
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           >
             {theme === "dark" ? (
-              <Sun className="w-4 h-4 text-[#C8CBFF]" />
+              <Sun className="w-4 h-4 text-[#B3F5DA]" />
             ) : (
-              <Moon className="w-4 h-4 text-[#202640]" />
+              <Moon className="w-4 h-4 text-[#0B1513]" />
             )}
           </button>
 
@@ -271,7 +271,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#202640] dark:text-[#FAF8F3] hover:bg-[#EBEAFC] dark:hover:bg-[#1E253C] rounded-lg focus-ring shrink-0"
+            className="p-2 text-[#0B1513] dark:text-[#F5F2E9] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E] rounded-lg focus-ring shrink-0"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -282,14 +282,14 @@ export const Header: React.FC = () => {
 
       {/* Mobile & Tablet Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#D6DDEA] dark:border-[#313C59] bg-[#FFFFFF] dark:bg-[#14182A] text-[#202640] dark:text-[#FAF8F3] px-5 py-6 space-y-5 animate-in slide-in-from-top-2 duration-150 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] px-5 py-6 space-y-5 animate-in slide-in-from-top-2 duration-150 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto">
           <div className="space-y-1.5">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
               className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isHomeActive
-                  ? "text-[#3D429D] dark:text-[#C8CBFF] bg-[#EBEAFC] dark:bg-[#1E253C]"
-                  : "text-[#505B72] dark:text-[#B8C3DC] hover:bg-[#EBEAFC]/60 dark:hover:bg-[#1E253C]"
+                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
+                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
                 }`}
               aria-current={isHomeActive ? "page" : undefined}
             >
@@ -297,7 +297,7 @@ export const Header: React.FC = () => {
             </Link>
 
             <div className="pt-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#505B72] dark:text-[#B8C3DC] px-3 mb-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#52605B] dark:text-[#B1C7BE] px-3 mb-1.5">
                 Services
               </div>
               <div className="space-y-1 pl-2">
@@ -306,7 +306,7 @@ export const Header: React.FC = () => {
                     key={item.path}
                     to={item.path}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-2 px-3 text-sm font-medium text-[#202640] dark:text-[#FAF8F3] hover:bg-[#EBEAFC]/60 dark:hover:bg-[#1E253C] rounded-md"
+                    className="block py-2 px-3 text-sm font-medium text-[#0B1513] dark:text-[#F5F2E9] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E] rounded-md"
                   >
                     {item.name}
                   </Link>
@@ -314,7 +314,7 @@ export const Header: React.FC = () => {
                 <Link
                   to="/services"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center gap-1 py-1.5 px-3 text-xs font-semibold text-[#3D429D] dark:text-[#C8CBFF] hover:underline"
+                  className="inline-flex items-center gap-1 py-1.5 px-3 text-xs font-semibold text-[#146B58] dark:text-[#B3F5DA] hover:underline"
                 >
                   All services overview <ArrowRight className="w-3 h-3" />
                 </Link>
@@ -325,8 +325,8 @@ export const Header: React.FC = () => {
               to="/ai-solutions"
               onClick={() => setMobileMenuOpen(false)}
               className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isAiSolutionsActive
-                  ? "text-[#3D429D] dark:text-[#C8CBFF] bg-[#EBEAFC] dark:bg-[#1E253C]"
-                  : "text-[#505B72] dark:text-[#B8C3DC] hover:bg-[#EBEAFC]/60 dark:hover:bg-[#1E253C]"
+                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
+                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
                 }`}
               aria-current={isAiSolutionsActive ? "page" : undefined}
             >
@@ -337,13 +337,13 @@ export const Header: React.FC = () => {
               to="/products"
               onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isProductsActive
-                  ? "text-[#3D429D] dark:text-[#C8CBFF] bg-[#EBEAFC] dark:bg-[#1E253C]"
-                  : "text-[#505B72] dark:text-[#B8C3DC] hover:bg-[#EBEAFC]/60 dark:hover:bg-[#1E253C]"
+                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
+                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
                 }`}
               aria-current={isProductsActive ? "page" : undefined}
             >
               <span>Products</span>
-              <span className="px-2 py-0.5 text-xs font-semibold uppercase tracking-wider bg-[#EBEAFC] text-[#3D429D] dark:bg-[#C8CBFF]/15 dark:text-[#C8CBFF] rounded-full">
+              <span className="px-2 py-0.5 text-xs font-semibold uppercase tracking-wider bg-[#146B58]/10 text-[#146B58] dark:bg-[#B3F5DA]/15 dark:text-[#B3F5DA] rounded-full">
                 Coming soon
               </span>
             </Link>
@@ -352,8 +352,8 @@ export const Header: React.FC = () => {
               to="/portfolio"
               onClick={() => setMobileMenuOpen(false)}
               className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isWorkActive
-                  ? "text-[#3D429D] dark:text-[#C8CBFF] bg-[#EBEAFC] dark:bg-[#1E253C]"
-                  : "text-[#505B72] dark:text-[#B8C3DC] hover:bg-[#EBEAFC]/60 dark:hover:bg-[#1E253C]"
+                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
+                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
                 }`}
               aria-current={isWorkActive ? "page" : undefined}
             >
@@ -364,8 +364,8 @@ export const Header: React.FC = () => {
               to="/about"
               onClick={() => setMobileMenuOpen(false)}
               className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isAboutActive
-                  ? "text-[#3D429D] dark:text-[#C8CBFF] bg-[#EBEAFC] dark:bg-[#1E253C]"
-                  : "text-[#505B72] dark:text-[#B8C3DC] hover:bg-[#EBEAFC]/60 dark:hover:bg-[#1E253C]"
+                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
+                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
                 }`}
               aria-current={isAboutActive ? "page" : undefined}
             >
@@ -373,7 +373,7 @@ export const Header: React.FC = () => {
             </Link>
           </div>
 
-          <div className="pt-4 border-t border-[#D6DDEA] dark:border-[#313C59] space-y-3">
+          <div className="pt-4 border-t border-[#D7DFD8] dark:border-[#2F4940] space-y-3">
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}

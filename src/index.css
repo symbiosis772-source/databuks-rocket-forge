@@ -4,90 +4,89 @@
 
 @layer base {
   :root {
-    /* Light-First Theme: Warm Ivory, Pale Sky Blue & Deep Indigo */
-    --background: 43 44% 97%;
-    /* #FAF8F3 */
-    --foreground: 227 33% 19%;
-    /* #202640 */
+    /* Light Theme: Warm Porcelain & Deep Forest Accents */
+    --background: 45 38% 94%;
+    /* #F5F2E9 */
+    --foreground: 168 31% 6%;
+    /* #0B1513 */
 
-    --card: 0 0% 100%;
-    /* #FFFFFF */
-    --card-foreground: 227 33% 19%;
-    /* #202640 */
+    --card: 48 100% 99%;
+    /* #FFFEFA */
+    --card-foreground: 168 31% 6%;
+    /* #0B1513 */
 
-    --popover: 0 0% 100%;
-    /* #FFFFFF */
-    --popover-foreground: 227 33% 19%;
+    --popover: 48 100% 99%;
+    /* #FFFEFA */
+    --popover-foreground: 168 31% 6%;
 
-    --primary: 237 44% 43%;
-    /* #3D429D */
-    --primary-foreground: 0 0% 100%;
+    --primary: 168 31% 6%;
+    /* #0B1513 */
+    --primary-foreground: 45 38% 94%;
+    /* #F5F2E9 */
 
-    --secondary: 210 69% 94%;
-    /* #E4EFFA */
-    --secondary-foreground: 227 33% 19%;
+    --secondary: 45 27% 90%;
+    --secondary-foreground: 168 31% 6%;
 
-    --muted: 242 74% 95%;
-    /* #EBEAFC */
-    --muted-foreground: 221 17% 38%;
-    /* #505B72 */
+    --muted: 45 27% 90%;
+    --muted-foreground: 159 8% 35%;
+    /* #52605B */
 
-    --accent: 242 74% 95%;
-    /* #EBEAFC */
-    --accent-foreground: 237 44% 43%;
+    --accent: 167 68% 25%;
+    /* #146B58 */
+    --accent-foreground: 48 100% 99%;
 
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 223 30% 88%;
-    /* #D6DDEA */
-    --input: 223 30% 88%;
-    --ring: 237 44% 43%;
-    /* #3D429D */
+    --border: 128 13% 86%;
+    /* #D7DFD8 */
+    --input: 128 13% 86%;
+    --ring: 167 68% 25%;
+    /* #146B58 */
 
     --radius: 0.75rem;
   }
 
   .dark {
-    /* Dark Theme: Cool Ink & Pale Periwinkle */
-    --background: 229 35% 12%;
-    /* #14182A */
-    --foreground: 43 44% 97%;
-    /* #FAF8F3 */
+    /* Dark Theme: Deep Forest & Luminous Mint */
+    --background: 168 31% 6%;
+    /* #0B1513 */
+    --foreground: 45 38% 94%;
+    /* #F5F2E9 */
 
-    --card: 226 33% 18%;
-    /* #1E253C */
-    --card-foreground: 43 44% 97%;
-    /* #FAF8F3 */
+    --card: 165 31% 10%;
+    /* #12221E */
+    --card-foreground: 45 38% 94%;
+    /* #F5F2E9 */
 
-    --popover: 226 33% 18%;
-    --popover-foreground: 43 44% 97%;
+    --popover: 165 31% 10%;
+    --popover-foreground: 45 38% 94%;
 
-    --primary: 236 100% 89%;
-    /* #C8CBFF */
-    --primary-foreground: 229 35% 12%;
-    /* #14182A */
+    --primary: 155 77% 83%;
+    /* #B3F5DA */
+    --primary-foreground: 168 31% 6%;
+    /* #0B1513 */
 
-    --secondary: 226 33% 18%;
-    /* #1E253C */
-    --secondary-foreground: 43 44% 97%;
+    --secondary: 165 31% 10%;
+    /* #12221E */
+    --secondary-foreground: 45 38% 94%;
 
-    --muted: 226 33% 18%;
-    --muted-foreground: 221 24% 78%;
-    /* #B8C3DC */
+    --muted: 165 31% 10%;
+    --muted-foreground: 155 16% 74%;
+    /* #B1C7BE */
 
-    --accent: 236 100% 89%;
-    /* #C8CBFF */
-    --accent-foreground: 229 35% 12%;
+    --accent: 155 77% 83%;
+    /* #B3F5DA */
+    --accent-foreground: 168 31% 6%;
 
     --destructive: 0 62.8% 38%;
-    --destructive-foreground: 43 44% 97%;
+    --destructive-foreground: 45 38% 94%;
 
-    --border: 225 27% 27%;
-    /* #313C59 */
-    --input: 225 27% 27%;
-    --ring: 236 100% 89%;
-    /* #C8CBFF */
+    --border: 159 22% 24%;
+    /* #2F4940 */
+    --input: 159 22% 24%;
+    --ring: 155 77% 83%;
+    /* #B3F5DA */
   }
 
   * {
@@ -120,16 +119,16 @@
 
 /* Visible Accessible Focus Ring */
 .focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3D429D] dark:focus-visible:ring-[#C8CBFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3] dark:focus-visible:ring-offset-[#14182A];
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146B58] dark:focus-visible:ring-[#B3F5DA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F2E9] dark:focus-visible:ring-offset-[#0B1513];
 }
 
 /* Primary & Secondary Action System (160-200ms control transitions) */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-white bg-[#3D429D] hover:bg-[#30347E] dark:bg-[#C8CBFF] dark:text-[#14182A] dark:hover:bg-[#DCE0FF] rounded-xl shadow-subtle transition-colors duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#F5F2E9] bg-[#0B1513] hover:bg-[#162925] dark:bg-[#B3F5DA] dark:text-[#0B1513] dark:hover:bg-[#9CECD0] rounded-xl shadow-subtle transition-colors duration-200 ease-out focus-ring;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#202640] dark:text-[#FAF8F3] bg-transparent hover:bg-[#EBEAFC]/60 dark:hover:bg-[#1E253C] border border-[#D6DDEA] dark:border-[#313C59] hover:border-[#3D429D] dark:hover:border-[#C8CBFF] rounded-xl transition-colors duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#0B1513] dark:text-[#F5F2E9] bg-transparent hover:bg-[#146B58]/[0.06] dark:hover:bg-[#B3F5DA]/10 border border-[#D7DFD8] dark:border-[#2F4940] hover:border-[#146B58] dark:hover:border-[#B3F5DA] rounded-xl transition-colors duration-200 ease-out focus-ring;
 }
 
 /* Primary CTA Arrow Shift (3px without shifting label) */
@@ -140,7 +139,7 @@
 /* Subtle surface border transition with keyboard focus equivalence */
 .card-hover {
   transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
-  @apply hover:-translate-y-[2px] focus-within:-translate-y-[2px] hover:border-[#3D429D]/45 dark:hover:border-[#C8CBFF]/50 focus-within:border-[#3D429D]/55 dark:focus-within:border-[#C8CBFF]/60 hover:shadow-card focus-within:shadow-card;
+  @apply hover:-translate-y-[2px] focus-within:-translate-y-[2px] hover:border-[#146B58]/50 dark:hover:border-[#B3F5DA]/55 focus-within:border-[#146B58]/60 dark:focus-within:border-[#B3F5DA]/65 hover:shadow-card focus-within:shadow-card;
 }
 
 @media (prefers-reduced-motion: reduce) {

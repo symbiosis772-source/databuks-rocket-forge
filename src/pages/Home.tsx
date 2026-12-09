@@ -31,14 +31,14 @@ export const Home: React.FC = () => {
         <link rel="canonical" href="https://databuks.org/" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#FAF8F3] dark:bg-[#14182A] text-[#202640] dark:text-[#FAF8F3] transition-colors duration-200">
-        {/* 1. Light-First Split Hero */}
+      <main className="min-h-screen bg-[#F5F2E9] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] transition-colors duration-200">
+        {/* 1. Deep Forest Split Hero */}
         <HomeHero />
 
         {/* 2. Four Open Service Rows */}
         <HomeServices />
 
-        {/* 3. Pale-Blue AI Feature Band */}
+        {/* 3. Offset AI Feature */}
         <HomeAiSection />
 
         {/* 4. Delivery Process */}
