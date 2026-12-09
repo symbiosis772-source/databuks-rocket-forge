@@ -39,39 +39,39 @@ export const SolutionDetailModal: React.FC<SolutionDetailModalProps> = ({ soluti
         return {
           label: "AI Assisted",
           className:
-            "bg-[#146B58] text-white dark:bg-[#F5F2E9] dark:text-[#0B1513] border-transparent",
+            "bg-[#3D429D] text-white dark:bg-[#FAF8F3] dark:text-[#14182A] border-transparent",
         };
       case "deterministic":
         return {
           label: "Defined Rules",
           className:
-            "bg-[#EDE9DE] text-[#0B1513] dark:bg-[#0E1B18] dark:text-[#F5F2E9] border-[#D7DFD8] dark:border-[#2F4940]",
+            "bg-[#E4EFFA] text-[#202640] dark:bg-[#1A2036] dark:text-[#FAF8F3] border-[#D6DDEA] dark:border-[#313C59]",
         };
       case "human":
         return {
           label: "Human Review",
           className:
-            "bg-[#146B58]/20 text-[#146B58] dark:bg-[#B3F5DA]/20 dark:text-[#F5F2E9] border-[#146B58] dark:border-[#B3F5DA]/50",
+            "bg-[#3D429D]/20 text-[#3D429D] dark:bg-[#C8CBFF]/20 dark:text-[#FAF8F3] border-[#3D429D] dark:border-[#C8CBFF]/50",
         };
       case "input":
         return {
           label: "Input",
           className:
-            "bg-[#F5F2E9] text-[#52605B] dark:bg-[#0B1513] dark:text-[#B1C7BE] border-[#D7DFD8] dark:border-[#2F4940]",
+            "bg-[#FAF8F3] text-[#505B72] dark:bg-[#14182A] dark:text-[#B8C3DC] border-[#D6DDEA] dark:border-[#313C59]",
         };
       case "output":
       default:
         return {
           label: "Outcome",
           className:
-            "bg-[#146B58]/10 text-[#146B58] dark:bg-[#B3F5DA]/20 dark:text-[#F5F2E9] border-[#146B58]/30 dark:border-[#B3F5DA]/40",
+            "bg-[#3D429D]/10 text-[#3D429D] dark:bg-[#C8CBFF]/20 dark:text-[#FAF8F3] border-[#3D429D]/30 dark:border-[#C8CBFF]/40",
         };
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-[#0B1513]/70 dark:bg-[#060D0B]/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-6 bg-[#14182A]/70 dark:bg-[#0D101D]/80 backdrop-blur-sm animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="solution-modal-title"
@@ -81,20 +81,20 @@ export const SolutionDetailModal: React.FC<SolutionDetailModalProps> = ({ soluti
     >
       <div
         ref={modalRef}
-        className="w-full max-w-3xl max-h-[90vh] bg-[#FFFEFA] dark:bg-[#12221E] rounded-2xl border border-[#D7DFD8] dark:border-[#2F4940] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
+        className="w-full max-w-3xl max-h-[90vh] bg-[#FFFFFF] dark:bg-[#1E253C] rounded-2xl border border-[#D6DDEA] dark:border-[#313C59] shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
       >
-        <div className="flex items-start justify-between p-6 sm:p-7 border-b border-[#D7DFD8] dark:border-[#2F4940] bg-[#EDE9DE] dark:bg-[#0E1B18]">
+        <div className="flex items-start justify-between p-6 sm:p-7 border-b border-[#D6DDEA] dark:border-[#313C59] bg-[#E4EFFA] dark:bg-[#1A2036]">
           <div className="space-y-1.5 pr-4">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#12221E] text-[#146B58] dark:text-[#B3F5DA]">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wider uppercase border border-[#D6DDEA] dark:border-[#313C59] bg-[#FFFFFF] dark:bg-[#1E253C] text-[#3D429D] dark:text-[#C8CBFF]">
               {solution.category}
             </div>
             <h2
               id="solution-modal-title"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9]"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202640] dark:text-[#FAF8F3]"
             >
               {solution.name}
             </h2>
-            <p className="text-sm text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
+            <p className="text-sm text-[#505B72] dark:text-[#B8C3DC] leading-relaxed">
               {solution.shortExplanation}
             </p>
           </div>
@@ -102,29 +102,29 @@ export const SolutionDetailModal: React.FC<SolutionDetailModalProps> = ({ soluti
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-[#52605B] dark:text-[#B1C7BE] hover:text-[#146B58] dark:hover:text-[#F5F2E9] hover:bg-[#FFFEFA] dark:hover:bg-[#12221E] transition-colors focus-ring"
+            className="p-2 rounded-lg text-[#505B72] dark:text-[#B8C3DC] hover:text-[#3D429D] dark:hover:text-[#FAF8F3] hover:bg-[#FFFFFF] dark:hover:bg-[#1E253C] transition-colors focus-ring"
             aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 sm:p-7 space-y-7 text-[#0B1513] dark:text-[#F5F2E9]">
+        <div className="flex-1 overflow-y-auto p-6 sm:p-7 space-y-7 text-[#202640] dark:text-[#FAF8F3]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-[#F5F2E9] dark:bg-[#0E1B18] border border-[#D7DFD8] dark:border-[#2F4940] space-y-1.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA]">
+            <div className="p-4 rounded-xl bg-[#FAF8F3] dark:bg-[#1A2036] border border-[#D6DDEA] dark:border-[#313C59] space-y-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#3D429D] dark:text-[#C8CBFF]">
                 Who This Is For
               </span>
-              <p className="text-sm text-[#0B1513] dark:text-[#F5F2E9] leading-relaxed">
+              <p className="text-sm text-[#202640] dark:text-[#FAF8F3] leading-relaxed">
                 {solution.whoIsThisFor}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#F5F2E9] dark:bg-[#0E1B18] border border-[#D7DFD8] dark:border-[#2F4940] space-y-1.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA]">
+            <div className="p-4 rounded-xl bg-[#FAF8F3] dark:bg-[#1A2036] border border-[#D6DDEA] dark:border-[#313C59] space-y-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#3D429D] dark:text-[#C8CBFF]">
                 Business Problem
               </span>
-              <p className="text-sm text-[#0B1513] dark:text-[#F5F2E9] leading-relaxed">
+              <p className="text-sm text-[#202640] dark:text-[#FAF8F3] leading-relaxed">
                 {solution.problem}
               </p>
             </div>
@@ -132,32 +132,32 @@ export const SolutionDetailModal: React.FC<SolutionDetailModalProps> = ({ soluti
 
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#52605B] dark:text-[#B1C7BE]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#505B72] dark:text-[#B8C3DC]">
                 Example Workflow
               </span>
-              <span className="text-[11px] text-[#52605B] dark:text-[#B1C7BE]">
+              <span className="text-[11px] text-[#505B72] dark:text-[#B8C3DC]">
                 Separates AI steps from rule-based actions & human review
               </span>
             </div>
 
-            <div className="p-4 sm:p-5 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#0B1513] space-y-3">
+            <div className="p-4 sm:p-5 rounded-xl border border-[#D6DDEA] dark:border-[#313C59] bg-[#FAF8F3] dark:bg-[#14182A] space-y-3">
               {solution.steps.map((step, idx) => {
                 const badge = getStepBadge(step.type);
                 return (
                   <div
                     key={idx}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-[#FFFEFA] dark:bg-[#12221E] border border-[#D7DFD8] dark:border-[#2F4940]"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-[#FFFFFF] dark:bg-[#1E253C] border border-[#D6DDEA] dark:border-[#313C59]"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-6 h-6 rounded-full bg-[#146B58] dark:bg-[#F5F2E9] text-white dark:text-[#0B1513] text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-[#3D429D] dark:bg-[#FAF8F3] text-white dark:text-[#14182A] text-xs font-bold flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       <div>
-                        <div className="text-sm font-semibold text-[#0B1513] dark:text-[#F5F2E9]">
+                        <div className="text-sm font-semibold text-[#202640] dark:text-[#FAF8F3]">
                           {step.name}
                         </div>
                         {step.detail && (
-                          <div className="text-xs text-[#52605B] dark:text-[#B1C7BE] mt-0.5">
+                          <div className="text-xs text-[#505B72] dark:text-[#B8C3DC] mt-0.5">
                             {step.detail}
                           </div>
                         )}
@@ -175,34 +175,34 @@ export const SolutionDetailModal: React.FC<SolutionDetailModalProps> = ({ soluti
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#0E1B18] space-y-2">
+            <div className="p-4 rounded-xl border border-[#D6DDEA] dark:border-[#313C59] bg-[#FAF8F3] dark:bg-[#1A2036] space-y-2">
               <div className="flex items-center gap-2">
-                <Database className="w-4 h-4 text-[#146B58] dark:text-[#B3F5DA]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#F5F2E9]">
+                <Database className="w-4 h-4 text-[#3D429D] dark:text-[#C8CBFF]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#3D429D] dark:text-[#FAF8F3]">
                   Required Access
                 </span>
               </div>
-              <ul className="space-y-1.5 text-xs text-[#52605B] dark:text-[#B1C7BE]">
+              <ul className="space-y-1.5 text-xs text-[#505B72] dark:text-[#B8C3DC]">
                 {solution.requiredAccess.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#146B58] dark:bg-[#B3F5DA] mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#3D429D] dark:bg-[#C8CBFF] mt-1.5 shrink-0" />
                     <span className="leading-relaxed">{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-4 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#0E1B18] space-y-2">
+            <div className="p-4 rounded-xl border border-[#D6DDEA] dark:border-[#313C59] bg-[#FAF8F3] dark:bg-[#1A2036] space-y-2">
               <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-[#146B58] dark:text-[#B3F5DA]" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#F5F2E9]">
+                <Cpu className="w-4 h-4 text-[#3D429D] dark:text-[#C8CBFF]" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[#3D429D] dark:text-[#FAF8F3]">
                   Expected Deliverables
                 </span>
               </div>
-              <ul className="space-y-1.5 text-xs text-[#52605B] dark:text-[#B1C7BE]">
+              <ul className="space-y-1.5 text-xs text-[#505B72] dark:text-[#B8C3DC]">
                 {solution.expectedDeliverables.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#146B58] dark:text-[#B3F5DA] mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#3D429D] dark:text-[#C8CBFF] mt-0.5 shrink-0" />
                     <span className="leading-relaxed">{item}</span>
                   </li>
                 ))}
@@ -210,21 +210,21 @@ export const SolutionDetailModal: React.FC<SolutionDetailModalProps> = ({ soluti
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#EDE9DE] dark:bg-[#0E1B18] space-y-1.5">
+          <div className="p-4 rounded-xl border border-[#D6DDEA] dark:border-[#313C59] bg-[#E4EFFA] dark:bg-[#1A2036] space-y-1.5">
             <div className="flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-[#146B58] dark:text-[#B3F5DA]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#F5F2E9]">
+              <ShieldAlert className="w-4 h-4 text-[#3D429D] dark:text-[#C8CBFF]" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[#3D429D] dark:text-[#FAF8F3]">
                 Limitations & Human Review
               </span>
             </div>
-            <p className="text-xs text-[#0B1513] dark:text-[#B1C7BE] leading-relaxed">
+            <p className="text-xs text-[#202640] dark:text-[#B8C3DC] leading-relaxed">
               {solution.limitationsAndReview}
             </p>
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 border-t border-[#D7DFD8] dark:border-[#2F4940] bg-[#EDE9DE] dark:bg-[#0E1B18] flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-[#52605B] dark:text-[#B1C7BE] text-center sm:text-left">
+        <div className="p-5 sm:p-6 border-t border-[#D6DDEA] dark:border-[#313C59] bg-[#E4EFFA] dark:bg-[#1A2036] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-[#505B72] dark:text-[#B8C3DC] text-center sm:text-left">
             Configurable example tailored around your documents, tools and permissions.
           </div>
           <div className="flex items-center gap-3 w-full sm:w-auto">

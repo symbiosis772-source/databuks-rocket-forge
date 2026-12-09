@@ -5,19 +5,19 @@ import { RevealGroup } from "@/components/motion/MotionPrimitives";
 
 export const WorkInvitation: React.FC = () => {
   return (
-    <section className="bg-[#F5F2E9] dark:bg-[#0B1513] py-14 md:py-20 border-b border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200">
+    <section className="bg-[#FFFFFF] dark:bg-[#14182A] py-14 md:py-20 border-b border-[#D6DDEA] dark:border-[#313C59] transition-colors duration-200">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
         <RevealGroup>
-          <div className="rounded-2xl bg-[#FFFEFA] dark:bg-[#12221E] border border-[#D7DFD8] dark:border-[#2F4940] p-7 sm:p-10 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="rounded-2xl bg-[#E4EFFA] dark:bg-[#1E253C] border border-[#D6DDEA] dark:border-[#313C59] p-7 sm:p-10 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] text-[#146B58] dark:text-[#B3F5DA] text-xs font-semibold tracking-wider uppercase">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#14182A] border border-[#D6DDEA] dark:border-[#313C59] text-[#3D429D] dark:text-[#C8CBFF] text-xs font-semibold tracking-wider uppercase">
                 <FolderKanban className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Client Work & Case Studies</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9]">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#202640] dark:text-[#FAF8F3]">
                 Explore real websites, portals and tools we have delivered.
               </h2>
-              <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
+              <p className="text-base sm:text-[17px] text-[#505B72] dark:text-[#B8C3DC] leading-relaxed">
                 Browse client project screenshots and scope notes in our portfolio.
               </p>
             </div>
