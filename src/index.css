@@ -4,67 +4,67 @@
 
 @layer base {
   :root {
-    /* Light Mode: Calm Technology Palette */
-    --background: 225 100% 98%;          /* #F7F9FF */
-    --foreground: 222 47% 15%;           /* #15203A */
+    /* Light Theme (Main Direction): Warm Peach-Beige & Deep Maroon */
+    --background: 30 67% 95%;           /* #FBF3EB */
+    --foreground: 344 19% 16%;          /* #302125 */
 
-    --card: 0 0% 100%;                   /* #FFFFFF */
-    --card-foreground: 222 47% 15%;      /* #15203A */
+    --card: 36 100% 99%;                /* #FFFCF8 */
+    --card-foreground: 344 19% 16%;     /* #302125 */
 
-    --popover: 0 0% 100%;                /* #FFFFFF */
-    --popover-foreground: 222 47% 15%;   /* #15203A */
+    --popover: 36 100% 99%;             /* #FFFCF8 */
+    --popover-foreground: 344 19% 16%;
 
-    --primary: 244 75% 59%;              /* #5146E5 */
-    --primary-foreground: 0 0% 100%;     /* #FFFFFF */
+    --primary: 343 47% 30%;             /* #70283D */
+    --primary-foreground: 0 0% 100%;    /* #FFFFFF */
 
-    --secondary: 224 68% 96%;            /* #EDF1FC */
-    --secondary-foreground: 222 47% 15%; /* #15203A */
+    --secondary: 27 48% 89%;            /* #F1E2D6 */
+    --secondary-foreground: 344 19% 16%;
 
-    --muted: 224 68% 96%;                /* #EDF1FC */
-    --muted-foreground: 218 20% 40%;     /* #52617B */
+    --muted: 27 48% 89%;                /* #F1E2D6 */
+    --muted-foreground: 351 9% 40%;     /* #705D60 */
 
-    --accent: 187 89% 29%;               /* #087C8B */
-    --accent-foreground: 0 0% 100%;
+    --accent: 353 32% 67%;              /* #C58F95 */
+    --accent-foreground: 344 19% 16%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 44% 90%;               /* #D9E1F1 */
-    --input: 220 44% 90%;                /* #D9E1F1 */
-    --ring: 244 75% 59%;                 /* #5146E5 */
+    --border: 13 30% 81%;               /* #DDC7C1 */
+    --input: 13 30% 81%;                /* #DDC7C1 */
+    --ring: 343 47% 30%;                /* #70283D */
 
     --radius: 0.75rem;
   }
 
   .dark {
-    /* Dark Mode: Deep Midnight Slate & Electric Violet/Cyan */
-    --background: 225 50% 6%;            /* #080C18 */
-    --foreground: 224 100% 98%;          /* #F4F7FF */
+    /* Dark Theme: Warm Espresso-Plum & Soft Cream-Maroon */
+    --background: 343 16% 8%;           /* #191214 */
+    --foreground: 25 100% 97%;          /* #FFF5EE */
 
-    --card: 222 42% 14%;                 /* #151E33 */
-    --card-foreground: 224 100% 98%;     /* #F4F7FF */
+    --card: 337 17% 15%;                /* #2D2025 */
+    --card-foreground: 25 100% 97%;     /* #FFF5EE */
 
-    --popover: 222 42% 14%;              /* #151E33 */
-    --popover-foreground: 224 100% 98%;  /* #F4F7FF */
+    --popover: 337 17% 15%;
+    --popover-foreground: 25 100% 97%;
 
-    --primary: 243 100% 68%;             /* #635BFF */
-    --primary-foreground: 0 0% 100%;     /* #FFFFFF */
+    --primary: 23 59% 85%;              /* #F0D5C4 */
+    --primary-foreground: 340 50% 14%;  /* Dark maroon text */
 
-    --secondary: 223 45% 11%;            /* #10172A */
-    --secondary-foreground: 224 100% 98%;
+    --secondary: 338 19% 12%;           /* #24191D */
+    --secondary-foreground: 25 100% 97%;
 
-    --muted: 223 45% 11%;                /* #10172A */
-    --muted-foreground: 219 31% 78%;     /* #B6C2D9 */
+    --muted: 338 19% 12%;
+    --muted-foreground: 354 19% 78%;    /* #D1BDBF */
 
-    --accent: 187 77% 65%;               /* #62DDEB */
-    --accent-foreground: 225 50% 6%;
+    --accent: 348 39% 73%;              /* #D6A0AB */
+    --accent-foreground: 343 16% 8%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 224 100% 98%;
+    --destructive: 0 62.8% 36%;
+    --destructive-foreground: 25 100% 97%;
 
-    --border: 220 31% 25%;               /* #2B3853 */
-    --input: 220 31% 25%;                /* #2B3853 */
-    --ring: 243 100% 68%;                /* #635BFF */
+    --border: 339 19% 26%;              /* #50363F */
+    --input: 339 19% 26%;
+    --ring: 23 59% 85%;                 /* #F0D5C4 */
   }
 
   * {
@@ -79,7 +79,7 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    @apply font-sans antialiased;
+    @apply font-sans antialiased text-base md:text-[17px];
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
     overflow-x: clip;
     transition: background-color 180ms ease-out, color 180ms ease-out;
@@ -92,24 +92,24 @@
 
 /* Accessible Focus Ring */
 .focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5146E5] dark:focus-visible:ring-[#635BFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F9FF] dark:focus-visible:ring-offset-[#080C18];
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70283D] dark:focus-visible:ring-[#F0D5C4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF3EB] dark:focus-visible:ring-offset-[#191214];
 }
 
-/* Restrained Primary & Secondary Button Behaviors (160-200ms) */
+/* Warm Maroon Primary Button & Fine Border Secondary Button (160-200ms) */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-white bg-[#5146E5] hover:bg-[#4338CA] dark:bg-[#635BFF] dark:hover:bg-[#5146E5] rounded-xl shadow-subtle transition-[background-color,box-shadow] duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-white bg-[#70283D] hover:bg-[#561D2E] dark:bg-[#F0D5C4] dark:text-[#30101A] dark:hover:bg-[#E5C1AB] rounded-xl shadow-subtle transition-[background-color,color,box-shadow] duration-200 ease-out focus-ring;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#15203A] dark:text-[#F4F7FF] bg-transparent hover:bg-[#EDF1FC] dark:hover:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] hover:border-[#5146E5]/40 dark:hover:border-[#635BFF]/50 rounded-xl transition-[background-color,border-color,color] duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#70283D] dark:text-[#F0D5C4] bg-transparent hover:bg-[#70283D]/[0.06] dark:hover:bg-[#F0D5C4]/10 border border-[#70283D]/70 dark:border-[#F0D5C4]/60 hover:border-[#70283D] dark:hover:border-[#F0D5C4] rounded-xl transition-[background-color,border-color,color] duration-200 ease-out focus-ring;
 }
 
-/* Card hover: 4px lift + border emphasis (200ms ease-out) */
+/* Gentle Service & Editorial Card Lift: maximum 3px lift + border/shadow highlight + keyboard focus equivalence */
 .card-hover {
-  @apply transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-[#5146E5]/45 dark:hover:border-[#635BFF]/55 hover:shadow-card;
+  @apply transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-[3px] focus-within:-translate-y-[3px] hover:border-[#70283D]/45 dark:hover:border-[#D6A0AB]/55 hover:shadow-card focus-within:border-[#70283D]/55 dark:focus-within:border-[#D6A0AB]/65 focus-within:shadow-card;
 }
 
-/* Respect prefers-reduced-motion globally */
+/* Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

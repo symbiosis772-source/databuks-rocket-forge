@@ -1,133 +1,127 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe, Layers, Workflow, Bot } from "lucide-react";
 import { RevealGroup, SpotlightCard } from "@/components/motion/MotionPrimitives";
-import {
-  WebsiteServiceIllustration,
-  AppServiceIllustration,
-  AutomationServiceIllustration,
-  AiServiceIllustration,
-} from "@/components/illustrations/ServiceIllustrations";
 
 export const HomeServices: React.FC = () => {
   const services = [
     {
-      title: "Websites & E-commerce",
+      title: "Website Development",
       path: "/services/website-development",
       linkLabel: "Explore website development",
-      benefit: "Help customers understand your business and take the next step.",
+      icon: Globe,
+      explanation: "Help customers understand your business and take the next step.",
       examples: [
-        "Company websites and product catalogues",
-        "Online storefronts and enquiry pages",
+        "Business websites and digital catalogues",
+        "Online stores and enquiry pages",
       ],
-      illustration: <WebsiteServiceIllustration compact />,
     },
     {
       title: "Apps & Custom Software",
       path: "/services/app-software-development",
       linkLabel: "Explore custom software",
-      benefit: "Give customers or your team a system tailored to their daily tasks.",
+      icon: Layers,
+      explanation: "Give customers or your team a system built around their daily tasks.",
       examples: [
-        "Customer portals and booking platforms",
-        "Operational dashboards and internal tools",
+        "Booking tools and customer portals",
+        "Operational dashboards and order systems",
       ],
-      illustration: <AppServiceIllustration compact />,
     },
     {
       title: "Automation & Integrations",
       path: "/services/business-automation",
       linkLabel: "Explore automation",
-      benefit: "Connect your tools and eliminate repetitive manual updates.",
+      icon: Workflow,
+      explanation: "Connect your tools and reduce repetitive manual updates.",
       examples: [
-        "Enquiry routing and instant team alerts",
-        "CRM sync, invoicing and recurring reports",
+        "Enquiry routing and CRM updates",
+        "Invoice sync and recurring reports",
       ],
-      illustration: <AutomationServiceIllustration compact />,
     },
     {
       title: "AI Agents & RAG Systems",
       path: "/services/ai-agents",
       linkLabel: "Explore AI agents",
-      benefit: "Add dependable AI assistance grounded in your documents and rules.",
+      icon: Bot,
+      explanation: "Add grounded AI assistance to defined business workflows.",
       examples: [
-        "Knowledge search across company manuals",
+        "Knowledge search across manuals and guides",
         "Enquiry triage with direct human handover",
       ],
-      illustration: <AiServiceIllustration compact />,
     },
   ];
 
   return (
     <section
       id="services"
-      className="bg-[#EDF1FC] dark:bg-[#10172A] py-16 md:py-24 border-b border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200"
+      className="bg-[#F1E2D6] dark:bg-[#24191D] py-16 md:py-24 border-b border-[#DDC7C1] dark:border-[#50363F] transition-colors duration-200"
     >
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8">
         <RevealGroup className="max-w-2xl space-y-3 mb-10 md:mb-12">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#70283D] dark:text-[#D6A0AB] block">
             Services
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] lg:leading-[1.15] font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF]">
-            Useful software built around your operations.
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] lg:leading-[1.15] font-bold tracking-tight text-[#70283D] dark:text-[#FFF5EE]">
+            Practical software built around your business.
           </h2>
-          <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
-            Practical websites, custom applications, automations and AI assistants designed for clarity and everyday reliability.
+          <p className="text-base sm:text-[17px] text-[#705D60] dark:text-[#D1BDBF] leading-relaxed">
+            Websites, custom applications, automations and AI assistants designed for clarity and everyday reliability.
           </p>
         </RevealGroup>
 
-        {/* Balanced 2x2 Desktop Arrangement */}
+        {/* Balanced 2x2 Cream Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
-          {services.map((service) => (
-            <SpotlightCard
-              key={service.path}
-              className="rounded-2xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] p-6 sm:p-7 shadow-card flex flex-col justify-between group"
-            >
-              <div className="flex flex-col h-full justify-between space-y-5">
-                <div className="space-y-4">
-                  {/* Coordinated Dimensional Service Illustration */}
-                  <div className="transition-transform duration-200 group-hover:scale-[1.01]">
-                    {service.illustration}
+          {services.map((service) => {
+            const Icon = service.icon;
+            return (
+              <SpotlightCard
+                key={service.path}
+                className="rounded-2xl bg-[#FFFCF8] dark:bg-[#2D2025] border border-[#DDC7C1] dark:border-[#50363F] p-6 sm:p-8 shadow-card flex flex-col justify-between group"
+              >
+                <div className="flex flex-col h-full justify-between space-y-5">
+                  <div className="space-y-4">
+                    {/* Small Coordinated Maroon & Rose Icon Frame */}
+                    <div className="w-11 h-11 rounded-xl bg-[#F1E2D6] dark:bg-[#24191D] border border-[#C58F95]/50 dark:border-[#50363F] flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-[#70283D] dark:text-[#F0D5C4]" />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#70283D] dark:text-[#FFF5EE]">
+                        <Link
+                          to={service.path}
+                          className="hover:underline focus-ring rounded"
+                        >
+                          {service.title}
+                        </Link>
+                      </h3>
+                      <p className="text-base text-[#302125] dark:text-[#FFF5EE]/90 leading-relaxed">
+                        {service.explanation}
+                      </p>
+                    </div>
+
+                    <ul className="space-y-2 text-sm sm:text-[15px] text-[#705D60] dark:text-[#D1BDBF] pt-1">
+                      {service.examples.map((example) => (
+                        <li key={example} className="flex items-center gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#70283D] dark:text-[#D6A0AB] shrink-0" />
+                          <span>{example}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  {/* Title & Benefit */}
-                  <div className="space-y-1.5 pt-1">
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF]">
-                      <Link
-                        to={service.path}
-                        className="hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors focus-ring rounded"
-                      >
-                        {service.title}
-                      </Link>
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
-                      {service.benefit}
-                    </p>
+                  <div className="pt-4 border-t border-[#DDC7C1] dark:border-[#50363F]">
+                    <Link
+                      to={service.path}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#70283D] dark:text-[#F0D5C4] hover:underline focus-ring rounded"
+                    >
+                      <span>{service.linkLabel}</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
+                    </Link>
                   </div>
-
-                  {/* Two Practical Examples */}
-                  <ul className="space-y-2 text-xs sm:text-sm text-[#15203A] dark:text-[#F4F7FF] pt-1">
-                    {service.examples.map((example) => (
-                      <li key={example} className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#087C8B] dark:text-[#62DDEB] shrink-0" />
-                        <span>{example}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-
-                {/* Visible Service Link */}
-                <div className="pt-4 border-t border-[#D9E1F1] dark:border-[#2B3853]">
-                  <Link
-                    to={service.path}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#5146E5] dark:text-[#62DDEB] hover:underline focus-ring rounded"
-                  >
-                    <span>{service.linkLabel}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
-                  </Link>
-                </div>
-              </div>
-            </SpotlightCard>
-          ))}
+              </SpotlightCard>
+            );
+          })}
         </div>
       </div>
     </section>

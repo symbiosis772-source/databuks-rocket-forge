@@ -24,28 +24,28 @@ export const Home: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>DataBuks — Websites, Apps and AI for Your Business</title>
+        <title>DataBuks — Thoughtful Websites, Apps and AI for Your Business</title>
         <meta
           name="description"
-          content="We build websites, custom software, RAG systems and automated workflows for businesses and founders worldwide. Based in Nagpur, India. Working worldwide."
+          content="We build websites, custom software and AI-powered workflows for businesses and founders worldwide. Based in Nagpur, India. Working worldwide."
         />
         <link rel="canonical" href="https://databuks.org/" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#F7F9FF] dark:bg-[#080C18] text-[#15203A] dark:text-[#F4F7FF] transition-colors duration-200">
-        {/* 1. Hero with Dimensional Connected-Software Artwork */}
+      <main className="min-h-screen bg-[#FBF3EB] dark:bg-[#191214] text-[#302125] dark:text-[#FFF5EE] transition-colors duration-200">
+        {/* 1. Editorial Hero */}
         <HomeHero />
 
-        {/* 2. Services in Balanced 2x2 Grid */}
+        {/* 2. Four Services */}
         <HomeServices />
 
-        {/* 3. Business Problem -> Solution Interactive Feature */}
+        {/* 3. Business Problems and Solutions */}
         <ProblemSolutionSection />
 
-        {/* 4. AI Capabilities Feature */}
+        {/* 4. AI Capabilities Preview */}
         <HomeAiSection />
 
-        {/* 5. Compact Delivery Process */}
+        {/* 5. Short Delivery Process */}
         <ProcessSection />
 
         {/* 6. Portfolio Invitation */}
@@ -54,7 +54,7 @@ export const Home: React.FC = () => {
         {/* 7. Five Useful FAQs */}
         <FaqSection />
 
-        {/* 8. Final Enquiry CTA */}
+        {/* 8. Deep Maroon Closing CTA */}
         <FinalCtaSection />
       </main>
     </>

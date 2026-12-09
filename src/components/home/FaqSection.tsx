@@ -7,19 +7,19 @@ import { RevealGroup } from "@/components/motion/MotionPrimitives";
 
 export const FaqSection: React.FC = () => {
   return (
-    <section className="bg-[#F7F9FF] dark:bg-[#080C18] py-16 md:py-24 border-b border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+    <section className="bg-[#FBF3EB] dark:bg-[#191214] py-16 md:py-24 border-b border-[#DDC7C1] dark:border-[#50363F] transition-colors duration-200">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8">
         <RevealGroup>
           <div className="max-w-2xl mx-auto text-center mb-12">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF1FC] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] text-[#15203A] dark:text-[#F4F7FF] text-xs font-semibold mb-3 uppercase tracking-wider">
-              <HelpCircle className="w-3.5 h-3.5 text-[#5146E5] dark:text-[#62DDEB]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1E2D6] dark:bg-[#24191D] border border-[#DDC7C1] dark:border-[#50363F] text-[#70283D] dark:text-[#F0D5C4] text-xs font-semibold mb-3 uppercase tracking-wider">
+              <HelpCircle className="w-3.5 h-3.5 text-[#70283D] dark:text-[#D6A0AB]" />
               <span>Common Questions</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] lg:leading-[1.15] font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] lg:leading-[1.15] font-bold tracking-tight text-[#70283D] dark:text-[#FFF5EE]">
               Frequently asked questions.
             </h2>
-            <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] mt-2.5">
-              Straightforward answers about our development approach, scope estimation, and upcoming products.
+            <p className="text-base sm:text-[17px] text-[#705D60] dark:text-[#D1BDBF] mt-2.5">
+              Straightforward answers about our development process, estimates, and upcoming products.
             </p>
           </div>
 
@@ -29,23 +29,23 @@ export const FaqSection: React.FC = () => {
                 <AccordionItem
                   key={index}
                   value={`item-${index}`}
-                  className="border border-[#D9E1F1] dark:border-[#2B3853] rounded-xl px-5 bg-[#FFFFFF] dark:bg-[#151E33] data-[state=open]:border-[#5146E5] dark:data-[state=open]:border-[#635BFF] data-[state=open]:shadow-subtle transition-colors duration-200"
+                  className="border border-[#DDC7C1] dark:border-[#50363F] rounded-xl px-5 bg-[#FFFCF8] dark:bg-[#2D2025] data-[state=open]:border-[#70283D] dark:data-[state=open]:border-[#D6A0AB] data-[state=open]:shadow-subtle transition-colors duration-200"
                 >
-                  <AccordionTrigger className="text-left font-sans text-base font-semibold text-[#15203A] dark:text-[#F4F7FF] py-4 hover:no-underline hover:text-[#5146E5] dark:hover:text-[#62DDEB] transition-colors">
+                  <AccordionTrigger className="text-left font-sans text-base font-semibold text-[#302125] dark:text-[#FFF5EE] py-4 hover:no-underline hover:text-[#70283D] dark:hover:text-[#F0D5C4] transition-colors">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-sm text-[#52617B] dark:text-[#B6C2D9] leading-relaxed pb-4 pt-1">
+                  <AccordionContent className="text-sm sm:text-[15px] text-[#705D60] dark:text-[#D1BDBF] leading-relaxed pb-4 pt-1">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
 
-            <div className="mt-8 text-center text-xs md:text-sm text-[#52617B] dark:text-[#B6C2D9]">
-              Have another question about your specific workflow?{" "}
+            <div className="mt-8 text-center text-sm text-[#705D60] dark:text-[#D1BDBF]">
+              Have another question about your project?{" "}
               <Link
                 to="/contact"
-                className="text-[#5146E5] dark:text-[#62DDEB] font-semibold underline hover:opacity-80 focus-ring rounded"
+                className="text-[#70283D] dark:text-[#F0D5C4] font-semibold underline hover:opacity-80 focus-ring rounded"
               >
                 Ask our team directly
               </Link>{" "}

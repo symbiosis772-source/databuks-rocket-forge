@@ -1,80 +1,97 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Compass, ShieldCheck } from "lucide-react";
-import HeroSystemIllustration from "@/components/illustrations/HeroSystemIllustration";
+import heroDesktopWebp from "@/assets/hero-editorial-workspace.webp";
+import heroDesktopJpg from "@/assets/hero-editorial-workspace.jpg";
+import heroMobileWebp from "@/assets/hero-editorial-workspace-mobile.webp";
+import heroMobileJpg from "@/assets/hero-editorial-workspace-mobile.jpg";
+import { MOTION_EASE } from "@/components/motion/MotionPrimitives";
 
 export const HomeHero: React.FC = () => {
-  return (
-    <section className="relative overflow-hidden bg-[#F7F9FF] dark:bg-[#080C18] pt-12 pb-16 md:pt-16 md:pb-24 border-b border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
-      {/* Subtle radial background illumination */}
-      <div
-        className="absolute -top-32 right-0 w-[640px] h-[520px] rounded-full bg-[#5146E5]/[0.06] dark:bg-[#635BFF]/[0.12] blur-[110px] pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-0 left-1/4 w-[420px] h-[360px] rounded-full bg-[#087C8B]/[0.05] dark:bg-[#62DDEB]/[0.07] blur-[100px] pointer-events-none"
-        aria-hidden="true"
-      />
+  const prefersReducedMotion = useReducedMotion();
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 relative z-10">
-        {/* Confident Split Layout: ~45% copy / ~55% visual on desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-10 lg:gap-12 items-center">
-          {/* Left Column (~45%): Headline, Value Proposition, and CTAs */}
-          <div className="space-y-6 md:space-y-7 animate-in fade-in slide-in-from-bottom-3 duration-500">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EDF1FC] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] text-[#15203A] dark:text-[#F4F7FF] text-[11px] sm:text-xs font-semibold tracking-wide uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#5146E5] dark:bg-[#62DDEB] shrink-0" />
-              <span>Software & AI Engineering Studio</span>
+  return (
+    <section className="bg-[#FBF3EB] dark:bg-[#191214] pt-12 pb-16 md:pt-16 md:pb-24 border-b border-[#DDC7C1] dark:border-[#50363F] transition-colors duration-200">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Group 1 (Left): Clear Headline, Supporting Copy, and Two Actions */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0.92, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: MOTION_EASE }}
+            className="lg:col-span-6 space-y-6 md:space-y-7"
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F1E2D6] dark:bg-[#24191D] border border-[#DDC7C1] dark:border-[#50363F] text-[#70283D] dark:text-[#F0D5C4] text-xs font-semibold tracking-wide uppercase">
+              <span className="w-2 h-2 rounded-full bg-[#70283D] dark:bg-[#D6A0AB] shrink-0" />
+              <span>Software & AI Agency</span>
             </div>
 
-            {/* Hero Heading */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] lg:leading-[1.1] tracking-tight text-[#15203A] dark:text-[#F4F7FF] font-bold">
-              Websites, apps and AI{" "}
-              <span className="font-serif italic font-normal text-[#5146E5] dark:text-[#62DDEB]">
-                that move your business forward.
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] lg:leading-[1.1] tracking-tight text-[#302125] dark:text-[#FFF5EE] font-bold">
+              Thoughtful websites, apps and AI{" "}
+              <span className="font-serif italic font-normal text-[#70283D] dark:text-[#D6A0AB]">
+                for your business.
               </span>
             </h1>
 
-            {/* Supporting Copy */}
-            <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] leading-[1.65] max-w-xl">
-              We build websites, custom software, RAG systems and automated workflows for businesses and founders worldwide.
+            <p className="text-base sm:text-[17px] md:text-[18px] text-[#705D60] dark:text-[#D1BDBF] leading-[1.65] max-w-xl">
+              We build websites, custom software and AI-powered workflows for businesses and founders worldwide.
             </p>
 
             {/* Primary & Secondary Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
               <Link
                 to="/contact"
-                className="btn-primary px-5 xl:px-6 py-3.5 text-sm xl:text-base whitespace-nowrap group"
+                className="btn-primary px-6 py-3.5 text-sm sm:text-base whitespace-nowrap group"
               >
                 <span>Discuss Your Project</span>
                 <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px]" />
               </Link>
               <Link
                 to="/portfolio"
-                className="btn-secondary px-5 xl:px-6 py-3.5 text-sm xl:text-base whitespace-nowrap"
+                className="btn-secondary px-6 py-3.5 text-sm sm:text-base whitespace-nowrap"
               >
-                <Compass className="w-4 h-4 text-[#5146E5] dark:text-[#62DDEB] shrink-0" />
+                <Compass className="w-4 h-4 shrink-0" />
                 <span>Explore Our Work</span>
               </Link>
             </div>
 
-            {/* Direct Business Context */}
-            <div className="pt-2 text-xs md:text-sm text-[#52617B] dark:text-[#B6C2D9] flex flex-wrap items-center gap-y-1.5 gap-x-3">
+            {/* Concise Studio Facts */}
+            <div className="pt-2 text-xs md:text-sm text-[#705D60] dark:text-[#D1BDBF] flex flex-wrap items-center gap-y-1.5 gap-x-3">
               <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#087C8B] dark:text-[#62DDEB] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#70283D] dark:text-[#D6A0AB] shrink-0" />
                 <span>Clear written scope</span>
               </div>
-              <span className="text-[#D9E1F1] dark:text-[#2B3853] hidden sm:inline">•</span>
+              <span className="text-[#DDC7C1] dark:text-[#50363F] hidden sm:inline">•</span>
               <span>Direct engineering team</span>
-              <span className="text-[#D9E1F1] dark:text-[#2B3853] hidden sm:inline">•</span>
+              <span className="text-[#DDC7C1] dark:text-[#50363F] hidden sm:inline">•</span>
               <span>Based in Nagpur, India. Working worldwide.</span>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column (~55%): Dimensional Animated Software System */}
-          <div className="w-full">
-            <HeroSystemIllustration />
-          </div>
+          {/* Group 2 (Right): Substantial Editorial Workspace Photograph */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0.92, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: MOTION_EASE }}
+            className="lg:col-span-6 w-full"
+          >
+            <div className="rounded-2xl overflow-hidden border border-[#DDC7C1] dark:border-[#50363F] bg-[#F1E2D6] dark:bg-[#24191D] shadow-card group">
+              <picture>
+                <source media="(max-width: 639px)" srcSet={heroMobileWebp} type="image/webp" />
+                <source media="(max-width: 639px)" srcSet={heroMobileJpg} type="image/jpeg" />
+                <source srcSet={heroDesktopWebp} type="image/webp" />
+                <img
+                  src={heroDesktopJpg}
+                  alt="Modern software workspace with a clean monitor, dark laptop, and burgundy desk accents in warm natural lighting"
+                  width="1152"
+                  height="864"
+                  fetchPriority="high"
+                  className="w-full h-auto aspect-[16/10] sm:aspect-[4/3] object-cover transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover:scale-[1.02]"
+                />
+              </picture>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

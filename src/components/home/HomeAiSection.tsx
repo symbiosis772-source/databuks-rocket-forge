@@ -6,22 +6,22 @@ import AiCapabilitiesDiagram from "@/components/illustrations/AiCapabilitiesDiag
 
 export const HomeAiSection: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#EDF1FC] dark:bg-[#10172A] border-b border-[#D9E1F1] dark:border-[#2B3853] transition-colors duration-200">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+    <section className="py-16 md:py-24 bg-[#F1E2D6] dark:bg-[#24191D] border-b border-[#DDC7C1] dark:border-[#50363F] transition-colors duration-200">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8">
         <RevealGroup className="space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] text-[#15203A] dark:text-[#F4F7FF] text-xs font-semibold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-[#5146E5] dark:text-[#62DDEB]" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFCF8] dark:bg-[#2D2025] border border-[#DDC7C1] dark:border-[#50363F] text-[#70283D] dark:text-[#F0D5C4] text-xs font-semibold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-[#70283D] dark:text-[#D6A0AB]" />
                 <span>AI Capabilities</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#15203A] dark:text-[#F4F7FF]">
-                Your business knowledge, connected to useful AI.
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#70283D] dark:text-[#FFF5EE]">
+                Useful AI built around your own information.
               </h2>
 
-              <p className="text-base sm:text-lg text-[#52617B] dark:text-[#B6C2D9] leading-relaxed">
-                Custom knowledge assistants, AI agents and workflows built around your data and processes.
+              <p className="text-base sm:text-[17px] text-[#302125] dark:text-[#D1BDBF] leading-relaxed">
+                We build retrieval-augmented generation (RAG) assistants that answer from your approved files, AI agents that handle defined tasks with human review, and connected workflows that keep systems in sync.
               </p>
             </div>
 
@@ -36,7 +36,6 @@ export const HomeAiSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Prominent Two-Path Animated Diagram */}
           <AiCapabilitiesDiagram />
         </RevealGroup>
       </div>

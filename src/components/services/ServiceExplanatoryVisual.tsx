@@ -23,9 +23,9 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
     "website-development": {
       label: "Illustrative website structure",
       caption:
-        "Clear navigation, responsive pages across desktop and mobile, and prominent enquiry paths.",
+        "Clear navigation, responsive pages across desktop and mobile, and direct enquiry paths.",
       steps: [
-        "Clear offer & service structure",
+        "Clear offer & service overview",
         "Responsive desktop and mobile layouts",
         "Direct contact and WhatsApp actions",
       ],
@@ -34,9 +34,9 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
     "app-software-development": {
       label: "Illustrative application structure",
       caption:
-        "Customer-facing portals and internal dashboards built around your team's specific roles and tasks.",
+        "Customer-facing portals and internal dashboards tailored to your team's daily tasks.",
       steps: [
-        "Role-based navigation & permissions",
+        "Role-based access & navigation",
         "Dedicated views for daily operations",
         "Consistent sync across web and mobile",
       ],
@@ -69,12 +69,12 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
   const active = details[slug] || details["website-development"];
 
   return (
-    <div className="rounded-3xl border border-[#D9E1F1] dark:border-[#2B3853] bg-[#FFFFFF] dark:bg-[#151E33] p-5 sm:p-7 shadow-card space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#D9E1F1] dark:border-[#2B3853]">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB]">
+    <div className="rounded-2xl border border-[#DDC7C1] dark:border-[#50363F] bg-[#FFFCF8] dark:bg-[#2D2025] p-5 sm:p-7 shadow-card space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DDC7C1] dark:border-[#50363F]">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#70283D] dark:text-[#D6A0AB]">
           {active.label}
         </span>
-        <span className="text-xs text-[#52617B] dark:text-[#B6C2D9]">
+        <span className="text-xs text-[#705D60] dark:text-[#D1BDBF]">
           Concept preview
         </span>
       </div>
@@ -85,9 +85,9 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
         {active.steps.map((stepText, idx) => (
           <div
             key={stepText}
-            className="p-3.5 rounded-xl bg-[#EDF1FC]/70 dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853] flex items-center gap-3 text-xs sm:text-sm font-medium text-[#15203A] dark:text-[#F4F7FF]"
+            className="p-3.5 rounded-xl bg-[#FBF3EB] dark:bg-[#24191D] border border-[#DDC7C1] dark:border-[#50363F] flex items-center gap-3 text-xs sm:text-sm font-medium text-[#302125] dark:text-[#FFF5EE]"
           >
-            <span className="w-6 h-6 rounded-lg bg-[#5146E5]/10 dark:bg-[#635BFF]/20 text-[#5146E5] dark:text-[#62DDEB] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+            <span className="w-6 h-6 rounded-lg bg-[#70283D]/10 dark:bg-[#D6A0AB]/20 text-[#70283D] dark:text-[#F0D5C4] font-mono text-xs font-bold flex items-center justify-center shrink-0">
               {idx + 1}
             </span>
             <span>{stepText}</span>
@@ -95,7 +95,7 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
         ))}
       </div>
 
-      <p className="text-xs sm:text-sm text-[#52617B] dark:text-[#B6C2D9]">
+      <p className="text-xs sm:text-sm text-[#705D60] dark:text-[#D1BDBF]">
         {active.caption}
       </p>
     </div>

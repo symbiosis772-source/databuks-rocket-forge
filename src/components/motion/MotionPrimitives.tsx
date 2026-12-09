@@ -11,15 +11,14 @@ interface RevealGroupProps {
 }
 
 /**
- * Progressive section reveal:
- * - Content always renders visibly if scripts fail or under prefers-reduced-motion.
- * - Uses smooth ease-out transform & opacity (350-450ms, 12-16px travel).
+ * Gentle section reveal (350-450ms, plays once).
+ * Content always remains readable if scripts fail or under prefers-reduced-motion.
  */
 export const RevealGroup: React.FC<RevealGroupProps> = ({
   children,
   className = "",
   delay = 0,
-  distance = 14,
+  distance = 12,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -40,7 +39,7 @@ export const RevealGroup: React.FC<RevealGroupProps> = ({
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(ref.current);
@@ -55,7 +54,7 @@ export const RevealGroup: React.FC<RevealGroupProps> = ({
     <motion.div
       ref={ref}
       initial={false}
-      animate={hasEntered ? { opacity: 1, y: 0 } : { opacity: 0.98, y: distance }}
+      animate={hasEntered ? { opacity: 1, y: 0 } : { opacity: 0.96, y: distance }}
       transition={{ duration: 0.4, delay, ease: MOTION_EASE }}
       className={className}
     >
@@ -64,74 +63,29 @@ export const RevealGroup: React.FC<RevealGroupProps> = ({
   );
 };
 
-interface SpotlightCardProps {
+interface EditorialCardProps {
   children: React.ReactNode;
   className?: string;
   as?: "div" | "article";
 }
 
 /**
- * Card wrapper with restrained 4px lift, border highlight, and
- * optional faint pointer spotlight (desktop fine pointers only, disabled on reduced motion).
+ * Clean card wrapper with restrained max 3px hover/focus lift,
+ * fine border emphasis, and zero cursor-trail gimmickry.
  */
-export const SpotlightCard: React.FC<SpotlightCardProps> = ({
+export const SpotlightCard: React.FC<EditorialCardProps> = ({
   children,
   className = "",
   as = "div",
 }) => {
-  const prefersReducedMotion = useReducedMotion();
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({
-    x: 0,
-    y: 0,
-    active: false,
-  });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !cardRef.current) return;
-    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      return;
-    }
-    const rect = cardRef.current.getBoundingClientRect();
-    setSpot({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setSpot((prev) => ({ ...prev, active: false }));
-  };
-
   const Component = as;
-
-  return (
-    <Component
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`relative overflow-hidden card-hover ${className}`}
-    >
-      {!prefersReducedMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-px transition-opacity duration-200 hidden md:block"
-          style={{
-            opacity: spot.active ? 1 : 0,
-            background: `radial-gradient(360px circle at ${spot.x}px ${spot.y}px, rgba(99, 91, 255, 0.08), rgba(98, 221, 235, 0.03) 45%, transparent 70%)`,
-          }}
-        />
-      )}
-      <div className="relative z-10 h-full">{children}</div>
-    </Component>
-  );
+  return <Component className={`relative card-hover ${className}`}>{children}</Component>;
 };
 
 /**
- * Shared artwork playback controller:
- * - Plays sequence once when in viewport
- * - Pauses automatically when offscreen or browser tab is hidden
+ * One-time playback controller:
+ * - Advances cleanly once when visible in viewport
+ * - Pauses when offscreen or browser tab is hidden
  * - Respects prefers-reduced-motion by settling immediately at final step
  */
 export function useArtworkPlayback(totalSteps: number, stepIntervalMs: number) {
@@ -146,7 +100,6 @@ export function useArtworkPlayback(totalSteps: number, stepIntervalMs: number) {
   );
   const [playId, setPlayId] = useState<number>(0);
 
-  // Monitor viewport visibility
   useEffect(() => {
     if (!containerRef.current || typeof IntersectionObserver === "undefined") {
       setIsVisible(true);
@@ -166,7 +119,6 @@ export function useArtworkPlayback(totalSteps: number, stepIntervalMs: number) {
     return () => observer.disconnect();
   }, []);
 
-  // Monitor browser tab visibility
   useEffect(() => {
     const onVisibilityChange = () => {
       setTabVisible(document.visibilityState === "visible");
@@ -175,7 +127,6 @@ export function useArtworkPlayback(totalSteps: number, stepIntervalMs: number) {
     return () => document.removeEventListener("visibilitychange", onVisibilityChange);
   }, []);
 
-  // Advance sequence when active, visible, and not settled
   useEffect(() => {
     if (prefersReducedMotion) {
       setStep(totalSteps);
@@ -215,4 +166,3 @@ export function useArtworkPlayback(totalSteps: number, stepIntervalMs: number) {
     togglePause,
   };
 }
-

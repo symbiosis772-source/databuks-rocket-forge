@@ -105,22 +105,20 @@ export const AiArchitectureDiagrams: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="p-5 sm:p-7 md:p-8 rounded-3xl bg-[#FFFFFF] dark:bg-[#151E33] border border-[#D9E1F1] dark:border-[#2B3853] shadow-card space-y-6"
+      className="p-5 sm:p-7 md:p-8 rounded-2xl bg-[#FFFCF8] dark:bg-[#2D2025] border border-[#DDC7C1] dark:border-[#50363F] shadow-card space-y-6"
     >
-      {/* Top Selector Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#D9E1F1] dark:border-[#2B3853]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DDC7C1] dark:border-[#50363F]">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5146E5] dark:text-[#62DDEB] block">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#70283D] dark:text-[#D6A0AB] block">
             Illustrative Flows
           </span>
-          <h3 className="text-lg sm:text-xl font-bold text-[#15203A] dark:text-[#F4F7FF]">
+          <h3 className="text-lg sm:text-xl font-bold text-[#70283D] dark:text-[#FFF5EE]">
             How custom AI and automation systems work
           </h3>
         </div>
 
-        {/* Tab Switcher */}
         <div
-          className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#EDF1FC] dark:bg-[#10172A] border border-[#D9E1F1] dark:border-[#2B3853]"
+          className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#F1E2D6] dark:bg-[#24191D] border border-[#DDC7C1] dark:border-[#50363F]"
           role="tablist"
           aria-label="Workflow architecture examples"
         >
@@ -139,8 +137,8 @@ export const AiArchitectureDiagrams: React.FC = () => {
               onClick={() => handleSelectTab(tab.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors duration-200 focus-ring ${
                 activeTab === tab.id
-                  ? "bg-[#5146E5] dark:bg-[#635BFF] text-white shadow-subtle"
-                  : "text-[#52617B] dark:text-[#B6C2D9] hover:text-[#15203A] dark:hover:text-[#F4F7FF]"
+                  ? "bg-[#70283D] text-white dark:bg-[#F0D5C4] dark:text-[#30101A] shadow-subtle"
+                  : "text-[#705D60] dark:text-[#D1BDBF] hover:text-[#70283D] dark:hover:text-[#FFF5EE]"
               }`}
             >
               {tab.label}
@@ -149,15 +147,14 @@ export const AiArchitectureDiagrams: React.FC = () => {
         </div>
       </div>
 
-      {/* Summary & Replay */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-        <div className="font-semibold text-[#15203A] dark:text-[#F4F7FF]">
+        <div className="font-semibold text-[#302125] dark:text-[#FFF5EE]">
           {current.description}
         </div>
         <button
           type="button"
           onClick={replay}
-          className="self-start sm:self-center p-1.5 px-2.5 rounded-lg border border-[#D9E1F1] dark:border-[#2B3853] text-xs font-medium text-[#52617B] dark:text-[#B6C2D9] hover:text-[#15203A] dark:hover:text-[#F4F7FF] inline-flex items-center gap-1 focus-ring"
+          className="self-start sm:self-center p-1.5 px-2.5 rounded-lg border border-[#DDC7C1] dark:border-[#50363F] text-xs font-medium text-[#705D60] dark:text-[#D1BDBF] hover:text-[#70283D] dark:hover:text-[#FFF5EE] inline-flex items-center gap-1 focus-ring"
           aria-label="Replay diagram"
         >
           <RotateCcw className="w-3 h-3" />
@@ -165,14 +162,9 @@ export const AiArchitectureDiagrams: React.FC = () => {
         </button>
       </div>
 
-      {/* Dimensional Pipeline Stage: Horizontal on Desktop, Vertical on Mobile */}
-      <div className="relative bg-[#0B1124] rounded-2xl p-4 sm:p-6 border border-[#2B3853] overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute -top-12 right-12 w-48 h-48 rounded-full bg-[#635BFF]/18 blur-[60px] pointer-events-none"
-        />
-
-        <div className="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      {/* Warm Beige / Deep Plum Stage */}
+      <div className="relative bg-[#F1E2D6]/65 dark:bg-[#24191D] rounded-2xl p-4 sm:p-6 border border-[#DDC7C1] dark:border-[#50363F]">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {current.steps.map((st, i) => {
             const active = step >= i + 1 || prefersReducedMotion;
             return (
@@ -180,24 +172,31 @@ export const AiArchitectureDiagrams: React.FC = () => {
                 <motion.div
                   initial={false}
                   animate={{
-                    opacity: active ? 1 : 0.55,
-                    borderColor: active ? "rgba(98, 221, 235, 0.5)" : "#2B3853",
+                    opacity: active ? 1 : 0.65,
                   }}
                   transition={{ duration: 0.35, ease: MOTION_EASE }}
-                  className="flex-1 p-4 rounded-xl bg-[#151E33] border border-[#2B3853] shadow-sm space-y-2"
+                  className={`flex-1 p-4 rounded-xl border shadow-subtle space-y-2 transition-colors ${
+                    active
+                      ? "bg-[#FFFCF8] dark:bg-[#2D2025] border-[#70283D]/50 dark:border-[#D6A0AB]/55"
+                      : "bg-[#FFFCF8]/70 dark:bg-[#191214] border-[#DDC7C1] dark:border-[#50363F]"
+                  }`}
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono pb-1.5 border-b border-[#2B3853]">
-                    <span className="text-[#62DDEB]">0{i + 1}</span>
-                    <span className="px-2 py-0.5 rounded bg-[#10172A] text-[#B6C2D9] border border-[#2B3853]">
+                  <div className="flex items-center justify-between text-[10px] font-mono pb-1.5 border-b border-[#DDC7C1] dark:border-[#50363F]">
+                    <span className="text-[#70283D] dark:text-[#D6A0AB] font-bold">0{i + 1}</span>
+                    <span className="px-2 py-0.5 rounded bg-[#F1E2D6] dark:bg-[#24191D] text-[#705D60] dark:text-[#D1BDBF] border border-[#DDC7C1] dark:border-[#50363F]">
                       {st.tag}
                     </span>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#F4F7FF]">{st.label}</div>
-                  <div className="text-[11px] text-[#B6C2D9] leading-relaxed">{st.detail}</div>
+                  <div className="text-xs sm:text-sm font-bold text-[#302125] dark:text-[#FFF5EE]">
+                    {st.label}
+                  </div>
+                  <div className="text-[11px] text-[#705D60] dark:text-[#D1BDBF] leading-relaxed">
+                    {st.detail}
+                  </div>
                 </motion.div>
 
                 {i < current.steps.length - 1 && (
-                  <div className="flex items-center justify-center shrink-0 text-[#62DDEB]/75 py-0.5 lg:py-0">
+                  <div className="flex items-center justify-center shrink-0 text-[#70283D] dark:text-[#D6A0AB] py-0.5 lg:py-0">
                     <ArrowRight className="w-4 h-4 hidden lg:block" />
                     <ArrowDown className="w-4 h-4 lg:hidden" />
                   </div>
@@ -207,11 +206,11 @@ export const AiArchitectureDiagrams: React.FC = () => {
           })}
         </div>
 
-        {/* Safeguard Footer Banner */}
-        <div className="relative z-10 mt-5 p-3.5 rounded-xl bg-[#10172A] border border-[#2B3853] flex items-start gap-2.5 text-xs text-[#B6C2D9]">
-          <ShieldCheck className="w-4 h-4 text-[#62DDEB] shrink-0 mt-0.5" />
+        <div className="mt-5 p-3.5 rounded-xl bg-[#FFFCF8] dark:bg-[#2D2025] border border-[#DDC7C1] dark:border-[#50363F] flex items-start gap-2.5 text-xs text-[#705D60] dark:text-[#D1BDBF]">
+          <ShieldCheck className="w-4 h-4 text-[#70283D] dark:text-[#D6A0AB] shrink-0 mt-0.5" />
           <div>
-            <strong className="text-[#F4F7FF]">Design Boundary:</strong> {current.safeguard}
+            <strong className="text-[#302125] dark:text-[#FFF5EE]">Design Boundary:</strong>{" "}
+            {current.safeguard}
           </div>
         </div>
       </div>
