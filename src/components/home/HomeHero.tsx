@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Compass, RotateCcw } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import heroDesktopWebp from "@/assets/hero-instrument.webp";
 import heroDesktopJpg from "@/assets/hero-instrument.jpg";
 import heroMobileWebp from "@/assets/hero-instrument-mobile.webp";
@@ -10,49 +10,6 @@ import { MOTION_EASE } from "@/components/motion/MotionPrimitives";
 
 export const HomeHero: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  const [eligibleForVideo, setEligibleForVideo] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const [videoEnded, setVideoEnded] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-
-  useEffect(() => {
-    if (prefersReducedMotion || typeof window === "undefined") {
-      setEligibleForVideo(false);
-      return;
-    }
-
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-    const navConn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const saveData = Boolean(navConn?.saveData);
-
-    if (isDesktop && !saveData) {
-      setEligibleForVideo(true);
-    } else {
-      setEligibleForVideo(false);
-    }
-  }, [prefersReducedMotion]);
-
-  const handleVideoLoaded = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    setVideoReady(true);
-    vid.play().catch(() => {
-      setVideoFailed(true);
-      setVideoReady(false);
-    });
-  };
-
-  const handleReplay = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    setVideoEnded(false);
-    vid.currentTime = 0;
-    vid.play().catch(() => {
-      setVideoFailed(true);
-    });
-  };
 
   return (
     <section className="bg-[#0B1513] text-[#F5F2E9] pt-8 pb-12 md:pt-12 md:pb-16 lg:py-16 border-b border-[#2F4940]">
@@ -120,54 +77,30 @@ export const HomeHero: React.FC = () => {
                 WebkitMaskImage: "radial-gradient(ellipse 88% 86% at 50% 50%, black 62%, transparent 99%)",
               }}
             >
-              {/* High-priority responsive still rendered immediately */}
+              {/* High-priority responsive Nano Banana 3 studio artwork */}
               <picture>
                 <source media="(max-width: 639px)" srcSet={heroMobileWebp} type="image/webp" />
                 <source media="(max-width: 639px)" srcSet={heroMobileJpg} type="image/jpeg" />
                 <source srcSet={heroDesktopWebp} type="image/webp" />
                 <img
                   src={heroDesktopJpg}
-                  alt="Three layered frosted glass and brushed titanium optical plates with etched web, document, and tool pathways converging at a soft mint core in a deep forest studio"
-                  width="1000"
-                  height="800"
+                  alt="Curved anodized metal rings holding a smoked-emerald optical glass prism with a soft mint light beam refracting onto matte charcoal slate in a deep forest studio"
+                  width="1200"
+                  height="960"
                   fetchPriority="high"
                   className="block w-full h-auto aspect-[5/4] object-cover"
                 />
               </picture>
 
-              {/* Eligible desktop 4.5s cinematic film (loaded after poster, revealed on first decoded frame, plays once) */}
-              {eligibleForVideo && !videoFailed && (
-                <video
-                  ref={videoRef}
-                  muted
-                  playsInline
-                  preload="metadata"
-                  onLoadedData={handleVideoLoaded}
-                  onEnded={() => setVideoEnded(true)}
-                  onError={() => {
-                    setVideoFailed(true);
-                    setVideoReady(false);
-                  }}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out pointer-events-none ${videoReady ? "opacity-100" : "opacity-0"
-                    }`}
+              {/* Subtle one-time light sweep across the optical prism */}
+              {!prefersReducedMotion && (
+                <motion.div
+                  initial={{ x: "-115%", opacity: 0 }}
+                  animate={{ x: "130%", opacity: [0, 0.28, 0] }}
+                  transition={{ duration: 1.5, delay: 0.25, ease: "easeInOut" }}
                   aria-hidden="true"
-                >
-                  <source src="/media/hero-instrument.webm" type="video/webm" />
-                  <source src="/media/hero-instrument.mp4" type="video/mp4" />
-                </video>
-              )}
-
-              {/* Small accessible replay control after film finishes */}
-              {eligibleForVideo && videoReady && videoEnded && !videoFailed && (
-                <button
-                  type="button"
-                  onClick={handleReplay}
-                  aria-label="Replay hero film"
-                  title="Replay hero film"
-                  className="absolute bottom-3 right-3 z-10 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0B1513]/85 hover:bg-[#12221E] text-[#B3F5DA] border border-[#2F4940] hover:border-[#B3F5DA] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B3F5DA]"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#B3F5DA]/20 to-transparent"
+                />
               )}
             </div>
           </motion.div>
