@@ -84,7 +84,7 @@ export const HomeHero: React.FC = () => {
                 <source srcSet={heroDesktopWebp} type="image/webp" />
                 <img
                   src={heroDesktopJpg}
-                  alt="Curved anodized metal rings holding a smoked-emerald optical glass prism with a soft mint light beam refracting onto matte charcoal slate in a deep forest studio"
+                  alt="Studio workstation with a desktop monitor displaying a clean code editor and responsive interface preview alongside a laptop, docked smartphone, and mechanical keyboard in deep forest lighting"
                   width="1200"
                   height="960"
                   fetchPriority="high"
