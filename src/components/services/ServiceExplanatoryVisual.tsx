@@ -114,25 +114,27 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
         )}
       </div>
 
-      {active.renderIllustration()}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7">{active.renderIllustration()}</div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-        {active.steps.map((stepText, idx) => (
-          <div
-            key={stepText}
-            className="p-3.5 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0B1513] dark:text-[#F5F2E9]"
-          >
-            <span className="w-6 h-6 rounded-lg bg-[#146B58]/10 dark:bg-[#B3F5DA]/20 text-[#146B58] dark:text-[#B3F5DA] font-mono text-xs font-bold flex items-center justify-center shrink-0">
-              {idx + 1}
-            </span>
-            <span>{stepText}</span>
-          </div>
-        ))}
+        <div className="lg:col-span-5 flex flex-col gap-3">
+          {active.steps.map((stepText, idx) => (
+            <div
+              key={stepText}
+              className="p-4 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] flex items-center gap-3.5 text-sm font-medium text-[#0B1513] dark:text-[#F5F2E9]"
+            >
+              <span className="w-7 h-7 rounded-lg bg-[#146B58]/10 dark:bg-[#B3F5DA]/20 text-[#146B58] dark:text-[#B3F5DA] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                {idx + 1}
+              </span>
+              <span>{stepText}</span>
+            </div>
+          ))}
+
+          <p className="text-xs sm:text-sm text-[#52605B] dark:text-[#B1C7BE] pt-2 leading-relaxed">
+            {active.caption}
+          </p>
+        </div>
       </div>
-
-      <p className="text-xs sm:text-sm text-[#52605B] dark:text-[#B1C7BE]">
-        {active.caption}
-      </p>
     </div>
   );
 };

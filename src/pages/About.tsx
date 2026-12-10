@@ -92,7 +92,7 @@ export const About: React.FC = () => {
                   <div className="rounded-2xl overflow-hidden border border-[#D7DFD8] dark:border-[#2F4940] bg-[#0B1513] shadow-card">
                     <img
                       src={studioDetailWebp}
-                      alt="Precision frosted glass layers and brushed titanium studio architectural hardware detail"
+                      alt="Calm deep-forest software engineering desk with brushed aluminum laptop, studio display, linen notebook, pen, and espresso cup"
                       width="800"
                       height="640"
                       loading="lazy"

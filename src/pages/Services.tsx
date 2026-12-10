@@ -16,7 +16,7 @@ export const Services: React.FC = () => {
       path: "/services/website-development",
       icon: Globe,
       image: imgWebsites,
-      imageAlt: "Layered frosted glass and brushed titanium instrument etching illustrating responsive website surfaces",
+      imageAlt: "Deep-forest studio workstation displaying responsive desktop and docked smartphone website layouts in cream and mint UI blocks",
       tagline: "Present your business clearly and give customers an easy way to enquire, book or buy.",
       description:
         "Fast, responsive business websites, B2B catalogues, and e-commerce storefronts designed for clarity across desktop and mobile devices.",
@@ -33,7 +33,7 @@ export const Services: React.FC = () => {
       path: "/services/app-software-development",
       icon: Layers,
       image: imgApps,
-      imageAlt: "Layered frosted glass instrument etching depicting structured application and dashboard panels",
+      imageAlt: "Studio display and angled tablet synchronized with custom dark-mode operational dashboard panels and navigation sidebar",
       tagline: "Build a product for your customers or a system that helps your team work better.",
       description:
         "Custom web applications, distributor portals, operations dashboards, and startup MVPs built with clear role-based permissions.",
@@ -50,7 +50,7 @@ export const Services: React.FC = () => {
       path: "/services/business-automation",
       icon: Workflow,
       image: imgAutomation,
-      imageAlt: "Layered frosted glass and titanium instrument showing connected tool endpoints and pathway",
+      imageAlt: "Wide studio monitor and laptop displaying connected API automation workflow nodes with soft mint pathway links",
       tagline: "Connect your tools and reduce repetitive steps across sales and operations.",
       description:
         "Automate lead capture, dispatch notifications, invoice delivery, and daily management reporting between your existing tools.",
@@ -67,7 +67,7 @@ export const Services: React.FC = () => {
       path: "/services/ai-agents",
       icon: Bot,
       image: imgAi,
-      imageAlt: "Frosted glass plate etching showing document sheets linked to a central optical retrieval prism",
+      imageAlt: "Studio workstation displaying stacked knowledge source documents linked to grounded RAG retrieval output and companion code queries",
       tagline: "Add useful AI capabilities to your business workflows, with clear boundaries and human handover.",
       description:
         "Practical knowledge assistants, document parsers, and intelligent enquiry qualification systems built with clear sourcing and human escalation.",
