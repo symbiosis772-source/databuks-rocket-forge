@@ -1,9 +1,5 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import serviceWebsitesImg from "@/assets/services/service-websites.webp";
-import serviceAppsImg from "@/assets/services/service-apps.webp";
-import serviceAutoImg from "@/assets/services/service-automation.webp";
-import serviceAiImg from "@/assets/services/service-ai.webp";
 import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
 import { Lettering } from "@/components/ui/lettering";
 import { Button } from "@/components/ui/button";
@@ -15,6 +11,8 @@ import { StickyNote, StickyNoteContent, StickyNoteFooter, StickyNoteTitle } from
 import { Underline } from "@/components/ui/underline";
 import { Ribbon } from "@/components/ui/ribbon";
 import { Badge } from "@/components/ui/badge";
+import { Doodle } from "@/components/ui/doodle";
+import { Sticker } from "@/components/ui/sticker";
 
 export const HomeServices: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -62,7 +60,7 @@ export const HomeServices: React.FC = () => {
             role="list"
             className="relative grid list-none items-stretch gap-5 sm:gap-7 p-3.5 sm:p-8 lg:p-10 md:grid-cols-2 lg:grid-cols-6"
           >
-            {/* 1. Website Development - Ruled Paper */}
+            {/* 1. Website Development - Ruled Paper with Hand-Drawn Browser Wireframe */}
             <li data-gsap-reveal className="min-w-0 lg:col-span-3">
               <Link to="/services/website-development" className="block h-full min-w-0 group focus-ring rounded-sm">
                 <Paper
@@ -79,16 +77,11 @@ export const HomeServices: React.FC = () => {
                       <span className="font-type text-xs uppercase text-pencil-text">01 / Presence</span>
                       <Badge tone="sky" size="sm">Websites</Badge>
                     </div>
-                    <h3 className="font-script text-2xl sm:text-3xl font-bold text-ink leading-tight">
-                      <Underline tone="blue">Website Development</Underline>
-                    </h3>
-                    <div className="rounded-sm overflow-hidden border border-pencil-mark/60 bg-desk-deep/20 aspect-[16/9]">
-                      <img
-                        src={serviceWebsitesImg}
-                        alt="Responsive website desktop and mobile wireframe architecture"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-script text-2xl sm:text-3xl font-bold text-ink leading-tight">
+                        <Underline tone="blue">Website Development</Underline>
+                      </h3>
+                      <Sticker name="laptop-open" size={50} rotate={6} className="shrink-0" />
                     </div>
                     <p className="text-[15px] sm:text-[16px] leading-relaxed text-ink-soft">
                       Fast editorial websites, landing pages, and e-commerce storefronts structured to turn visitors into qualified enquiries.
@@ -118,18 +111,13 @@ export const HomeServices: React.FC = () => {
                     </IndexCardTitle>
                     <Badge tone="marker" size="sm">02 / Systems</Badge>
                   </IndexCardHeader>
-                  <IndexCardContent className="pt-2 space-y-3 leading-relaxed">
-                    <div className="rounded-sm overflow-hidden border border-pencil-mark/60 bg-desk-deep/20 aspect-[16/9]">
-                      <img
-                        src={serviceAppsImg}
-                        alt="Custom portal dashboard on desktop display and companion tablet"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
+                  <IndexCardContent className="pt-2 space-y-2 leading-relaxed">
+                    <div className="flex items-start gap-3">
+                      <p className="text-[15px] sm:text-[16px] text-ink-soft flex-1">
+                        Role-based customer portals, distributor dashboards, booking tools, and internal ERPs built directly around your team&rsquo;s daily workflow.
+                      </p>
+                      <Sticker name="notebook" size={48} rotate={-5} className="shrink-0 hidden sm:block" />
                     </div>
-                    <p className="text-[15px] sm:text-[16px] text-ink-soft">
-                      Role-based customer portals, distributor dashboards, booking tools, and internal ERPs built directly around your team&rsquo;s daily workflow.
-                    </p>
                   </IndexCardContent>
                   <IndexCardFooter className="pt-4 text-xs sm:text-sm font-bold text-ink">
                     <span className="truncate">Client portals • Dealer ERPs • Booking tools</span>
@@ -140,7 +128,7 @@ export const HomeServices: React.FC = () => {
             </li>
 
             {/* 3. Business Automation - Graph Paper */}
-            <li data-gsap-reveal className="min-w-0 lg:col-span-3">
+            <li data-gsap-reveal className="min-w-0 lg:col-span-4">
               <Link to="/services/business-automation" className="block h-full min-w-0 group focus-ring rounded-sm">
                 <Paper
                   as="article"
@@ -157,57 +145,43 @@ export const HomeServices: React.FC = () => {
                       <span className="font-type text-xs uppercase text-pencil-text">03 / Workflows</span>
                       <Ribbon variant="flag" tone="lemon" size="sm">Save hours weekly</Ribbon>
                     </div>
-                    <h3 className="font-script text-2xl sm:text-3xl font-bold text-ink">
-                      Automation &amp; Integrations
-                    </h3>
-                    <div className="rounded-sm overflow-hidden border border-pencil-mark/60 bg-desk-deep/20 aspect-[16/9]">
-                      <img
-                        src={serviceAutoImg}
-                        alt="Connected node automation pipeline diagram across dual monitors"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-script text-2xl sm:text-3xl font-bold text-ink">
+                        Automation &amp; Integrations
+                      </h3>
+                      <Doodle name="lightning" size={44} accent="tangerine" seed="svc-auto-doodle" className="shrink-0" />
                     </div>
                     <p className="text-[15px] sm:text-[16px] leading-relaxed text-ink-soft">
                       Connect website forms, CRMs, spreadsheets, WhatsApp alerts, and recurring status reports so updates never wait on copy-paste work.
                     </p>
                   </div>
                   <div className="pt-4 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-ink border-t border-dashed border-pencil-mark mt-4">
-                    <span className="truncate">CRM routing • Invoice sync • Alerts</span>
+                    <span className="truncate">CRM routing • Invoice sync • Escalation alerts</span>
                     <Icon name="arrow-right" className="shrink-0" />
                   </div>
                 </Paper>
               </Link>
             </li>
 
-            {/* 4. AI Agents & RAG - Pinned Sticky Note / Card */}
-            <li data-gsap-reveal className="min-w-0 lg:col-span-3">
+            {/* 4. AI Agents & RAG - Pinned Sticky Note */}
+            <li data-gsap-reveal className="min-w-0 lg:col-span-2">
               <Link to="/services/ai-agents" className="block h-full min-w-0 group focus-ring rounded-sm">
                 <StickyNote
                   as="article"
                   color="green"
                   fastener="pin"
-                  done
                   seed="svc-ai"
-                  className="w-full h-full min-w-0 min-h-0 p-5 sm:p-6 pt-7 transition-transform duration-150 group-hover:-translate-y-1"
+                  className="w-full h-full min-w-0 min-h-[14rem] p-5 sm:p-6 pt-7 transition-transform duration-150 group-hover:-translate-y-1"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-type text-xs uppercase text-ink-soft">04 / Intelligence</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <StickyNoteTitle className="text-2xl">AI Agents &amp; RAG</StickyNoteTitle>
+                    <Doodle name="light-bulb" size={38} accent="lemon" seed="svc-ai-bulb" className="shrink-0" />
                   </div>
-                  <StickyNoteTitle className="text-2xl sm:text-3xl">AI Agents &amp; RAG</StickyNoteTitle>
-                  <div className="my-2 rounded-sm overflow-hidden border border-pencil-mark/60 bg-desk-deep/20 aspect-[16/9]">
-                    <img
-                      src={serviceAiImg}
-                      alt="Document retrieval AI and grounded answer system display"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                  <StickyNoteContent className="text-[15px] sm:text-base leading-relaxed font-hand pt-1">
-                    Grounded knowledge search across approved documents, structured enquiry triage, and clean human handover.
+                  <StickyNoteContent className="text-[15px] sm:text-base leading-relaxed font-hand pt-2">
+                    Grounded knowledge search across approved docs &amp; clean human handover.
                   </StickyNoteContent>
                   <StickyNoteFooter className="flex items-center justify-between font-bold text-ink text-xs sm:text-sm pt-3">
-                    <span>Explore AI &amp; RAG service</span>
+                    <span>Explore AI service</span>
                     <Icon name="arrow-right" size={16} />
                   </StickyNoteFooter>
                 </StickyNote>

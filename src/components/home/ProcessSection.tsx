@@ -1,12 +1,10 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "@/config/siteConfig";
-import studioDeskImg from "@/assets/studio-detail.webp";
 import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
 import { Lettering } from "@/components/ui/lettering";
 import { Receipt, ReceiptHeader, ReceiptLine, ReceiptLines, ReceiptTotal } from "@/components/ui/receipt";
 import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
-import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid";
 import { Sticker } from "@/components/ui/sticker";
 import { Icon } from "@/components/ui/icon";
 
@@ -98,14 +96,17 @@ export const ProcessSection: React.FC = () => {
               </IndexCardContent>
             </IndexCard>
 
-            <Polaroid tape="top" tilt={0.8} seed="process-studio-desk" className="w-full max-w-none p-2.5 pb-2">
-              <PolaroidImage className="aspect-[16/10]">
-                <img src={studioDeskImg} alt="Minimalist software studio desk and engineering workspace" loading="lazy" />
-              </PolaroidImage>
-              <PolaroidCaption className="text-xs sm:text-sm pt-1">
-                Nagpur studio • Global clients
-              </PolaroidCaption>
-            </Polaroid>
+            <IndexCard stack={1} flag="grass" seed="stat-base" className="min-h-0 max-w-none">
+              <IndexCardHeader className="h-9">
+                <IndexCardTitle className="font-type text-xs uppercase text-pencil-text">
+                  Studio Base
+                </IndexCardTitle>
+              </IndexCardHeader>
+              <IndexCardContent>
+                <p className="font-script text-3xl font-bold text-ink leading-tight pt-1">Nagpur, IN</p>
+                <p className="text-sm text-ink-soft mt-2">Serving clients worldwide</p>
+              </IndexCardContent>
+            </IndexCard>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 text-[15px]">

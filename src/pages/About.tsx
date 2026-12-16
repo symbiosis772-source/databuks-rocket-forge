@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
-import studioDetailImg from "@/assets/studio-detail.webp";
-import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid";
+import { Mascot } from "@/components/ui/mascot";
+import { Sticker } from "@/components/ui/sticker";
 import { Paper } from "@/components/ui/paper";
 import { Lettering } from "@/components/ui/lettering";
 import { Notebook, NotebookPage, NotebookTitle } from "@/components/ui/notebook";
@@ -68,13 +68,9 @@ export const About: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-center">
-              <Polaroid tape="top" tilt={1.0} seed="about-studio-pol" className="w-full max-w-xs">
-                <PolaroidImage className="aspect-[4/3]">
-                  <img src={studioDetailImg} alt="DataBuks studio desk and software engineering tools" />
-                </PolaroidImage>
-                <PolaroidCaption className="text-sm">Nagpur studio • Working worldwide</PolaroidCaption>
-              </Polaroid>
+            <div className="flex flex-col items-center gap-2 relative">
+              <Sticker name="desk-lamp" size={56} rotate={-8} className="self-end me-4" />
+              <Mascot pose="write" size={160} />
             </div>
           </div>
         </Paper>

@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import TechNetwork3D from "@/components/motion/TechNetwork3D";
 import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
 import { Folder, FolderTabs, FolderTab, FolderContent } from "@/components/ui/folder";
 import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
@@ -9,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Lettering } from "@/components/ui/lettering";
 import { Annotate } from "@/components/ui/annotate";
+import { Mascot } from "@/components/ui/mascot";
+import { Doodle } from "@/components/ui/doodle";
 
 const WORKFLOWS = [
   {
@@ -57,9 +58,12 @@ export const HomeAiSection: React.FC = () => {
     <section ref={sectionRef} className="py-10 sm:py-14 px-3 sm:px-6" aria-labelledby="ai-showcase-heading">
       <div className="mx-auto max-w-6xl grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-8 lg:gap-10 items-start">
         <div data-gsap-reveal className="min-w-0 space-y-4 sm:space-y-5 lg:pt-4">
-          <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
-            AI Solutions Architecture
-          </p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
+              AI Solutions Architecture
+            </p>
+            <Doodle name="sparkle-trio" size={38} accent="teal" seed="ai-sec-doodle" />
+          </div>
           <Lettering
             as="h2"
             id="ai-showcase-heading"
@@ -79,13 +83,11 @@ export const HomeAiSection: React.FC = () => {
             — never vague guesses.
           </p>
 
-          <div className="rounded-sm overflow-hidden border border-pencil-mark bg-graph p-3 max-w-md shadow-hair">
-            <div className="flex items-center justify-between text-[11px] font-type text-pencil-text pb-1">
-              <span>THREE.JS RAG CONSTELLATION</span>
-              <span className="text-ink-you font-bold">INTERACTIVE</span>
-            </div>
-            <div className="h-40 sm:h-44 w-full">
-              <TechNetwork3D variant="ai" />
+          <div className="flex items-center gap-4 pt-1">
+            <Mascot pose="search" size={76} className="shrink-0" />
+            <div className="text-sm text-ink-soft leading-snug">
+              <strong className="text-ink block">Grounded &amp; auditable</strong>
+              Every retrieval includes direct passage citations and human escalation paths.
             </div>
           </div>
 

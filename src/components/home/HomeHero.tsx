@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
-import workstationImg from "@/assets/tech-workstation-hero.webp";
-import TechNetwork3D from "@/components/motion/TechNetwork3D";
 import { Paper } from "@/components/ui/paper";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -13,6 +11,7 @@ import { Annotate } from "@/components/ui/annotate";
 import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid";
 import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/sticky-note";
 import { IndexCard, IndexCardContent, IndexCardFooter, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
+import { Mascot } from "@/components/ui/mascot";
 import { Sticker } from "@/components/ui/sticker";
 import { Badge } from "@/components/ui/badge";
 
@@ -34,23 +33,20 @@ export const HomeHero: React.FC = () => {
 
     const ctx = gsap.context(() => {
       gsap.from("[data-hero-copy]", {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
+        y: 12,
+        duration: 0.38,
+        stagger: 0.05,
+        ease: "power2.out",
+        clearProps: "transform",
       });
 
       gsap.from("[data-hero-card]", {
-        y: 28,
-        scale: 0.96,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.1,
-        delay: 0.12,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
+        y: 14,
+        duration: 0.42,
+        stagger: 0.06,
+        delay: 0.05,
+        ease: "power2.out",
+        clearProps: "transform",
       });
     }, el);
 
@@ -65,7 +61,7 @@ export const HomeHero: React.FC = () => {
         aria-labelledby="hero-title"
         stock="paper"
         tilt={false}
-        tape="top"
+        tape="both"
         tapeKind="washi-dots"
         seed="databuks-hero"
         className="mx-auto max-w-6xl px-5 pt-7 pb-9 sm:px-10 sm:pt-10 sm:pb-12"
@@ -96,11 +92,11 @@ export const HomeHero: React.FC = () => {
 
             <p data-hero-copy className="max-w-xl text-base sm:text-lg leading-relaxed text-ink-soft">
               {siteConfig.brand.name} builds{" "}
-              <Annotate type="underline" kind="wavy" color="blue" animate delay={300} seed="hero-ul">
+              <Annotate type="underline" kind="wavy" color="blue" animate delay={250} seed="hero-ul">
                 websites, custom software
               </Annotate>{" "}
               and practical{" "}
-              <Annotate type="highlight" color="yellow" animate delay={700} seed="hero-hi">
+              <Annotate type="highlight" color="yellow" animate delay={550} seed="hero-hi">
                 AI workflows
               </Annotate>{" "}
               for businesses and founders worldwide.
@@ -126,14 +122,14 @@ export const HomeHero: React.FC = () => {
 
             <p data-hero-copy className="text-sm sm:text-[15px] text-ink-muted">
               Based in{" "}
-              <Annotate type="circle" color="red" animate delay={1050} seed="hero-nagpur" className="mx-1 font-bold text-ink">
+              <Annotate type="circle" color="red" animate delay={850} seed="hero-nagpur" className="mx-1 font-bold text-ink">
                 Nagpur, India
               </Annotate>
               . Written scope &amp; direct engineering handover.
             </p>
           </div>
 
-          {/* Right Modern Tech Workstation + Three.js 3D Architecture Composition */}
+          {/* Right Hand-Drawn Looseleaf Paper Collage */}
           <div className="min-w-0 mx-auto w-full max-w-md lg:max-w-none lg:relative lg:h-[30.5rem]">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:block gap-4 items-center">
               <Polaroid
@@ -142,38 +138,18 @@ export const HomeHero: React.FC = () => {
                 tape="top"
                 tapeKind="washi-stripes"
                 tilt={-1.0}
-                className="w-full max-w-[18rem] sm:max-w-none mx-auto lg:w-64 lg:absolute lg:start-0 lg:top-0"
+                className="w-full max-w-[16rem] sm:max-w-none mx-auto lg:w-60 lg:absolute lg:start-0 lg:top-0"
               >
-                <PolaroidImage className="aspect-[4/3]">
-                  <img
-                    src={workstationImg}
-                    alt="Modern software engineering workstation with clean code interface"
-                    className="object-cover"
-                  />
-                </PolaroidImage>
+                <PolaroidImage
+                  scene="hills"
+                  date="2026"
+                  label="Hand-drawn landscape sketch for global software studio"
+                  seed="hero-hills"
+                />
                 <PolaroidCaption className="text-sm sm:text-base">
-                  engineered for real teams
+                  built for real teams
                 </PolaroidCaption>
               </Polaroid>
-
-              {/* Interactive Three.js 3D Spatial Systems Card */}
-              <Paper
-                data-hero-card
-                stock="graph"
-                rules="graph"
-                tilt={0.8}
-                fastener="pin"
-                seed="hero-3d-mesh"
-                className="w-full max-w-[16rem] sm:max-w-none mx-auto lg:w-48 p-3 pt-5 lg:absolute lg:end-1 lg:top-3 z-10"
-              >
-                <div className="flex items-center justify-between text-[10px] font-type text-pencil-text pb-1">
-                  <span>3D SYSTEM MESH</span>
-                  <span className="text-ink-you font-bold">LIVE</span>
-                </div>
-                <div className="h-32 sm:h-36 w-full">
-                  <TechNetwork3D variant="hero" />
-                </div>
-              </Paper>
 
               <StickyNote
                 data-hero-card
@@ -183,11 +159,11 @@ export const HomeHero: React.FC = () => {
                 onDoneChange={setNoteDone}
                 doneLabel="Mark checklist item done"
                 seed="hero-todo"
-                className="w-full max-w-[15rem] sm:max-w-none mx-auto lg:w-44 min-h-0 lg:absolute lg:end-2 lg:top-[16rem] z-10"
+                className="w-full max-w-[14.5rem] sm:max-w-none mx-auto lg:w-44 min-h-0 lg:absolute lg:end-2 lg:top-14 z-10"
               >
-                <StickyNoteTitle className="text-xl">architecture</StickyNoteTitle>
+                <StickyNoteTitle className="text-xl">scope</StickyNoteTitle>
                 <StickyNoteContent className="text-base leading-snug">
-                  web + app + RAG pipeline synced!
+                  site + portal + CRM webhook synced!
                 </StickyNoteContent>
               </StickyNote>
 
@@ -197,7 +173,7 @@ export const HomeHero: React.FC = () => {
                 fastener="clip"
                 flag="sky"
                 hole
-                className="min-h-0 w-full max-w-[18rem] sm:max-w-none mx-auto lg:w-[16.5rem] lg:absolute lg:start-4 lg:top-[18rem] z-10"
+                className="min-h-0 w-full max-w-[17rem] sm:max-w-none mx-auto lg:w-64 lg:absolute lg:start-4 lg:top-[18.2rem] z-10"
               >
                 <IndexCardHeader className="h-10">
                   <IndexCardTitle className="text-lg">Engineering Spec</IndexCardTitle>
@@ -212,11 +188,15 @@ export const HomeHero: React.FC = () => {
                 </IndexCardFooter>
               </IndexCard>
 
+              <div data-hero-card className="flex justify-center lg:block lg:absolute lg:end-0 lg:bottom-0">
+                <Mascot pose="wave" size={160} className="h-[150px] sm:h-[160px] w-auto" />
+              </div>
+
               <Sticker
                 name="laptop-open"
-                size={60}
+                size={64}
                 rotate={10}
-                className="hidden lg:block lg:absolute lg:-top-7 lg:-end-3 z-20"
+                className="hidden lg:block lg:absolute lg:-top-5 lg:end-3 z-20"
               />
             </div>
           </div>

@@ -3,8 +3,6 @@ import { Link } from "react-router-dom";
 import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
 import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
-import salesWorkflowImg from "@/assets/services/service-automation.webp";
-import voiceMicImg from "@/assets/tech-voice-mic.webp";
 import { Notebook, NotebookPage, NotebookTitle } from "@/components/ui/notebook";
 import { Lettering } from "@/components/ui/lettering";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +10,7 @@ import { Stamp } from "@/components/ui/stamp";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Sticker } from "@/components/ui/sticker";
+import { Doodle } from "@/components/ui/doodle";
 
 export const HomeProductsSection: React.FC = () => {
   const { openInquiry } = useInquiry();
@@ -57,72 +56,83 @@ export const HomeProductsSection: React.FC = () => {
           {siteConfig.inHouseProducts.map((prod, idx) => (
             <div key={prod.id} data-gsap-reveal className="min-w-0">
               <Notebook
-              as="article"
-              binding="spiral"
-              side="start"
-              pages={2}
-              tone={idx === 0 ? "sky" : "tangerine"}
-              seed={`prod-nb-${prod.id}`}
-              className="flex flex-col justify-between relative min-w-0 ps-10 pe-4 sm:ps-14 sm:pe-6"
-            >
-              <Sticker
-                name={idx === 0 ? "new" : "beta"}
-                size={58}
-                rotate={idx === 0 ? -8 : 10}
-                className="hidden sm:block absolute -top-5 -end-3 z-20"
-              />
+                as="article"
+                binding="spiral"
+                side="start"
+                pages={2}
+                tone={idx === 0 ? "sky" : "tangerine"}
+                seed={`prod-nb-${prod.id}`}
+                className="flex flex-col justify-between relative min-w-0 ps-10 pe-4 sm:ps-14 sm:pe-6"
+              >
+                <Sticker
+                  name={idx === 0 ? "new" : "beta"}
+                  size={58}
+                  rotate={idx === 0 ? -8 : 10}
+                  className="hidden sm:block absolute -top-5 -end-3 z-20"
+                />
 
-              <NotebookPage className="space-y-3.5 min-w-0">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-                  <NotebookTitle className="text-2xl sm:text-[1.75rem]">{prod.name}</NotebookTitle>
-                  <Stamp
-                    text="COMING SOON"
-                    shape="rect"
-                    ink={idx === 0 ? "ink-you" : "red"}
-                    w={136}
-                    h={46}
-                    tilt={-4}
-                  />
+                <NotebookPage className="space-y-3.5 min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                    <NotebookTitle className="text-2xl sm:text-[1.75rem]">{prod.name}</NotebookTitle>
+                    <Stamp
+                      text="COMING SOON"
+                      shape="rect"
+                      ink={idx === 0 ? "ink-you" : "red"}
+                      w={136}
+                      h={46}
+                      tilt={-4}
+                    />
+                  </div>
+
+                  {/* Hand-drawn Product Sketch Strip */}
+                  <div className="p-3.5 rounded-sm bg-slip border border-dashed border-pencil-mark flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Icon name={idx === 0 ? "message-circle" : "mic"} size={22} className="shrink-0 text-ink-you" />
+                      <div className="min-w-0">
+                        <span className="font-type text-[11px] uppercase text-pencil-text block">Concept preview</span>
+                        <span className="text-sm font-bold text-ink truncate block">
+                          {idx === 0 ? "Intent capture → Lead context → CRM" : "Natural voice prompt → Dialogue → Handover"}
+                        </span>
+                      </div>
+                    </div>
+                    <Doodle
+                      name={idx === 0 ? "paper-plane" : "music-note"}
+                      size={36}
+                      accent={idx === 0 ? "sky" : "tangerine"}
+                      seed={`prod-doodle-${prod.id}`}
+                      className="shrink-0"
+                    />
+                  </div>
+
+                  <p className="font-bold text-ink text-base sm:text-lg leading-snug">{prod.headline}</p>
+                  <p className="text-ink-soft text-[15px] sm:text-[16px] leading-relaxed">{prod.description}</p>
+
+                  <ul className="space-y-1.5 pt-1">
+                    {prod.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-sm sm:text-[15px] text-ink">
+                        <Icon name="check" size={16} className="mt-1 shrink-0 text-ink-you" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </NotebookPage>
+
+                <div className="pt-5 mt-5 border-t border-dashed border-pencil-mark flex flex-wrap items-center gap-3">
+                  <Button
+                    type="button"
+                    onClick={() => openInquiry(prod.name)}
+                  >
+                    <span>Enquire About {prod.name}</span>
+                    <Icon name="arrow-right" />
+                  </Button>
+                  <Button asChild variant="outline">
+                    <a href={prod.prototypeUrl} target="_blank" rel="noopener noreferrer">
+                      <span>{prod.prototypeLabel}</span>
+                      <Icon name="external-link" size={14} />
+                    </a>
+                  </Button>
                 </div>
-
-                <div className="rounded-sm overflow-hidden border border-pencil-mark/60 bg-desk-deep/20 aspect-[16/9]">
-                  <img
-                    src={idx === 0 ? salesWorkflowImg : voiceMicImg}
-                    alt={idx === 0 ? "Sales Agent lead qualification and CRM routing display" : "Studio condenser microphone for Customizable Voice Agent"}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-
-                <p className="font-bold text-ink text-base sm:text-lg leading-snug">{prod.headline}</p>
-                <p className="text-ink-soft text-[15px] sm:text-[16px] leading-relaxed">{prod.description}</p>
-
-                <ul className="space-y-1.5 pt-1">
-                  {prod.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm sm:text-[15px] text-ink">
-                      <Icon name="check" size={16} className="mt-1 shrink-0 text-ink-you" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </NotebookPage>
-
-              <div className="pt-5 mt-5 border-t border-dashed border-pencil-mark flex flex-wrap items-center gap-3">
-                <Button
-                  type="button"
-                  onClick={() => openInquiry(prod.name)}
-                >
-                  <span>Enquire About {prod.name}</span>
-                  <Icon name="arrow-right" />
-                </Button>
-                <Button asChild variant="outline">
-                  <a href={prod.prototypeUrl} target="_blank" rel="noopener noreferrer">
-                    <span>{prod.prototypeLabel}</span>
-                    <Icon name="external-link" size={14} />
-                  </a>
-                </Button>
-              </div>
-            </Notebook>
+              </Notebook>
             </div>
           ))}
         </div>
