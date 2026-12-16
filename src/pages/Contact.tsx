@@ -1,36 +1,41 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import SEO from "@/components/SEO";
 import { siteConfig } from "@/config/siteConfig";
-import ContactConnectionAnimation from "@/components/animations/ContactConnectionAnimation";
-import { RevealGroup } from "@/components/motion/MotionPrimitives";
-import {
-  Send,
-  MessageSquare,
-  MapPin,
-  Mail,
-  Phone,
-  CheckCircle2,
-  AlertCircle,
-  Clock,
-} from "lucide-react";
+import { Paper } from "@/components/ui/paper";
+import { Lettering } from "@/components/ui/lettering";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Icon } from "@/components/ui/icon";
+import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
+import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/sticky-note";
+import { Mascot } from "@/components/ui/mascot";
+import { toast } from "sonner";
+
+const SERVICE_OPTIONS = [
+  "Website Development",
+  "Apps & Custom Software",
+  "Business Automation",
+  "AI Agents & Integrations",
+  "Sales Agent (In-House Product)",
+  "Customizable Voice Agent (In-House Product)",
+  "General Project / Consultation",
+];
 
 export const Contact: React.FC = () => {
   const [searchParams] = useSearchParams();
 
-  // Form states (No budget question)
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [service, setService] = useState("");
+  const [service, setService] = useState("Website Development");
   const [description, setDescription] = useState("");
   const [preferredMethod, setPreferredMethod] = useState("WhatsApp");
-
-  const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Initialize service from URL query params if present
   useEffect(() => {
     const solutionParam = searchParams.get("solution");
     const serviceParam = searchParams.get("service");
@@ -45,7 +50,7 @@ export const Contact: React.FC = () => {
       setDescription(
         (prev) =>
           prev ||
-          `I am interested in discussing the "${formattedTitle}" solution for our business. Here are details about our workflow, documents, and current needs:`
+          `I am interested in discussing the "${formattedTitle}" solution for our business. Here are details about our workflow and needs:`
       );
     } else if (serviceParam || productParam) {
       const lower = (serviceParam || productParam || "").toLowerCase();
@@ -60,346 +65,230 @@ export const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMessage(null);
-
     if (!name.trim()) {
-      setErrorMessage("Please enter your name.");
+      toast.error("Please enter your name.");
       return;
     }
-
     if (!email.trim() && !phone.trim()) {
-      setErrorMessage("Please provide either your Email address or WhatsApp number so we can reach you.");
+      toast.error("Please provide either an email address or a phone/WhatsApp number.");
       return;
     }
-
-    if (!service) {
-      setErrorMessage("Please select the service category you are interested in.");
+    if (!description.trim()) {
+      toast.error("Please share a quick note about your project.");
       return;
     }
-
-    if (!description.trim() || description.trim().length < 10) {
-      setErrorMessage("Please share a brief description of what you are looking to build (at least 10 characters).");
-      return;
-    }
-
-    setLoading(true);
-
-    setTimeout(() => {
-      try {
-        const lead = {
-          id: `db-${Date.now()}`,
-          name: name.trim(),
-          email: email.trim() || undefined,
-          phone: phone.trim() || undefined,
-          service,
-          description: description.trim(),
-          preferredMethod,
-          date: new Date().toISOString(),
-        };
-
-        const existing = JSON.parse(localStorage.getItem("databuks_enquiries") || "[]");
-        existing.push(lead);
-        localStorage.setItem("databuks_enquiries", JSON.stringify(existing));
-
-        setLoading(false);
-        setSubmitted(true);
-      } catch {
-        setLoading(false);
-        setErrorMessage("Something went wrong saving your enquiry. Please use our direct WhatsApp option below.");
-      }
-    }, 700);
+    setSubmitted(true);
+    toast.success("Enquiry note recorded! Our team will respond shortly.");
   };
-
-  const handleWhatsAppRedirect = () => {
-    const text = encodeURIComponent(
-      `Hi DataBuks, I’d like to discuss a project.\nName: ${name || "Client"}\nService: ${service || "General enquiry"}\nRequirement: ${description || "Let's connect"}`
-    );
-    window.open(`https://wa.me/918788606608?text=${text}`, "_blank");
-  };
-
-  const inputClass =
-    "w-full px-4 py-3 rounded-xl border border-[#E4E4E7] bg-[#FAFAFC] text-[#0F172A] placeholder:text-[#475569]/65 text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-colors";
 
   return (
-    <>
-      <Helmet>
-        <title>Let’s Understand Your Project — Contact DataBuks</title>
-        <meta
-          name="description"
-          content="Discuss your website, custom software application, or AI workflow project with DataBuks. Direct developer consultation in English and Hindi."
-        />
-        <link rel="canonical" href="https://databuks.org/contact" />
-      </Helmet>
+    <div className="pb-10">
+      <SEO
+        title="Contact DataBuks — Discuss Your Software or AI Project"
+        description="Get in touch with DataBuks Technology Services in Nagpur, India. Discuss websites, custom software, automation, or upcoming AI products."
+        path="/contact"
+      />
 
-      <main className="min-h-screen bg-[#FAFAFC] text-[#0F172A] transition-colors duration-200">
-        {/* Header Hero */}
-        <section className="bg-[#EFF6FF] border-b border-[#E4E4E7] py-14 md:py-18 transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <RevealGroup className="max-w-3xl space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] block">
-                Start a Conversation
-              </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A]">
-                Let’s understand your project.
-              </h1>
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-                Tell us what you're looking to build. We'll review your requirements and respond with straightforward questions or schedule an initial conversation.
-              </p>
-            </RevealGroup>
-          </div>
-        </section>
+      <div className="px-3 sm:px-6 pt-4 pb-8">
+        <Paper
+          as="section"
+          stock="paper"
+          tape="both"
+          tapeKind="washi-dots"
+          tilt={false}
+          seed="contact-hero"
+          className="mx-auto max-w-6xl px-6 pt-10 pb-10 sm:px-12"
+        >
+          <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-pencil-text">
+            Start a Conversation
+          </p>
+          <Lettering
+            as="h1"
+            size="xl"
+            tone="sky"
+            wobble={0.35}
+            seed="contact-h1"
+            className="text-4xl sm:text-6xl mt-2"
+          >
+            Let&rsquo;s map out your project.
+          </Lettering>
+          <p className="mt-3 max-w-2xl text-lg text-ink-soft leading-relaxed">
+            Share what you are looking to build, simplify, or automate. We respond personally with questions, ideas, and a written scoping plan.
+          </p>
+        </Paper>
+      </div>
 
-        {/* Main Content */}
-        <section className="py-12 md:py-18 bg-[#FAFAFC] transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              {/* Left Column: Form */}
-              <div className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 md:p-10 border border-[#E4E4E7] shadow-card">
-                {submitted ? (
-                  <div className="py-8 text-center space-y-4 animate-in fade-in duration-300">
-                    <div className="w-16 h-16 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#E4E4E7] flex items-center justify-center mx-auto shadow-subtle">
-                      <CheckCircle2 className="w-8 h-8" />
-                    </div>
-                    <h2 className="text-2xl font-bold text-[#0F172A]">
-                      Thank you, {name}!
-                    </h2>
-                    <p className="text-sm md:text-base text-[#475569] max-w-md mx-auto leading-relaxed">
-                      We have received your project details. A member of our team will review your requirements and reach out via your preferred method ({preferredMethod}).
-                    </p>
-                    <div className="pt-4 border-t border-[#E4E4E7] max-w-md mx-auto space-y-3">
-                      <p className="text-xs text-[#475569]">
-                        Prefer to discuss immediately? Message us directly on WhatsApp with your note:
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handleWhatsAppRedirect}
-                        className="btn-primary px-5 py-2.5 text-xs"
-                      >
-                        <MessageSquare className="w-4 h-4" />
-                        <span>Open WhatsApp with your note</span>
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                    {errorMessage && (
-                      <div className="p-3.5 rounded-xl bg-[#EFF6FF] border border-[#2563EB] text-[#0F172A] text-xs sm:text-sm flex items-start gap-2.5">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#2563EB]" />
-                        <span>{errorMessage}</span>
-                      </div>
-                    )}
-
-                    <div>
-                      <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                        Your Name <span className="text-[#2563EB]">*</span>
-                      </label>
-                      <input
-                        id="name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Ramesh Patel"
-                        required
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                          WhatsApp / Phone Number <span className="text-[#2563EB]">*</span>
-                        </label>
-                        <input
-                          id="phone"
-                          type="tel"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="e.g. +91 98765 43210"
-                          className={inputClass}
-                        />
-                        <span className="text-[11px] text-[#475569] mt-1 block">
-                          Provide at least phone or email
-                        </span>
-                      </div>
-
-                      <div>
-                        <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                          Email Address
-                        </label>
-                        <input
-                          id="email"
-                          type="email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="name@business.com"
-                          className={inputClass}
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="service" className="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                        Service or Product <span className="text-[#2563EB]">*</span>
-                      </label>
-                      <select
-                        id="service"
-                        value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        required
-                        className={inputClass}
-                      >
-                        <option value="">Select a service category...</option>
-                        <option value="Website Development">Websites & E-commerce (Business site, store, catalogue)</option>
-                        <option value="Apps & Custom Software">Apps & Custom Software (Customer portal, ERP, MVP)</option>
-                        <option value="Business Automation">Automation & Integrations (CRM sync, alerts, reporting)</option>
-                        <option value="AI Agents & Integrations">AI Agents & RAG Systems (Knowledge search, triage)</option>
-                        <option value="Sales Agent (In-House Product)">Sales Agent (Upcoming Product — Early Enquiry)</option>
-                        <option value="Customizable Voice Agent (In-House Product)">Customizable Voice Agent (Upcoming Product — Early Enquiry)</option>
-                        <option value="Other / Not Sure">Other / Need guidance</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label htmlFor="description" className="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                        Project Description <span className="text-[#2563EB]">*</span>
-                      </label>
-                      <textarea
-                        id="description"
-                        rows={4}
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                        placeholder="Tell us what you want to achieve, key features, reference websites, or current workflow bottlenecks..."
-                        required
-                        className={inputClass}
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="method" className="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-1.5">
-                        Preferred Contact Method
-                      </label>
-                      <select
-                        id="method"
-                        value={preferredMethod}
-                        onChange={(e) => setPreferredMethod(e.target.value)}
-                        className={inputClass}
-                      >
-                        <option value="WhatsApp">WhatsApp Message</option>
-                        <option value="Phone call">Phone Call</option>
-                        <option value="Email">Email</option>
-                      </select>
-                    </div>
-
-                    <p className="text-[11px] text-[#475569] leading-relaxed">
-                      We respect your privacy. The information you share is only used to review your requirements and discuss your project.
-                    </p>
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full btn-primary px-6 py-3.5 text-sm disabled:opacity-50 group"
-                    >
-                      {loading ? (
-                        <span>Submitting enquiry...</span>
-                      ) : (
-                        <>
-                          <span>Submit Project Enquiry</span>
-                          <Send className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
-                        </>
-                      )}
-                    </button>
-                  </form>
-                )}
+      <section className="px-3 sm:px-6">
+        <div className="mx-auto max-w-6xl grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] gap-8 items-start">
+          {/* Form Sheet */}
+          <Paper
+            stock="paper"
+            fastener="clip"
+            tilt={false}
+            seed="contact-form-sheet"
+            className="p-6 sm:p-10"
+          >
+            {submitted ? (
+              <div className="py-10 text-center space-y-5">
+                <Mascot pose="celebrate" size={120} className="mx-auto" />
+                <Badge tone="grass" size="lg">Enquiry Received</Badge>
+                <h2 className="font-script text-4xl font-bold text-ink">
+                  Thanks for writing in, {name}!
+                </h2>
+                <p className="text-ink-soft max-w-md mx-auto leading-relaxed">
+                  We&rsquo;ve noted your interest in <strong>{service}</strong> and will reach out via{" "}
+                  <strong>{preferredMethod}</strong> shortly.
+                </p>
+                <div className="pt-2 flex flex-wrap justify-center gap-3">
+                  <Button type="button" variant="outline" onClick={() => setSubmitted(false)}>
+                    Send another note
+                  </Button>
+                  <Button asChild>
+                    <a href={siteConfig.brand.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                      <Icon name="message-circle" />
+                      <span>Message directly on WhatsApp</span>
+                    </a>
+                  </Button>
+                </div>
               </div>
-
-              {/* Right Column */}
-              <div className="lg:col-span-5 space-y-6">
-                <ContactConnectionAnimation />
-
-                <div className="bg-[#EFF6FF] rounded-2xl p-6 sm:p-7 border border-[#E4E4E7] space-y-4 shadow-subtle">
-                  <div className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-[#2563EB] flex items-center justify-center shadow-xs">
-                    <MessageSquare className="w-5 h-5" />
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <Label className="text-base font-bold text-ink">What would you like help with?</Label>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {SERVICE_OPTIONS.map((opt) => {
+                      const active = service === opt;
+                      return (
+                        <Button
+                          key={opt}
+                          type="button"
+                          size="xs"
+                          variant={active ? "default" : "outline"}
+                          aria-pressed={active}
+                          onClick={() => setService(opt)}
+                        >
+                          {opt}
+                        </Button>
+                      );
+                    })}
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-[#0F172A]">
-                      Prefer a quick chat?
-                    </h3>
-                    <p className="text-xs md:text-sm text-[#475569] mt-1 leading-relaxed">
-                      You can message us directly on WhatsApp. We respond promptly during studio hours.
-                    </p>
-                  </div>
+                </div>
 
-                  <a
-                    href={siteConfig.brand.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full btn-primary py-3 px-4 text-xs"
-                  >
-                    <MessageSquare className="w-4 h-4" />
-                    <span>Chat on WhatsApp ({siteConfig.brand.phoneDisplay})</span>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-name">Your name *</Label>
+                    <Input
+                      id="contact-name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Full name"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-email">Email address *</Label>
+                    <Input
+                      id="contact-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-phone">Phone / WhatsApp number</Label>
+                    <Input
+                      id="contact-phone"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98..."
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Preferred reply channel</Label>
+                    <div className="flex gap-2 pt-1">
+                      {["WhatsApp", "Email", "Call"].map((ch) => (
+                        <Button
+                          key={ch}
+                          type="button"
+                          size="sm"
+                          variant={preferredMethod === ch ? "default" : "outline"}
+                          onClick={() => setPreferredMethod(ch)}
+                        >
+                          {ch}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="contact-desc">Project notes &amp; goals *</Label>
+                  <Textarea
+                    id="contact-desc"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Briefly explain what you want to build, simplify, or automate..."
+                    rows={5}
+                    required
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Button type="submit" size="lg">
+                    <span>Submit Enquiry</span>
+                    <Icon name="arrow-right" />
+                  </Button>
+                  <Button asChild type="button" variant="outline" size="lg">
+                    <a href={siteConfig.brand.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                      <Icon name="message-circle" />
+                      <span>Or message on WhatsApp</span>
+                    </a>
+                  </Button>
+                </div>
+              </form>
+            )}
+          </Paper>
+
+          {/* Direct Details & Desk Note */}
+          <div className="space-y-6">
+            <IndexCard flag="sky" seed="contact-direct-card" className="max-w-none min-h-0">
+              <IndexCardHeader className="h-auto pt-4 pb-2">
+                <IndexCardTitle>Direct Desk Details</IndexCardTitle>
+              </IndexCardHeader>
+              <IndexCardContent className="space-y-3 text-[15px] leading-6">
+                <div>
+                  <p className="font-type text-xs text-pencil-text">Email</p>
+                  <a href={`mailto:${siteConfig.brand.email}`} className="font-bold text-link underline">
+                    {siteConfig.brand.email}
                   </a>
-
-                  <div className="pt-2 text-xs text-[#475569] font-semibold">
-                    ✓ {siteConfig.brand.supportedLanguages}
-                  </div>
                 </div>
-
-                <div className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-7 border border-[#E4E4E7] space-y-4 shadow-card">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                    Direct Contact Details
-                  </h3>
-
-                  <div className="space-y-3 text-xs md:text-sm text-[#0F172A]">
-                    <div className="flex items-start gap-3">
-                      <MapPin className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                      <div>
-                        <strong className="block text-[#0F172A] font-semibold">Location</strong>
-                        <span className="text-[#475569]">{siteConfig.brand.addressSummary}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <Phone className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                      <div>
-                        <strong className="block text-[#0F172A] font-semibold">Phone / WhatsApp</strong>
-                        <span className="text-[#475569]">{siteConfig.brand.phoneDisplay}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <Mail className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                      <div>
-                        <strong className="block text-[#0F172A] font-semibold">Email</strong>
-                        <span className="text-[#475569]">{siteConfig.brand.email}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                      <Clock className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                      <div>
-                        <strong className="block text-[#0F172A] font-semibold">Working Hours</strong>
-                        <span className="text-[#475569]">Monday – Saturday, 10:00 AM – 7:00 PM IST</span>
-                      </div>
-                    </div>
-                  </div>
+                <div>
+                  <p className="font-type text-xs text-pencil-text">Phone &amp; WhatsApp</p>
+                  <a href={`tel:${siteConfig.brand.whatsappNumber}`} className="font-bold text-ink">
+                    {siteConfig.brand.phoneDisplay}
+                  </a>
                 </div>
-
-                <div className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#E4E4E7] space-y-2.5 shadow-card">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                    What happens next?
-                  </h3>
-                  <ol className="space-y-2 text-xs text-[#475569] leading-relaxed list-decimal pl-4">
-                    <li>We review your requirements and check feasibility.</li>
-                    <li>We reach out with clarifying questions or schedule a brief call.</li>
-                    <li>We prepare a written scope breakdown and milestone estimate.</li>
-                  </ol>
+                <div>
+                  <p className="font-type text-xs text-pencil-text">Studio Base</p>
+                  <p className="text-ink-soft">{siteConfig.brand.addressSummary}</p>
                 </div>
-              </div>
-            </div>
+              </IndexCardContent>
+            </IndexCard>
+
+            <StickyNote color="yellow" fastener="pin" seed="contact-sticky" className="w-full min-h-0">
+              <StickyNoteTitle>No hard sell</StickyNoteTitle>
+              <StickyNoteContent className="text-base leading-snug pt-1">
+                We communicate in {siteConfig.brand.supportedLanguages}, and give you clear written options before any work starts.
+              </StickyNoteContent>
+            </StickyNote>
           </div>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+    </div>
   );
 };
 

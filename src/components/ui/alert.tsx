@@ -1,43 +1,92 @@
-import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+"use client"
 
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { Paper } from "@/components/ui/paper"
+import { useInk, useMergedRef } from "@/lib/ink/react"
+import { alertRecipe, type AlertTone } from "@/lib/ink/recipes/alert-ink"
+import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
-  "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
+  "relative isolate grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 px-4 py-3 text-sm compact:py-2.5 calm:px-3 calm:py-2 has-[>svg:not(.absolute)]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg:not(.absolute)]:gap-x-3 [&>svg:not(.absolute)]:size-4 [&>svg:not(.absolute)]:translate-y-0.5 [&>svg:not(.absolute)]:text-current [&:not(:has(>svg:not(.absolute)))>svg_[data-part=icon-mark]]:hidden",
   {
     variants: {
       variant: {
-        default: "bg-background text-foreground",
-        destructive: "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
+        default: "text-card-foreground",
+        destructive: "text-destructive *:data-[slot=alert-description]:text-destructive [&>svg:not(.absolute)]:text-current",
+        info: "text-card-foreground [&>svg:not(.absolute)]:text-ink-you",
+        success: "text-card-foreground [&>svg:not(.absolute)]:text-green",
+        warning: "text-card-foreground",
+        note: "px-5 py-4 text-ink *:data-[slot=alert-description]:text-ink-soft",
       },
     },
     defaultVariants: {
       variant: "default",
     },
-  },
-);
+  }
+)
 
-const Alert = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof alertVariants>
->(({ className, variant, ...props }, ref) => (
-  <div ref={ref} role="alert" className={cn(alertVariants({ variant }), className)} {...props} />
-));
-Alert.displayName = "Alert";
+function Alert({
+  className,
+  variant,
+  seed,
+  ref,
+  children,
+  ...props
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof alertVariants> & {
+    seed?: string | number
+  }) {
+  const tone: AlertTone = variant ?? "default"
+  const { hostRef, hostProps, node } = useInk({ recipe: alertRecipe, params: { tone }, kind: "alert", seed, still: true })
+  const merged = useMergedRef<HTMLDivElement>(hostRef, ref)
 
-const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...props }, ref) => (
-    <h5 ref={ref} className={cn("mb-1 font-medium leading-none tracking-tight", className)} {...props} />
-  ),
-);
-AlertTitle.displayName = "AlertTitle";
+  if (tone === "note") {
+    return (
+      <Paper
+        data-slot="alert"
+        role="alert"
+        stock="sticky-yellow"
+        tape="corner"
+        seed={seed}
+        ref={ref as React.Ref<HTMLElement> | undefined}
+        className={cn(alertVariants({ variant }), className)}
+        {...props}
+      >
+        {children}
+      </Paper>
+    )
+  }
 
-const AlertDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("text-sm [&_p]:leading-relaxed", className)} {...props} />
-  ),
-);
-AlertDescription.displayName = "AlertDescription";
+  return (
+    <div
+      data-slot="alert"
+      data-variant={tone}
+      role="alert"
+      ref={merged}
+      {...hostProps}
+      className={cn(alertVariants({ variant }), className)}
+      {...props}
+    >
+      {node}
+      {children}
+    </div>
+  )
+}
 
-export { Alert, AlertTitle, AlertDescription };
+function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="alert-title" className={cn("col-start-2 line-clamp-1 min-h-4 font-bold", className)} {...props} />
+}
+
+function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-description"
+      className={cn("col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed", className)}
+      {...props}
+    />
+  )
+}
+
+export { Alert, AlertTitle, AlertDescription }

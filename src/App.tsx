@@ -1,9 +1,10 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+import { InkProvider } from "@/lib/ink/react";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Paper } from "@/components/ui/paper";
 import { ThemeProvider } from "./context/ThemeContext";
 import { InquiryProvider } from "./context/InquiryContext";
 import ScrollToTop from "./components/ScrollToTop";
@@ -31,56 +32,63 @@ export const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <InquiryProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <ScrollToTop />
-            <Header />
-            <Suspense
-              fallback={
-                <div className="min-h-screen bg-[#FAFAFC] flex items-center justify-center">
-                  <div className="w-8 h-8 rounded-full border-2 border-[#2563EB] border-t-transparent animate-spin" />
-                </div>
-              }
-            >
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/home" element={<Navigate to="/" replace />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="/ai-solutions" element={<AiSolutions />} />
-                <Route path="/services" element={<Services />} />
-                <Route
-                  path="/services/website-development"
-                  element={<ServiceDetailPage forcedSlug="website-development" />}
-                />
-                <Route
-                  path="/services/app-software-development"
-                  element={<ServiceDetailPage forcedSlug="app-software-development" />}
-                />
-                <Route
-                  path="/services/business-automation"
-                  element={<ServiceDetailPage forcedSlug="business-automation" />}
-                />
-                <Route
-                  path="/services/ai-agents"
-                  element={<ServiceDetailPage forcedSlug="ai-agents" />}
-                />
-                <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
-                <Route path="/portfolio" element={<Portfolio />} />
-                <Route path="/portfolio/:slug" element={<CaseStudyDetail />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/pricing" element={<Pricing />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-            <Footer />
-            <WhatsAppButton />
-            <ProjectInquiryDrawer />
-          </BrowserRouter>
-        </TooltipProvider>
+        <InkProvider tier="lo" density="comfortable" defs>
+          <TooltipProvider>
+            <Toaster />
+            <BrowserRouter>
+              <ScrollToTop />
+              <div className="min-h-screen flex flex-col">
+                <Header />
+                <main className="flex-1">
+                  <Suspense
+                    fallback={
+                      <div className="min-h-[60vh] flex items-center justify-center p-8">
+                        <Paper stock="card" tape="top" className="px-8 py-6 text-center">
+                          <p className="font-script text-2xl font-bold text-ink">Loading sheet...</p>
+                        </Paper>
+                      </div>
+                    }
+                  >
+                    <Routes>
+                      <Route path="/" element={<Home />} />
+                      <Route path="/home" element={<Navigate to="/" replace />} />
+                      <Route path="/products" element={<Products />} />
+                      <Route path="/ai-solutions" element={<AiSolutions />} />
+                      <Route path="/services" element={<Services />} />
+                      <Route
+                        path="/services/website-development"
+                        element={<ServiceDetailPage forcedSlug="website-development" />}
+                      />
+                      <Route
+                        path="/services/app-software-development"
+                        element={<ServiceDetailPage forcedSlug="app-software-development" />}
+                      />
+                      <Route
+                        path="/services/business-automation"
+                        element={<ServiceDetailPage forcedSlug="business-automation" />}
+                      />
+                      <Route
+                        path="/services/ai-agents"
+                        element={<ServiceDetailPage forcedSlug="ai-agents" />}
+                      />
+                      <Route path="/services/:serviceSlug" element={<ServiceDetailPage />} />
+                      <Route path="/portfolio" element={<Portfolio />} />
+                      <Route path="/portfolio/:slug" element={<CaseStudyDetail />} />
+                      <Route path="/about" element={<About />} />
+                      <Route path="/pricing" element={<Pricing />} />
+                      <Route path="/contact" element={<Contact />} />
+                      <Route path="/privacy" element={<Privacy />} />
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+                  </Suspense>
+                </main>
+                <Footer />
+                <WhatsAppButton />
+                <ProjectInquiryDrawer />
+              </div>
+            </BrowserRouter>
+          </TooltipProvider>
+        </InkProvider>
       </InquiryProvider>
     </ThemeProvider>
   </QueryClientProvider>

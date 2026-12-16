@@ -1,95 +1,120 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { MapPin } from "lucide-react";
-import { MOTION_EASE, RevealGroup } from "@/components/motion/MotionPrimitives";
+import React from "react";
+import { Link } from "react-router-dom";
+import { siteConfig } from "@/config/siteConfig";
+import { Lettering } from "@/components/ui/lettering";
+import { Receipt, ReceiptHeader, ReceiptLine, ReceiptLines, ReceiptTotal } from "@/components/ui/receipt";
+import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
+import { Sticker } from "@/components/ui/sticker";
+import { Icon } from "@/components/ui/icon";
 
-const METRICS = [
-  { value: 4, suffix: "", label: "Core engineering practices" },
-  { value: 12, suffix: "", label: "Published client case studies" },
-  { value: 2, suffix: "", label: "Flagship AI tools in development" },
+const STAGES = [
+  { step: "01. Understand", summary: "Map goals, real workflow bottlenecks, and required tools.", tag: "Discovery" },
+  { step: "02. Written Plan", summary: "Confirm exact features, architecture, and clear timeline upfront.", tag: "Scope" },
+  { step: "03. Sprint Build", summary: "Ship real working software iteratively with staged previews.", tag: "Engineering" },
+  { step: "04. Launch & Own", summary: "Deploy live, hand over clean source code, and document everything.", tag: "Handover" },
 ];
-
-const STEPS = [
-  { num: "01", title: "Understand", description: "Audit workflows, data sources, and buyer goals directly with engineering leads." },
-  { num: "02", title: "Plan", description: "Document architecture, screens, milestones, and fixed-scope pricing factors upfront." },
-  { num: "03", title: "Build", description: "Ship incrementally with staging previews and clean full-stack implementation." },
-  { num: "04", title: "Launch", description: "Deploy to your accounts with telemetry and 100% source code handover." },
-];
-
-const CountMetric: React.FC<{ target: number }> = ({ target }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const prefersReducedMotion = useReducedMotion();
-  const [val, setVal] = useState(prefersReducedMotion ? target : 0);
-
-  useEffect(() => {
-    if (!inView || prefersReducedMotion) {
-      setVal(target);
-      return;
-    }
-    let cur = 0;
-    const t = setInterval(() => {
-      cur += 1;
-      setVal(cur);
-      if (cur >= target) clearInterval(t);
-    }, 55);
-    return () => clearInterval(t);
-  }, [inView, target, prefersReducedMotion]);
-
-  return <span ref={ref}>{val}</span>;
-};
 
 export const ProcessSection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAFC] border-b border-[#E4E4E7]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 space-y-14">
-        {/* Global Presence & Minimal Factual Counters */}
-        <RevealGroup className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-              <MapPin className="w-3.5 h-3.5" />
-              About &amp; Global Presence
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
-              Rooted in Nagpur, India. Shipping cleanly worldwide.
-            </h2>
-            <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
-              You collaborate directly with engineers building your software — combining documented scoping, clear milestones, and complete source ownership.
+    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="process-heading">
+      <div className="mx-auto max-w-6xl grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-10 items-center">
+        {/* Itemised Studio Receipt */}
+        <div className="relative flex justify-center">
+          <Receipt seed="process-receipt" className="w-full max-w-xs sm:max-w-sm">
+            <ReceiptHeader>
+              <span className="font-script text-2xl font-bold text-ink">DataBuks Build Spec</span>
+              <span className="font-type text-xs text-pencil-text">Nagpur → Worldwide</span>
+            </ReceiptHeader>
+            <ReceiptLines>
+              {STAGES.map((item) => (
+                <ReceiptLine key={item.step} price={item.tag}>
+                  <span className="font-bold block text-ink">{item.step}</span>
+                  <span className="text-xs text-ink-soft font-hand block">{item.summary}</span>
+                </ReceiptLine>
+              ))}
+            </ReceiptLines>
+            <ReceiptTotal label="Code Ownership" circled="red" seed="receipt-total">
+              100%
+            </ReceiptTotal>
+          </Receipt>
+          <Sticker
+            name="stamp-approved"
+            size={68}
+            rotate={-10}
+            className="hidden sm:block absolute -bottom-4 -end-2"
+          />
+        </div>
+
+        {/* Studio Overview & Metrics */}
+        <div className="space-y-8">
+          <div className="space-y-3">
+            <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
+              How We Work Worldwide
+            </p>
+            <Lettering
+              as="h2"
+              id="process-heading"
+              size="lg"
+              tone="teal"
+              wobble={0.3}
+              seed="process-h2"
+              className="text-4xl sm:text-5xl"
+            >
+              From an idea to software your team relies on
+            </Lettering>
+            <p className="text-lg text-ink-soft leading-relaxed">
+              {siteConfig.brand.legalName} works directly with founders and operational teams in India, Europe, the Middle East, and North America — with direct engineering access from kickoff to handover.
             </p>
           </div>
 
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {METRICS.map((m) => (
-              <div key={m.label} className="card-surface p-5 space-y-1.5">
-                <div className="text-3xl font-extrabold text-[#2563EB]">
-                  <CountMetric target={m.value} />
-                </div>
-                <p className="text-xs font-medium text-[#475569] leading-snug">{m.label}</p>
-              </div>
-            ))}
-          </div>
-        </RevealGroup>
+          <div className="grid sm:grid-cols-3 gap-5">
+            <IndexCard stack={1} flag="sky" seed="stat-systems" className="min-h-0 max-w-none">
+              <IndexCardHeader className="h-10">
+                <IndexCardTitle className="font-type text-xs uppercase text-pencil-text">
+                  Systems Built
+                </IndexCardTitle>
+              </IndexCardHeader>
+              <IndexCardContent>
+                <p className="ll-num font-script text-5xl font-bold text-ink-you">12+</p>
+                <p className="text-sm text-ink-soft mt-1">Websites, portals &amp; apps live</p>
+              </IndexCardContent>
+            </IndexCard>
 
-        {/* 4-Stage Delivery Timeline */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {STEPS.map((st, idx) => (
-            <motion.div
-              key={st.num}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, delay: idx * 0.06, ease: MOTION_EASE }}
-              className="card-surface p-6 space-y-3"
-            >
-              <span className="inline-flex px-2.5 py-1 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] font-mono text-xs font-bold">
-                {st.num}
-              </span>
-              <h3 className="text-lg font-bold text-[#0F172A]">{st.title}</h3>
-              <p className="text-sm text-[#475569] leading-relaxed">{st.description}</p>
-            </motion.div>
-          ))}
+            <IndexCard stack={1} flag="tangerine" seed="stat-services" className="min-h-0 max-w-none">
+              <IndexCardHeader className="h-10">
+                <IndexCardTitle className="font-type text-xs uppercase text-pencil-text">
+                  Core Practices
+                </IndexCardTitle>
+              </IndexCardHeader>
+              <IndexCardContent>
+                <p className="ll-num font-script text-5xl font-bold text-ink-you">4</p>
+                <p className="text-sm text-ink-soft mt-1">Web, Apps, Automation &amp; AI</p>
+              </IndexCardContent>
+            </IndexCard>
+
+            <IndexCard stack={1} flag="grass" seed="stat-hq" className="min-h-0 max-w-none">
+              <IndexCardHeader className="h-10">
+                <IndexCardTitle className="font-type text-xs uppercase text-pencil-text">
+                  Studio Base
+                </IndexCardTitle>
+              </IndexCardHeader>
+              <IndexCardContent>
+                <p className="font-script text-3xl font-bold text-ink leading-tight pt-1">Nagpur, IN</p>
+                <p className="text-sm text-ink-soft mt-2">Serving clients worldwide</p>
+              </IndexCardContent>
+            </IndexCard>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 text-[15px]">
+            <Link to="/pricing" className="inline-flex items-center gap-1.5 font-bold text-link underline underline-offset-4 hover:ll-swipe">
+              <span>See how pricing &amp; scoping work</span>
+              <Icon name="arrow-right" size={16} />
+            </Link>
+            <Link to="/about" className="inline-flex items-center gap-1.5 font-bold text-ink underline underline-offset-4 hover:ll-swipe">
+              <span>About our studio</span>
+              <Icon name="arrow-right" size={16} />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

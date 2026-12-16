@@ -1,272 +1,174 @@
-﻿import React from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import { RevealGroup } from "@/components/motion/MotionPrimitives";
-import {
-  FileText,
-  Clock,
-  Layers,
-  ArrowRight,
-  Server,
-  MessageSquare,
-  ShieldCheck,
-  CheckCircle2,
-} from "lucide-react";
+import SEO from "@/components/SEO";
+import { siteConfig } from "@/config/siteConfig";
+import { useInquiry } from "@/context/InquiryContext";
+import { Paper } from "@/components/ui/paper";
+import { Lettering } from "@/components/ui/lettering";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Highlight } from "@/components/ui/highlight";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Sticker } from "@/components/ui/sticker";
+import FinalCtaSection from "@/components/home/FinalCtaSection";
+
+const SCOPE_GUIDANCE = [
+  {
+    id: "landing",
+    range: "Under ₹25,000",
+    typicalFit: "Focused landing pages & single-page business sites",
+    scope:
+      "Single-page responsive design, essential contact/WhatsApp actions, fast mobile loading, and clean technical SEO.",
+    stock: "paper" as const,
+    popular: false,
+  },
+  {
+    id: "company",
+    range: "₹25,000 – ₹50,000",
+    typicalFit: "Multi-page company websites & catalogues",
+    scope:
+      "Multi-page business sites (Home, About, Services, Contact, Portfolio), custom enquiry routing, and responsive layouts.",
+    stock: "card" as const,
+    popular: true,
+  },
+  {
+    id: "commerce",
+    range: "₹50,000 – ₹1,00,000",
+    typicalFit: "E-commerce stores & workflow automations",
+    scope:
+      "Storefronts with checkout/payments, multi-step webhook automations, CRM syncing, or focused internal dashboards.",
+    stock: "paper" as const,
+    popular: false,
+  },
+  {
+    id: "webapp",
+    range: "₹1,00,000 – ₹3,00,000",
+    typicalFit: "Custom portals, SaaS MVPs & internal systems",
+    scope:
+      "Role-based access control, relational databases, quotation workflows, and self-service customer portals.",
+    stock: "paper" as const,
+    popular: false,
+  },
+  {
+    id: "erp",
+    range: "₹3,00,000+",
+    typicalFit: "Complex distribution ERPs & custom AI systems",
+    scope:
+      "Multi-branch operational software, grounded RAG knowledge pipelines, bounded AI agents, and full deployment ownership.",
+    stock: "paper" as const,
+    popular: false,
+  },
+];
 
 export const Pricing: React.FC = () => {
-  const scopeGuidance = [
-    {
-      range: "Under ₹25,000",
-      typicalFit: "Focused landing pages or single-page business sites",
-      scope:
-        "Single-page responsive design, essential contact/WhatsApp links, fast mobile loading, and basic SEO meta tags.",
-    },
-    {
-      range: "₹25,000 – ₹50,000",
-      typicalFit: "Multi-page company websites & digital catalogues",
-      scope:
-        "Multi-page business websites (Home, About, Services, Contact, Portfolio), custom enquiry forms, product catalogues, and responsive mobile architecture.",
-    },
-    {
-      range: "₹50,000 – ₹1,00,000",
-      typicalFit: "E-commerce stores & advanced workflow automations",
-      scope:
-        "Direct-to-consumer e-commerce storefronts, payment gateway integration (Razorpay/UPI), multi-step webhook automations, or focused administrative dashboards.",
-    },
-    {
-      range: "₹1,00,000 – ₹3,00,000",
-      typicalFit: "Custom web applications, portals & startup MVPs",
-      scope:
-        "Full web applications with role-based access control (Admin, Staff, Customer), relational database architecture, quotation engines, and customer self-service portals.",
-    },
-    {
-      range: "₹3,00,000+",
-      typicalFit: "Complex distribution ERPs & bespoke systems",
-      scope:
-        "Multi-branch ERPs, complex inventory formulation workflows, automated reporting, and bespoke software systems.",
-    },
-  ];
+  const { openInquiry } = useInquiry();
 
   return (
-    <>
-      <Helmet>
-        <title>Project Scope & Estimates — DataBuks Transparent Pricing</title>
-        <meta
-          name="description"
-          content="Understand how DataBuks estimates website, software, and automation projects. Clear written scopes, milestone reviews, and transparent pricing."
-        />
-        <link rel="canonical" href="https://databuks.org/pricing" />
-      </Helmet>
+    <div className="pb-6">
+      <SEO
+        title="Project Scope & Estimates — DataBuks Transparent Pricing"
+        description="Understand how DataBuks estimates website, software, and automation projects. Clear written scopes, milestone reviews, and transparent pricing."
+        path="/pricing"
+      />
 
-      <main className="min-h-screen bg-[#FAFAFC] text-[#0F172A] transition-colors duration-200">
-        {/* Header Hero */}
-        <section className="bg-[#EFF6FF] border-b border-[#E4E4E7] py-16 md:py-20 transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <RevealGroup className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] block">
-                Transparent Engagement
-              </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A] font-heading">
-                Project Scope & Estimates
-              </h1>
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
-                We believe software projects succeed when scope is clear from day one. Rather than selling rigid packages with hidden exclusions, every project begins with a tailored, written proposal.
-              </p>
-            </RevealGroup>
-          </div>
-        </section>
+      <div className="px-3 sm:px-6 pt-4 pb-8">
+        <Paper
+          as="section"
+          stock="paper"
+          tape="both"
+          tapeKind="washi-dots"
+          tilt={false}
+          seed="pricing-hero"
+          className="mx-auto max-w-6xl px-6 pt-10 pb-12 sm:px-12 space-y-4"
+        >
+          <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-pencil-text">
+            Transparent Scoping
+          </p>
+          <Lettering
+            as="h1"
+            size="xl"
+            tone="marker"
+            wobble={0.35}
+            seed="pricing-h1"
+            className="text-4xl sm:text-6xl"
+          >
+            Clear written scopes before a single line is billed.
+          </Lettering>
+          <p className="max-w-2xl text-lg text-ink-soft leading-relaxed">
+            {siteConfig.verificationPolicy.strictScopePolicy} Below are typical scope bands to help orient project complexity.
+          </p>
+        </Paper>
+      </div>
 
-        {/* How Estimates Are Prepared */}
-        <section className="py-16 md:py-20 bg-[#FAFAFC] transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <div className="max-w-2xl mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2 block">
-                Methodology
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] font-heading">
-                How we prepare project estimates.
-              </h2>
-              <p className="text-sm md:text-base text-[#475569] mt-2 leading-relaxed">
-                Our estimates reflect the actual development effort required to build and test your solution reliably.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E4E4E7] shadow-card">
-                <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#E4E4E7] flex items-center justify-center mb-4">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-[#0F172A] font-heading">
-                  1. Discovery & Screen Mapping
-                </h3>
-                <p className="text-xs md:text-sm text-[#475569] mt-2 leading-relaxed">
-                  We itemise each screen, form, user role, and external API connection required so you see exactly what is being estimated.
-                </p>
-              </div>
-
-              <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E4E4E7] shadow-card">
-                <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#E4E4E7] flex items-center justify-center mb-4">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-[#0F172A] font-heading">
-                  2. Milestone Scheduling
-                </h3>
-                <p className="text-xs md:text-sm text-[#475569] mt-2 leading-relaxed">
-                  We break delivery into clear checkpoints (e.g. Design Review, Alpha Build, Staging Review, Launch Handover) with tied milestones.
-                </p>
-              </div>
-
-              <div className="bg-[#FFFFFF] p-6 sm:p-7 rounded-2xl border border-[#E4E4E7] shadow-card">
-                <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#E4E4E7] flex items-center justify-center mb-4">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-[#0F172A] font-heading">
-                  3. Fixed Scope Agreement
-                </h3>
-                <p className="text-xs md:text-sm text-[#475569] mt-2 leading-relaxed">
-                  Once agreed in writing, your fee remains fixed for that defined scope. If requirements expand during build, changes are quoted separately before work starts.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Scope Guidance Table */}
-        <section className="py-16 md:py-20 bg-[#EFF6FF] border-y border-[#E4E4E7] transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <div className="max-w-2xl mb-12">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2 block">
-                Scope Guidelines (INR)
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] font-heading">
-                General project scope ranges.
-              </h2>
-              <p className="text-sm md:text-base text-[#475569] mt-2 leading-relaxed">
-                These ranges indicate what level of functionality typically fits within various scopes. All projects receive an exact written quote based on your specific requirements.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              {scopeGuidance.map((item) => (
-                <div
-                  key={item.range}
-                  className="bg-[#FFFFFF] rounded-2xl p-6 border border-[#E4E4E7] flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-card"
+      <section className="px-3 sm:px-6 py-6">
+        <div className="mx-auto max-w-6xl grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+          {SCOPE_GUIDANCE.map((tier) => (
+            <Card
+              key={tier.id}
+              as="article"
+              stock={tier.stock}
+              tape="top"
+              tapeKind={tier.popular ? "washi-stripes" : "masking"}
+              seed={`price-${tier.id}`}
+              className="relative flex flex-col justify-between"
+            >
+              {tier.popular && (
+                <Sticker
+                  name="first-place"
+                  size={68}
+                  rotate={10}
+                  className="absolute -top-8 -end-3 z-10"
+                />
+              )}
+              <CardHeader>
+                <CardTitle className="text-3xl font-bold">
+                  {tier.popular ? <Highlight>{tier.range}</Highlight> : tier.range}
+                </CardTitle>
+                <CardDescription className="font-bold text-ink text-base pt-1">
+                  {tier.typicalFit}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex-1 text-[15px] text-ink-soft leading-relaxed">
+                <p>{tier.scope}</p>
+              </CardContent>
+              <CardFooter className="pt-4">
+                <Button
+                  type="button"
+                  variant={tier.popular ? "default" : "outline"}
+                  className="w-full"
+                  onClick={() => openInquiry("Website Development")}
                 >
-                  <div className="md:w-1/4">
-                    <span className="text-xl font-bold font-mono text-[#2563EB] block">
-                      {item.range}
-                    </span>
-                    <span className="text-xs font-semibold text-[#0F172A] mt-0.5 block">
-                      {item.typicalFit}
-                    </span>
-                  </div>
+                  <span>Discuss This Scope</span>
+                  <Icon name="arrow-right" />
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
 
-                  <div className="md:w-1/2">
-                    <p className="text-xs md:text-sm text-[#475569] leading-relaxed">
-                      {item.scope}
-                    </p>
-                  </div>
-
-                  <div className="md:w-1/4 flex md:justify-end">
-                    <Link
-                      to="/contact"
-                      className="btn-secondary px-4 py-2 text-xs bg-[#FAFAFC] group"
-                    >
-                      <span>Request estimate</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-[3px]" />
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-xs text-[#475569] mt-4 text-center">
-              All base ranges shown in Indian Rupees (₹). International billing options and GST details are clearly stated on formal estimates.
-            </p>
-          </div>
-        </section>
-
-        {/* Third-Party Operational Costs */}
-        <section className="py-16 md:py-20 bg-[#FAFAFC] transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <div className="max-w-2xl mb-10">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] mb-2 block">
-                Ongoing Transparency
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] font-heading">
-                Third-party operating costs to anticipate.
-              </h2>
-              <p className="text-sm md:text-base text-[#475569] mt-2 leading-relaxed">
-                We separate development fees from ongoing third-party infrastructure. You pay service providers directly, ensuring you retain full control over your accounts.
+        <div className="mx-auto max-w-6xl mt-10">
+          <Paper stock="pad" rules="pad" tilt={false} className="p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <Badge tone="grass" size="sm">Ownership</Badge>
+                <h2 className="font-script text-2xl font-bold text-ink">
+                  Source code &amp; infrastructure belong to you
+                </h2>
+              </div>
+              <p className="text-sm text-ink-soft">
+                All final codebases, cloud deployments, and domain setups transfer directly to your organisation on launch.
               </p>
             </div>
+            <Button asChild variant="outline">
+              <Link to="/contact">Request Detailed Estimate</Link>
+            </Button>
+          </Paper>
+        </div>
+      </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E4E4E7] shadow-card">
-                <Server className="w-5 h-5 text-[#2563EB] mb-2.5" />
-                <h3 className="text-sm font-bold text-[#0F172A]">
-                  Domain Name
-                </h3>
-                <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-                  Paid annually directly to registrars like Cloudflare, Namecheap, or GoDaddy.
-                </p>
-              </div>
-
-              <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E4E4E7] shadow-card">
-                <Layers className="w-5 h-5 text-[#2563EB] mb-2.5" />
-                <h3 className="text-sm font-bold text-[#0F172A]">
-                  Cloud Hosting / Server
-                </h3>
-                <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-                  Static sites qualify for generous free tiers (Vercel/Cloudflare). Dynamic databases scale with usage.
-                </p>
-              </div>
-
-              <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E4E4E7] shadow-card">
-                <MessageSquare className="w-5 h-5 text-[#2563EB] mb-2.5" />
-                <h3 className="text-sm font-bold text-[#0F172A]">
-                  WhatsApp & Messaging APIs
-                </h3>
-                <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-                  Official WhatsApp Business Cloud API bills per conversation directly based on real messaging volume.
-                </p>
-              </div>
-
-              <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#E4E4E7] shadow-card">
-                <CheckCircle2 className="w-5 h-5 text-[#2563EB] mb-2.5" />
-                <h3 className="text-sm font-bold text-[#0F172A]">
-                  Payment Gateways
-                </h3>
-                <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
-                  Providers like Razorpay or Stripe charge standard processing rates directly on completed transactions.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Tailored Estimate CTA */}
-        <section className="bg-[#EFF6FF] text-[#0F172A] py-14 md:py-16 border-t border-[#E4E4E7] transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 text-center max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#0F172A]">
-              Request a tailored project estimate.
-            </h2>
-            <p className="text-[#475569] text-sm md:text-base mt-2.5 leading-relaxed">
-              Share your business requirements. We’ll review your details and respond with a structured written proposal and delivery timeline.
-            </p>
-            <div className="pt-6">
-              <Link
-                to="/contact"
-                className="btn-primary px-6 py-3.5 text-sm group"
-              >
-                <span>Request a Tailored Estimate</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-    </>
+      <FinalCtaSection />
+    </div>
   );
 };
 

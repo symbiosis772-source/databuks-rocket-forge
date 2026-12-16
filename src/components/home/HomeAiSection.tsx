@@ -1,161 +1,136 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BookOpen, Bot, Workflow, CheckCircle2, FileText, Database } from "lucide-react";
-import { MOTION_EASE, RevealGroup } from "@/components/motion/MotionPrimitives";
+import { Folder, FolderTabs, FolderTab, FolderContent } from "@/components/ui/folder";
+import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Lettering } from "@/components/ui/lettering";
+import { Annotate } from "@/components/ui/annotate";
 
-const AI_MODES = [
+const WORKFLOWS = [
   {
     id: "rag",
-    label: "Knowledge RAG",
-    icon: BookOpen,
+    tab: "Knowledge RAG",
     title: "Company Knowledge Retrieval",
-    summary:
-      "Search approved manuals, pricing guides, and SOPs with exact section citations and clear escalation when information is unavailable.",
+    subtitle: "Search approved manuals, pricing guides, and SOPs with exact section citations and clear escalation when answers aren't found.",
+    badge: "RAG System",
     steps: [
-      { title: "Question Asked", detail: "Employee or customer query arrives via portal" },
-      { title: "Permitted Docs Searched", detail: "Scoped strictly to authorized company files" },
-      { title: "Referenced Answer", detail: "Response cites verified source documents" },
+      { n: "01", title: "Staff or Client Question", detail: "Submitted in Slack, web portal, or helpdesk" },
+      { n: "02", title: "Permitted Source Search", detail: "Retrieves verified passages from role-gated PDFs & docs" },
+      { n: "03", title: "Cited Answer or Handover", detail: "Direct source links or instant route to team owner" },
     ],
   },
   {
     id: "agent",
-    label: "AI Enquiry Triage",
-    icon: Bot,
-    title: "Bounded AI Enquiry Qualification",
-    summary:
-      "Collect agreed buyer requirements, verify project scope fit, and hand complete structured context cleanly to your team.",
+    tab: "AI Enquiry Triage",
+    title: "Enquiry Classification & Routing",
+    subtitle: "Capture customer intent, extract structured details from messages, and prepare ready-to-reply CRM tickets for staff review.",
+    badge: "AI Agent",
     steps: [
-      { title: "Inbound Enquiry", detail: "Visitor selects service or asks timeline questions" },
-      { title: "Context Gathered", detail: "Scope, tools, and business constraints recorded" },
-      { title: "Human Handover", detail: "Delivered to your team on WhatsApp or CRM" },
+      { n: "01", title: "Incoming Request", detail: "Website brief, email thread, or WhatsApp message" },
+      { n: "02", title: "Structured Qualification", detail: "Tags topic, product line, and missing info politely" },
+      { n: "03", title: "CRM + Team Review", detail: "Creates ticket with summary — human stays in control" },
     ],
   },
   {
     id: "automation",
-    label: "CRM Automation",
-    icon: Workflow,
-    title: "Connected Workflow Automation",
-    summary:
-      "Separate deterministic business logic cleanly from AI interpretation so CRM entries, alerts, and daily digests remain predictable.",
+    tab: "CRM Automation",
+    title: "Form-to-Workspace Sync",
+    subtitle: "Validate enquiries, log records cleanly into Google Sheets or HubSpot, trigger alerts, and keep tracking completely transparent.",
+    badge: "Automation",
     steps: [
-      { title: "Trigger Event", detail: "Form submission or order update captured" },
-      { title: "Schema Validation", detail: "Deterministic field formatting & de-duplication" },
-      { title: "System Sync", detail: "Database updated & staff notified instantly" },
+      { n: "01", title: "Enquiry Trigger", detail: "Webhook or form submission fires reliably" },
+      { n: "02", title: "Field Validation", detail: "Normalizes phone, email, country, and topic tags" },
+      { n: "03", title: "Synced Workspace", detail: "Updates CRM record and notifies owner on WhatsApp" },
     ],
   },
-] as const;
+];
 
 export const HomeAiSection: React.FC = () => {
-  const [activeId, setActiveId] = useState<(typeof AI_MODES)[number]["id"]>("rag");
-  const prefersReducedMotion = useReducedMotion();
-  const activeMode = AI_MODES.find((m) => m.id === activeId) || AI_MODES[0];
-
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-[#E4E4E7]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-        <RevealGroup className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-              <span>AI Solutions Showcase</span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] leading-[1.12]">
-              Your business knowledge, connected to useful AI.
-            </h2>
-
-            <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
-              Explore custom knowledge assistants, bounded AI agents, and automated workflows designed around approved company data and clear human handover.
-            </p>
-
-            {/* Interactive Tab Switcher */}
-            <div className="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="AI Solution Workflows">
-              {AI_MODES.map((m) => {
-                const Icon = m.icon;
-                const active = m.id === activeId;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveId(m.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all duration-150 focus-ring ${
-                      active
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-sm"
-                        : "bg-[#FAFAFC] text-[#475569] border-[#E4E4E7] hover:bg-[#EFF6FF] hover:text-[#2563EB] hover:border-[#DBEAFE]"
-                    }`}
-                  >
-                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{m.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="pt-2">
-              <Link to="/ai-solutions" className="btn-primary px-6 py-3 text-sm group">
-                <span>Explore 12 AI Solution Examples</span>
-                <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
+    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="ai-showcase-heading">
+      <div className="mx-auto max-w-6xl grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-10 items-start">
+        <div className="space-y-5 lg:pt-6">
+          <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
+            AI Solutions Architecture
+          </p>
+          <Lettering
+            as="h2"
+            id="ai-showcase-heading"
+            size="lg"
+            tone="grape"
+            wobble={0.3}
+            seed="home-ai-h2"
+            className="text-4xl sm:text-5xl"
+          >
+            Your business knowledge, connected to useful AI.
+          </Lettering>
+          <p className="text-lg text-ink-soft leading-relaxed">
+            Custom knowledge assistants, AI agents, and connected automations grounded on{" "}
+            <Annotate type="highlight" color="yellow" seed="ai-sec-hi">
+              your approved documents
+            </Annotate>{" "}
+            — never vague guesses.
+          </p>
+          <div className="pt-2 flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link to="/ai-solutions">
+                <span>Explore AI Catalogue</span>
+                <Icon name="arrow-right" />
               </Link>
-            </div>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/services/ai-agents">
+                <span>AI Service Details</span>
+              </Link>
+            </Button>
           </div>
+        </div>
 
-          {/* Right Interactive Live Pipeline Preview */}
-          <div className="lg:col-span-7 w-full">
-            <div className="rounded-3xl bg-gradient-to-br from-[#FAFAFC] via-[#EFF6FF]/65 to-[#EEF2FF]/75 border border-[#E4E4E7] p-6 sm:p-8 shadow-card">
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E4E4E7]">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] inline-flex items-center gap-1.5">
-                  <Database className="w-3.5 h-3.5" />
-                  Illustrative Workflow
-                </span>
-                <span className="text-xs font-medium text-[#475569] bg-white px-2.5 py-0.5 rounded-full border border-[#E4E4E7]">
-                  Interactive preview
-                </span>
+        {/* Manila File Folder Showcase */}
+        <Folder stock="kraft" defaultValue="rag" className="max-w-none">
+          <FolderTabs aria-label="AI workflow examples">
+            {WORKFLOWS.map((wf) => (
+              <FolderTab key={wf.id} value={wf.id}>
+                {wf.tab}
+              </FolderTab>
+            ))}
+          </FolderTabs>
+
+          {WORKFLOWS.map((wf) => (
+            <FolderContent key={wf.id} value={wf.id} seed={`folder-${wf.id}`} className="space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-script text-3xl font-bold text-ink">{wf.title}</h3>
+                  <p className="text-[15px] text-ink-soft mt-1 leading-relaxed">{wf.subtitle}</p>
+                </div>
+                <Badge tone="teal">{wf.badge}</Badge>
               </div>
 
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeMode.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: MOTION_EASE }}
-                  className="space-y-6"
-                >
-                  <div className="space-y-1.5">
-                    <h3 className="text-xl font-bold text-[#0F172A]">{activeMode.title}</h3>
-                    <p className="text-sm text-[#475569] leading-relaxed">{activeMode.summary}</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {activeMode.steps.map((step, i) => (
-                      <div
-                        key={step.title}
-                        className="p-4 rounded-2xl bg-white border border-[#E4E4E7] shadow-subtle space-y-2.5"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB]">
-                            0{i + 1}
-                          </span>
-                          {i === activeMode.steps.length - 1 ? (
-                            <CheckCircle2 className="w-4 h-4 text-[#2563EB]" />
-                          ) : (
-                            <FileText className="w-4 h-4 text-[#94A3B8]" />
-                          )}
-                        </div>
-                        <div className="text-sm font-bold text-[#0F172A]">{step.title}</div>
-                        <p className="text-xs text-[#475569] leading-relaxed">{step.detail}</p>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </RevealGroup>
+              <div className="grid sm:grid-cols-3 gap-4 pt-1">
+                {wf.steps.map((step) => (
+                  <IndexCard
+                    key={step.n}
+                    tilt={false}
+                    seed={`wf-${wf.id}-${step.n}`}
+                    className="min-h-0 max-w-none px-4 pb-5"
+                  >
+                    <IndexCardHeader className="h-10">
+                      <IndexCardTitle className="text-lg text-ink-you font-type">
+                        Step {step.n}
+                      </IndexCardTitle>
+                    </IndexCardHeader>
+                    <IndexCardContent className="leading-snug space-y-1">
+                      <p className="font-bold text-ink text-sm">{step.title}</p>
+                      <p className="text-xs text-ink-soft">{step.detail}</p>
+                    </IndexCardContent>
+                  </IndexCard>
+                ))}
+              </div>
+            </FolderContent>
+          ))}
+        </Folder>
       </div>
     </section>
   );

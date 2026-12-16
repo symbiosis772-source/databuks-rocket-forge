@@ -1,111 +1,176 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Globe, Layers, Workflow, Cpu } from "lucide-react";
-import { MOTION_EASE, RevealGroup } from "@/components/motion/MotionPrimitives";
-
-const BENTO_SERVICES = [
-  {
-    title: "Web Platforms",
-    path: "/services/website-development",
-    icon: Globe,
-    description:
-      "Fast, editorial websites, landing pages, and e-commerce storefronts structured to convert visitors into qualified enquiries.",
-    examples: "Business sites • Product catalogs • Storefronts",
-  },
-  {
-    title: "Custom Software",
-    path: "/services/app-software-development",
-    icon: Layers,
-    description:
-      "Role-based customer portals, distributor dashboards, and internal ERPs engineered around your team's daily tasks.",
-    examples: "Client portals • Dealer ERPs • Booking tools",
-  },
-  {
-    title: "AI & Automation",
-    path: "/services/business-automation",
-    icon: Workflow,
-    description:
-      "Connect your forms, CRMs, WhatsApp notifications, and RAG document search to eliminate repetitive manual updates.",
-    examples: "CRM routing • Knowledge search • Alerts",
-  },
-  {
-    title: "Product Engineering",
-    path: "/services/ai-agents",
-    icon: Cpu,
-    description:
-      "End-to-end SaaS MVPs, bounded AI agent integrations, and scalable API architecture shipped cleanly with full code handover.",
-    examples: "SaaS MVPs • AI workflows • Clean APIs",
-  },
-];
+import { Lettering } from "@/components/ui/lettering";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Corkboard } from "@/components/ui/corkboard";
+import { Paper } from "@/components/ui/paper";
+import { IndexCard, IndexCardContent, IndexCardFooter, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
+import { StickyNote, StickyNoteContent, StickyNoteFooter, StickyNoteTitle } from "@/components/ui/sticky-note";
+import { Underline } from "@/components/ui/underline";
+import { Ribbon } from "@/components/ui/ribbon";
+import { Badge } from "@/components/ui/badge";
 
 export const HomeServices: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAFC] border-b border-[#E4E4E7]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 space-y-12">
-        <RevealGroup className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="services-heading">
+      <div className="mx-auto max-w-6xl space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-              Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
+            <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
+              Core Capabilities
+            </p>
+            <Lettering
+              as="h2"
+              id="services-heading"
+              size="lg"
+              tone="sky"
+              wobble={0.35}
+              seed="services-title"
+              className="text-4xl sm:text-5xl lg:text-6xl"
+            >
               Four practical ways we build for growth
-            </h2>
-            <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
-              Practical software systems tailored to your business model, without bloated retainers or technical complexity.
+            </Lettering>
+            <p className="text-lg text-ink-soft leading-relaxed">
+              Practical software systems tailored to your business operations — pinned cleanly onto the workboard.
             </p>
           </div>
 
-          <Link
-            to="/services"
-            className="btn-secondary px-5 py-2.5 text-sm shrink-0 group self-start md:self-auto"
+          <Button asChild variant="outline" size="lg" className="shrink-0 self-start md:self-auto">
+            <Link to="/services">
+              <span>Explore All Services</span>
+              <Icon name="arrow-right" />
+            </Link>
+          </Button>
+        </div>
+
+        {/* Tactile Looseleaf Corkboard */}
+        <div className="relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <Corkboard label="Services corkboard" disabled seed="databuks-services-cork" className="h-full min-h-0" />
+          </div>
+
+          <ul
+            role="list"
+            className="relative grid list-none items-stretch gap-7 p-6 sm:p-10 md:grid-cols-2 lg:grid-cols-6"
           >
-            <span>Explore All Services</span>
-            <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
-          </Link>
-        </RevealGroup>
-
-        {/* 4-Column Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {BENTO_SERVICES.map((svc, idx) => {
-            const Icon = svc.icon;
-            return (
-              <motion.div
-                key={svc.title}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: MOTION_EASE }}
-              >
-                <Link
-                  to={svc.path}
-                  className="group card-interactive p-6 h-full flex flex-col justify-between space-y-6"
+            {/* 1. Website Development - Ruled Paper */}
+            <li className="lg:col-span-3">
+              <Link to="/services/website-development" className="block h-full group focus-ring rounded-sm">
+                <Paper
+                  as="article"
+                  stock="paper"
+                  rules="ruled"
+                  tilt={0.35}
+                  fastener="clip"
+                  seed="svc-web"
+                  className="flex h-full flex-col justify-between pt-5 pe-6 pb-7 ps-14 transition-transform duration-150 group-hover:-translate-y-1"
                 >
-                  <div className="space-y-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center transition-colors duration-200 group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB]">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 pr-14">
+                      <span className="font-type text-xs uppercase text-pencil-text">01 / Presence</span>
+                      <Badge tone="sky" size="sm">Websites</Badge>
                     </div>
+                    <h3 className="font-script text-3xl font-bold text-ink leading-tight">
+                      <Underline tone="blue">Website Development</Underline>
+                    </h3>
+                    <p className="text-[16px] leading-7 text-ink-soft">
+                      Fast editorial websites, landing pages, and e-commerce storefronts structured to turn visitors into qualified enquiries.
+                    </p>
+                  </div>
+                  <div className="pt-5 flex items-center justify-between text-sm font-bold text-ink">
+                    <span>Business sites • Storefronts • Enquiry pages</span>
+                    <Icon name="arrow-right" />
+                  </div>
+                </Paper>
+              </Link>
+            </li>
 
-                    <div className="space-y-2">
-                      <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                        {svc.title}
-                      </h3>
-                      <p className="text-sm text-[#475569] leading-relaxed">
-                        {svc.description}
-                      </p>
+            {/* 2. Apps & Custom Software - Index Card */}
+            <li className="lg:col-span-3">
+              <Link to="/services/app-software-development" className="block h-full group focus-ring rounded-sm">
+                <IndexCard
+                  as="article"
+                  flag="tomato"
+                  fastener="pin"
+                  seed="svc-apps"
+                  className="h-full max-w-none min-h-0 transition-transform duration-150 group-hover:-translate-y-1"
+                >
+                  <IndexCardHeader>
+                    <IndexCardTitle className="flex items-center gap-2">
+                      <span>Apps &amp; Custom Software</span>
+                    </IndexCardTitle>
+                    <Badge tone="marker" size="sm">02 / Systems</Badge>
+                  </IndexCardHeader>
+                  <IndexCardContent className="pt-2 space-y-2 leading-7">
+                    <p className="text-ink-soft">
+                      Role-based customer portals, distributor dashboards, booking tools, and internal ERPs built directly around your team&rsquo;s daily workflow.
+                    </p>
+                  </IndexCardContent>
+                  <IndexCardFooter className="pt-4 font-bold text-ink">
+                    <span>Client portals • Dealer ERPs • Booking tools</span>
+                    <Icon name="arrow-right" />
+                  </IndexCardFooter>
+                </IndexCard>
+              </Link>
+            </li>
+
+            {/* 3. Business Automation - Graph Paper */}
+            <li className="lg:col-span-4">
+              <Link to="/services/business-automation" className="block h-full group focus-ring rounded-sm">
+                <Paper
+                  as="article"
+                  stock="graph"
+                  rules="graph"
+                  tilt={-0.3}
+                  tape="top"
+                  tapeKind="washi-dots"
+                  seed="svc-auto"
+                  className="flex h-full flex-col justify-between p-6 sm:p-8 transition-transform duration-150 group-hover:-translate-y-1"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-type text-xs uppercase text-pencil-text">03 / Workflows</span>
+                      <Ribbon variant="flag" tone="lemon" size="sm">Save hours weekly</Ribbon>
                     </div>
+                    <h3 className="font-script text-3xl font-bold text-ink">
+                      Automation &amp; Integrations
+                    </h3>
+                    <p className="text-[16px] leading-relaxed text-ink-soft max-w-xl">
+                      Connect website forms, CRMs, spreadsheets, WhatsApp alerts, and recurring status reports so updates never wait on copy-paste work.
+                    </p>
                   </div>
+                  <div className="pt-6 flex items-center justify-between text-sm font-bold text-ink border-t border-dashed border-pencil-mark mt-5">
+                    <span>CRM routing • Invoice sync • Escalation alerts</span>
+                    <Icon name="arrow-right" />
+                  </div>
+                </Paper>
+              </Link>
+            </li>
 
-                  <div className="pt-4 border-t border-[#E4E4E7] flex items-center justify-between gap-2 text-xs">
-                    <span className="text-[#475569] font-medium leading-snug">{svc.examples}</span>
-                    <ArrowRight className="w-4 h-4 text-[#2563EB] shrink-0 btn-arrow-shift" />
-                  </div>
-                </Link>
-              </motion.div>
-            );
-          })}
+            {/* 4. AI Agents & RAG - Pinned Sticky Note */}
+            <li className="lg:col-span-2">
+              <Link to="/services/ai-agents" className="block h-full group focus-ring rounded-sm">
+                <StickyNote
+                  as="article"
+                  color="green"
+                  fastener="pin"
+                  done
+                  seed="svc-ai"
+                  className="w-full h-full min-h-[15rem] transition-transform duration-150 group-hover:-translate-y-1"
+                >
+                  <StickyNoteTitle>AI Agents &amp; RAG</StickyNoteTitle>
+                  <StickyNoteContent className="text-lg pt-1">
+                    Grounded knowledge search, document triage &amp; safe human handover.
+                  </StickyNoteContent>
+                  <StickyNoteFooter className="flex items-center justify-between font-bold text-ink">
+                    <span>Explore AI service</span>
+                    <Icon name="arrow-right" size={16} />
+                  </StickyNoteFooter>
+                </StickyNote>
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

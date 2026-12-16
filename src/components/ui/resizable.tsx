@@ -1,37 +1,77 @@
-import { GripVertical } from "lucide-react";
-import * as ResizablePrimitive from "react-resizable-panels";
+"use client"
 
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import * as ResizablePrimitive from "react-resizable-panels"
 
-const ResizablePanelGroup = ({ className, ...props }: React.ComponentProps<typeof ResizablePrimitive.PanelGroup>) => (
-  <ResizablePrimitive.PanelGroup
-    className={cn("flex h-full w-full data-[panel-group-direction=vertical]:flex-col", className)}
-    {...props}
-  />
-);
+import { Icon } from "@/components/ui/icon"
+import { useInk, useMergedRef } from "@/lib/ink/react"
+import { resizableRecipe } from "@/lib/ink/recipes/resizable-ink"
+import { cn } from "@/lib/utils"
 
-const ResizablePanel = ResizablePrimitive.Panel;
+const SEAM_STATE = [
+  "data-[separator=hover]:[&>svg_[data-layer=hover]]:visible data-[separator=hover]:[&>svg_[data-layer=hover]]:opacity-100",
+  "data-[separator=active]:[&>svg_[data-layer=hover]]:opacity-0 data-[separator=active]:[&>svg_[data-layer=pressed]]:visible data-[separator=active]:[&>svg_[data-layer=pressed]]:opacity-100",
+].join(" ")
 
-const ResizableHandle = ({
+const GroupContext = React.createContext<{ orientation: "horizontal" | "vertical"; disabled: boolean }>({ orientation: "horizontal", disabled: false })
+
+function ResizablePanelGroup({ className, orientation = "horizontal", disabled, style, ...props }: ResizablePrimitive.GroupProps) {
+  const context = React.useMemo(() => ({ orientation, disabled: !!disabled }), [orientation, disabled])
+  return (
+    <GroupContext.Provider value={context}>
+      <ResizablePrimitive.Group
+        data-slot="resizable-panel-group"
+        data-orientation={orientation}
+        orientation={orientation}
+        disabled={disabled}
+        resizeTargetMinimumSize={{ coarse: 37, fine: 24 }}
+        style={{ height: undefined, width: undefined, ...style }}
+        className={cn("flex h-full w-full", className)}
+        {...props}
+      />
+    </GroupContext.Provider>
+  )
+}
+
+function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
+  return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />
+}
+
+function ResizableHandle({
   withHandle,
   className,
+  disabled,
+  elementRef,
+  seed,
+  children,
   ...props
-}: React.ComponentProps<typeof ResizablePrimitive.PanelResizeHandle> & {
-  withHandle?: boolean;
-}) => (
-  <ResizablePrimitive.PanelResizeHandle
-    className={cn(
-      "relative flex w-px items-center justify-center bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 data-[panel-group-direction=vertical]:h-px data-[panel-group-direction=vertical]:w-full data-[panel-group-direction=vertical]:after:left-0 data-[panel-group-direction=vertical]:after:h-1 data-[panel-group-direction=vertical]:after:w-full data-[panel-group-direction=vertical]:after:-translate-y-1/2 data-[panel-group-direction=vertical]:after:translate-x-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 [&[data-panel-group-direction=vertical]>div]:rotate-90",
-      className,
-    )}
-    {...props}
-  >
-    {withHandle && (
-      <div className="z-10 flex h-4 w-3 items-center justify-center rounded-sm border bg-border">
-        <GripVertical className="h-2.5 w-2.5" />
-      </div>
-    )}
-  </ResizablePrimitive.PanelResizeHandle>
-);
+}: ResizablePrimitive.SeparatorProps & {
+  withHandle?: boolean
+  seed?: string | number
+}) {
+  const group = React.useContext(GroupContext)
+  const line = group.orientation === "horizontal" ? "vertical" : "horizontal"
+  const { hostRef, hostProps, node } = useInk({ recipe: resizableRecipe, params: { line, grip: !!withHandle, disabled: !!(disabled ?? group.disabled) }, kind: "seam", seed, still: true })
+  return (
+    <ResizablePrimitive.Separator
+      data-slot="resizable-handle"
+      disabled={disabled}
+      elementRef={useMergedRef<HTMLDivElement>(hostRef, elementRef)}
+      {...(node ? hostProps : {})}
+      className={cn("relative isolate flex shrink-0 items-center justify-center", line === "vertical" ? "w-2" : "h-2", SEAM_STATE, className)}
+      {...props}
+    >
+      {node}
+      {withHandle ? (
+        <div data-slot="resizable-handle-grip" className="pointer-events-none z-10 flex items-center justify-center">
+          <Icon name="grip-vertical" size={14} className={line === "horizontal" ? "rotate-90" : undefined} />
+        </div>
+      ) : null}
+      {children}
+    </ResizablePrimitive.Separator>
+  )
+}
 
-export { ResizablePanelGroup, ResizablePanel, ResizableHandle };
+export { ResizableHandle, ResizablePanel, ResizablePanelGroup }
+export { useDefaultLayout, useGroupRef, usePanelRef } from "react-resizable-panels"
+export type { GroupImperativeHandle, Layout, LayoutStorage, PanelImperativeHandle } from "react-resizable-panels"

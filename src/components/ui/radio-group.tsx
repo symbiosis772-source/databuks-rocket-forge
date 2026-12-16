@@ -1,36 +1,71 @@
-import * as React from "react";
-import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
-import { Circle } from "lucide-react";
+"use client"
 
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 
-const RadioGroup = React.forwardRef<
-  React.ElementRef<typeof RadioGroupPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>
->(({ className, ...props }, ref) => {
-  return <RadioGroupPrimitive.Root className={cn("grid gap-2", className)} {...props} ref={ref} />;
-});
-RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
+import { useInk, useMergedRef } from "@/lib/ink/react"
+import { REVEAL_DASH, REVEAL_WHEN_CHECKED, markTouched } from "@/lib/ink/recipes/draw-on-ink"
+import { radioRecipe } from "@/lib/ink/recipes/radio-group-ink"
+import { cn } from "@/lib/utils"
 
-const RadioGroupItem = React.forwardRef<
-  React.ElementRef<typeof RadioGroupPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item>
->(({ className, ...props }, ref) => {
+const RadioGroupContext = React.createContext({ invalid: false, disabled: false })
+
+function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
+  const invalid = props["aria-invalid"] === true || props["aria-invalid"] === "true"
+  const group = React.useMemo(() => ({ invalid, disabled: !!props.disabled }), [invalid, props.disabled])
+  return (
+    <RadioGroupContext.Provider value={group}>
+      <RadioGroupPrimitive.Root
+        data-slot="radio-group"
+        className={cn("grid gap-3 data-[orientation=horizontal]:flex data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-x-6", className)}
+        {...props}
+      />
+    </RadioGroupContext.Provider>
+  )
+}
+
+function RadioGroupItem({
+  className,
+  seed,
+  disabled,
+  ref,
+  onClickCapture,
+  ...props
+}: React.ComponentProps<typeof RadioGroupPrimitive.Item> & {
+  seed?: string | number
+}) {
+  const group = React.useContext(RadioGroupContext)
+  const invalid = props["aria-invalid"] === true || props["aria-invalid"] === "true" || (group.invalid && props["aria-invalid"] === undefined)
+  const off = !!disabled || group.disabled
+  const { hostRef, hostProps, node } = useInk({ recipe: radioRecipe, params: { disabled: off, invalid }, kind: "radio", seed })
   return (
     <RadioGroupPrimitive.Item
-      ref={ref}
+      data-slot="radio-group-item"
+      ref={useMergedRef<HTMLButtonElement>(hostRef, ref)}
+      {...hostProps}
+      disabled={disabled}
+      onClickCapture={(e) => {
+        markTouched(e)
+        onClickCapture?.(e)
+      }}
       className={cn(
-        "aspect-square h-4 w-4 rounded-full border border-primary text-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-        className,
+        "peer relative isolate aspect-square size-4 shrink-0 after:absolute after:-inset-2 disabled:cursor-not-allowed",
+        REVEAL_DASH,
+        REVEAL_WHEN_CHECKED,
+        "group-hover/field:[&>svg_[data-layer=hover]]:visible group-hover/field:[&>svg_[data-layer=hover]]:opacity-100",
+        "has-[+[data-slot=label]:hover]:[&>svg_[data-layer=hover]]:visible has-[+[data-slot=label]:hover]:[&>svg_[data-layer=hover]]:opacity-100",
+        "has-[+input+[data-slot=label]:hover]:[&>svg_[data-layer=hover]]:visible has-[+input+[data-slot=label]:hover]:[&>svg_[data-layer=hover]]:opacity-100",
+        className
       )}
       {...props}
     >
-      <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
-        <Circle className="h-2.5 w-2.5 fill-current text-current" />
-      </RadioGroupPrimitive.Indicator>
+      {node}
+      <RadioGroupPrimitive.Indicator
+        data-slot="radio-group-indicator"
+        className="pointer-events-none absolute inset-0 hidden place-content-center leading-none font-bold forced-colors:grid forced-colors:before:content-['●']"
+      />
     </RadioGroupPrimitive.Item>
-  );
-});
-RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName;
+  )
+}
 
-export { RadioGroup, RadioGroupItem };
+export { RadioGroup, RadioGroupItem }

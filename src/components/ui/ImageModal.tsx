@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
-import { X } from "lucide-react";
+import { Paper } from "@/components/ui/paper";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 
 interface ImageModalProps {
   isOpen: boolean;
@@ -34,37 +36,44 @@ export const ImageModal: React.FC<ImageModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-[#0F172A]/60 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 md:p-8"
+      style={{ background: "var(--ll-overlay-dim)" }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={imageAlt}
     >
-      <div
-        className="relative max-w-5xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#E4E4E7]"
+      <Paper
+        stock="photo"
+        tape="both"
+        tapeKind="masking"
+        tilt={0.35}
+        seed={`modal-${imageAlt}`}
+        className="relative w-full max-w-5xl p-4 sm:p-6 animate-sheet-drop"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-4 py-3 bg-[#FAFAFC] text-[#0F172A] border-b border-[#E4E4E7]">
-          <p className="text-sm font-medium truncate pr-4">
+        <div className="flex items-center justify-between gap-4 pb-3 border-b border-line-soft">
+          <p className="font-script text-2xl font-bold text-ink truncate">
             {caption || imageAlt}
           </p>
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon-sm"
             onClick={onClose}
-            className="p-1.5 text-[#475569] hover:text-[#0F172A] hover:bg-[#EFF6FF] rounded-lg transition-colors focus-ring"
-            aria-label="Close modal"
+            aria-label="Close preview"
           >
-            <X className="w-5 h-5" />
-          </button>
+            <Icon name="x" />
+          </Button>
         </div>
-        <div className="p-2 md:p-4 bg-[#FAFAFC] flex items-center justify-center max-h-[80vh] overflow-auto">
+        <div className="mt-4 flex items-center justify-center max-h-[75vh] overflow-auto bg-paper-shade/40 p-2 rounded-sm">
           <img
             src={imageSrc}
             alt={imageAlt}
-            className="w-auto h-auto max-w-full max-h-[75vh] object-contain rounded-lg"
+            className="w-auto h-auto max-w-full max-h-[70vh] object-contain"
           />
         </div>
-      </div>
+      </Paper>
     </div>
   );
 };

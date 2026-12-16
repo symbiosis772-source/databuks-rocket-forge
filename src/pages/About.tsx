@@ -1,141 +1,129 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import { ArrowRight, CheckCircle2, ShieldCheck, Globe, Code2, Cpu, MapPin } from "lucide-react";
+import SEO from "@/components/SEO";
 import { siteConfig } from "@/config/siteConfig";
-import { RevealGroup } from "@/components/motion/MotionPrimitives";
-import AboutStudioAnimation from "@/components/animations/AboutStudioAnimation";
+import { useInquiry } from "@/context/InquiryContext";
+import { Paper } from "@/components/ui/paper";
+import { Lettering } from "@/components/ui/lettering";
+import { Notebook, NotebookPage, NotebookTitle } from "@/components/ui/notebook";
+import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/sticky-note";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Mascot } from "@/components/ui/mascot";
+import { Receipt, ReceiptHeader, ReceiptLine, ReceiptLines, ReceiptTotal } from "@/components/ui/receipt";
+import FinalCtaSection from "@/components/home/FinalCtaSection";
 
 export const About: React.FC = () => {
+  const { openInquiry } = useInquiry();
+
   return (
-    <>
-      <Helmet>
-        <title>About DataBuks — Software Development &amp; AI Studio</title>
-        <meta
-          name="description"
-          content="Based in Nagpur, India and working worldwide. DataBuks builds dependable websites, portals, business automation, and AI systems with direct engineer communication."
-        />
-        <link rel="canonical" href="https://databuks.org/about" />
-      </Helmet>
+    <div className="pb-6">
+      <SEO
+        title="About DataBuks — Software & AI Studio in Nagpur, Worldwide"
+        description="Learn how DataBuks Technology Services builds reliable websites, custom applications, and AI workflows for businesses worldwide."
+        path="/about"
+      />
 
-      <main className="min-h-screen bg-[#FAFAFC] text-[#0F172A]">
-        <section className="bg-gradient-to-b from-white to-[#EFF6FF]/45 border-b border-[#E4E4E7] py-16 md:py-24">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <RevealGroup className="max-w-3xl space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>Nagpur, India • Working Worldwide</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A]">
-                A practical software &amp; AI engineering studio.
-              </h1>
-
-              <p className="text-lg sm:text-xl text-[#475569] leading-relaxed">
-                We help businesses and founders replace manual workflows, modernize their digital presence, and ship custom software that works reliably.
+      {/* Hero Paper Sheet */}
+      <div className="px-3 sm:px-6 pt-4 pb-8">
+        <Paper
+          as="section"
+          stock="paper"
+          tape="both"
+          tapeKind="washi-dots"
+          tilt={false}
+          seed="about-hero"
+          className="mx-auto max-w-6xl px-6 pt-10 pb-12 sm:px-12"
+        >
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-8 items-center">
+            <div className="space-y-4">
+              <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-pencil-text">
+                About DataBuks • Founded in Nagpur, India
               </p>
-            </RevealGroup>
-          </div>
-        </section>
-
-        <section className="py-16 md:py-20">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7 space-y-6">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">Why DataBuks exists.</h2>
-              <p className="text-[#475569] leading-relaxed">
-                Many growing businesses find themselves stuck between two poor choices: large agencies with layers of non-technical account managers and bloated retainers, or rigid off-the-shelf software packages that force teams into awkward workarounds.
+              <Lettering
+                as="h1"
+                size="xl"
+                tone="marker"
+                wobble={0.35}
+                seed="about-h1"
+                className="text-4xl sm:text-6xl leading-[1.0]"
+              >
+                An engineering studio built for practical business software.
+              </Lettering>
+              <p className="max-w-2xl text-lg text-ink-soft leading-relaxed">
+                {siteConfig.brand.legalName} partners with founders, SMEs, and growing enterprises worldwide to build websites, custom applications, automations, and grounded AI systems.
               </p>
-              <p className="text-[#475569] leading-relaxed">
-                DataBuks provides a direct alternative. You speak directly with the developers and designers building your system. We listen to how you handle enquiries, orders and internal workflows, and deliver dependable software shaped around those tasks.
-              </p>
-
-              <h3 className="text-xl font-bold text-[#0F172A] pt-3">Who we work with.</h3>
-              <p className="text-[#475569] leading-relaxed">
-                We work with growing companies, B2B distributors, education providers, service firms, and founders worldwide launching digital products or modernising operations.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                {[
-                  "Distributors needing order & partner portals",
-                  "Service firms replacing dated websites",
-                  "E-commerce brands building clean storefronts",
-                  "Founders launching custom web applications",
-                  "Teams automating CRM & enquiry routing",
-                  "Organisations adding grounded AI search",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-2.5 bg-white p-4 rounded-xl border border-[#E4E4E7] text-sm text-[#0F172A] shadow-subtle"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </div>
-                ))}
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Button type="button" size="lg" onClick={() => openInquiry("Website Development")}>
+                  <span>Work With Us</span>
+                  <Icon name="arrow-right" />
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link to="/portfolio">
+                    <span>See Real Client Work</span>
+                  </Link>
+                </Button>
               </div>
             </div>
 
-            <div className="lg:col-span-5 space-y-6">
-              <AboutStudioAnimation />
+            <div className="flex justify-center">
+              <Mascot pose="write" size={168} />
+            </div>
+          </div>
+        </Paper>
+      </div>
 
-              <div className="card-surface p-6 sm:p-7 space-y-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] block">
-                  How We Work
-                </span>
-                <div className="space-y-4">
-                  {siteConfig.workingPractices.map((practice) => (
-                    <div
-                      key={practice.title}
-                      className="border-b border-[#E4E4E7] pb-3 last:border-b-0 last:pb-0"
-                    >
-                      <h4 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
-                        <span>{practice.title}</span>
-                      </h4>
-                      <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
-                        {practice.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+      {/* Spiral Notebook Story + Principles */}
+      <section className="px-3 sm:px-6 py-6">
+        <div className="mx-auto max-w-6xl grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 items-start">
+          <Notebook binding="spiral" pages={2} tone="sky" seed="about-nb">
+            <NotebookPage className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                <NotebookTitle>Why we work this way</NotebookTitle>
+                <Badge tone="lemon" size="sm">Nagpur → Global</Badge>
               </div>
-            </div>
-          </div>
-        </section>
 
-        <section className="py-14 bg-white border-t border-[#E4E4E7]">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#FAFAFC] border border-[#E4E4E7] space-y-2">
-              <Globe className="w-6 h-6 text-[#2563EB]" />
-              <h3 className="font-bold text-lg text-[#0F172A]">Global Reach</h3>
-              <p className="text-sm text-[#475569]">
-                Serving clients in India and worldwide across time zones in English and Hindi.
+              <p className="text-[16px] leading-7 text-ink-soft">
+                Too many business software projects fail because agencies hide behind vague retainers, confusing jargon, and generic templates that do not match how a team actually works.
               </p>
-            </div>
-            <div className="p-6 rounded-2xl bg-[#FAFAFC] border border-[#E4E4E7] space-y-2">
-              <Code2 className="w-6 h-6 text-[#2563EB]" />
-              <h3 className="font-bold text-lg text-[#0F172A]">Full Ownership</h3>
-              <p className="text-sm text-[#475569]">
-                Repositories, cloud accounts, and deployed software remain 100% under your control.
+              <p className="text-[16px] leading-7 text-ink-soft">
+                We take the opposite approach: map the workflow first, agree on written scope upfront, build in clean modular sprints, and hand over complete code ownership without ongoing agency lock-in.
               </p>
-            </div>
-            <div className="p-6 rounded-2xl bg-[#FAFAFC] border border-[#E4E4E7] space-y-2">
-              <Cpu className="w-6 h-6 text-[#2563EB]" />
-              <h3 className="font-bold text-lg text-[#0F172A]">Applied AI &amp; R&amp;D</h3>
-              <p className="text-sm text-[#475569]">
-                Building custom RAG workflows plus our upcoming Sales &amp; Voice Agent products.
+              <p className="text-[16px] leading-7 text-ink-soft">
+                From our engineering studio in Nagpur, Maharashtra, we serve clients across India, the UK, the UAE, Singapore, Europe, and North America — with direct communication in English and Hindi.
               </p>
-            </div>
-          </div>
+            </NotebookPage>
+          </Notebook>
 
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 pt-10 flex justify-center">
-            <Link to="/contact" className="btn-primary px-7 py-3.5 text-sm sm:text-base group">
-              <span>Discuss Your Project</span>
-              <ArrowRight className="w-4 h-4 btn-arrow-shift" />
-            </Link>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-6">
+            <StickyNote color="yellow" fastener="pin" seed="about-val-1" className="w-full min-h-0">
+              <StickyNoteTitle>Direct Engineering</StickyNoteTitle>
+              <StickyNoteContent className="text-base leading-snug pt-1">
+                You speak directly with the engineers scoping, designing, and shipping your system — no middle-layer game of telephone.
+              </StickyNoteContent>
+            </StickyNote>
+
+            <Receipt seed="about-receipt" className="w-full max-w-none">
+              <ReceiptHeader>
+                <span className="font-script text-2xl font-bold">Studio Commitments</span>
+              </ReceiptHeader>
+              <ReceiptLines>
+                <ReceiptLine price="Yes">Written scope upfront</ReceiptLine>
+                <ReceiptLine price="Yes">No hidden retainers</ReceiptLine>
+                <ReceiptLine price="Yes">Full source ownership</ReceiptLine>
+                <ReceiptLine price="Yes">AI grounded on real docs</ReceiptLine>
+              </ReceiptLines>
+              <ReceiptTotal label="Zero guesswork" circled="blue">
+                100%
+              </ReceiptTotal>
+            </Receipt>
           </div>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+
+      <FinalCtaSection />
+    </div>
   );
 };
 

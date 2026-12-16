@@ -1,143 +1,50 @@
-﻿import React from "react";
-import { motion } from "framer-motion";
-import { Mic, CheckCircle2, RotateCcw, Volume2 } from "lucide-react";
-import { MOTION_EASE, useArtworkPlayback } from "@/components/motion/MotionPrimitives";
+import React from "react";
+import { Paper } from "@/components/ui/paper";
+import { Badge } from "@/components/ui/badge";
+import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/sticky-note";
+import { Icon } from "@/components/ui/icon";
 
 export const VoiceAgentProductAnimation: React.FC = () => {
-  const { containerRef, step, isSettled, isPaused, prefersReducedMotion, replay } =
-    useArtworkPlayback(4, 900);
-
-  const waveformBars = [14, 28, 42, 22, 46, 30, 18, 40, 52, 34, 20, 44, 24, 14];
-  const waveActive = !prefersReducedMotion && !isPaused && !isSettled && step >= 1;
-
+  const bars = [14, 24, 34, 18, 38, 26, 20, 32, 16, 28, 22, 14];
   return (
-    <div
-      ref={containerRef}
-      className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-5 sm:p-6 shadow-card space-y-4 transition-colors duration-200"
-    >
-      <div className="flex items-center justify-between pb-3 border-b border-[#E4E4E7]">
-        <div className="flex items-center gap-2">
-          <Mic className="w-4 h-4 text-[#2563EB]" />
-          <span className="text-xs font-bold text-[#0F172A]">
-            Customizable Voice Conversation Flow
-          </span>
+    <Paper stock="graph" rules="graph" tape="top" tilt={-0.3} seed="voice-agent-concept" className="p-5 sm:p-6 space-y-4">
+      <div className="flex items-center justify-between border-b border-dashed border-pencil-mark pb-2">
+        <span className="font-type text-xs uppercase text-pencil-text">Customizable Voice Flow</span>
+        <Badge tone="tangerine" size="sm">Concept preview</Badge>
+      </div>
+
+      {/* Hand-drawn Ink Waveform Strip */}
+      <div className="p-4 rounded-sm bg-slip border border-dashed border-pencil-mark flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2 text-ink font-bold text-sm shrink-0">
+          <Icon name="mic" size={18} />
+          <span>Voice dialogue</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#E4E4E7]">
-            Concept preview
-          </span>
-          <button
-            type="button"
-            onClick={replay}
-            className="p-1.5 rounded-lg text-[#475569] hover:text-[#2563EB] hover:bg-[#EFF6FF] transition-colors focus-ring"
-            title="Replay conversation"
-            aria-label="Replay Voice Agent preview"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
+        <div className="flex items-center gap-1.5 h-10" aria-hidden="true">
+          {bars.map((h, i) => (
+            <span
+              key={i}
+              className="w-1.5 rounded-full bg-marker inline-block"
+              style={{ height: `${h}px` }}
+            />
+          ))}
         </div>
       </div>
 
-      {/* Warm Beige & Maroon Stage */}
-      <div className="relative bg-[#FAFAFC] rounded-xl p-4 sm:p-5 border border-[#E4E4E7] space-y-4 overflow-hidden">
-        {/* Waveform Visualization */}
-        <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex flex-col items-center justify-center space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#475569]">
-            <Volume2 className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span>
-              {waveActive ? "Sample voice interaction active" : "Conversation completed"}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-center gap-1.5 h-12 w-full max-w-xs" aria-hidden="true">
-            {waveformBars.map((height, idx) => (
-              <motion.div
-                key={idx}
-                animate={
-                  waveActive
-                    ? {
-                        height: [12, height, 14],
-                        opacity: [0.55, 1, 0.6],
-                      }
-                    : { height: Math.max(10, Math.round(height * 0.42)), opacity: 0.75 }
-                }
-                transition={{
-                  repeat: waveActive ? Infinity : 0,
-                  repeatType: "reverse",
-                  duration: 0.5 + (idx % 4) * 0.12,
-                  delay: idx * 0.04,
-                }}
-                className={`w-1.5 rounded-full ${
-                  idx % 2 === 0
-                    ? "bg-[#2563EB]"
-                    : "bg-[#2563EB]"
-                }`}
-                style={{
-                  height: prefersReducedMotion ? Math.max(10, Math.round(height * 0.42)) : undefined,
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Sample Conversation Steps */}
-        <div className="space-y-2.5">
-          <motion.div
-            initial={false}
-            animate={{ opacity: step >= 1 || step === 0 || prefersReducedMotion ? 1 : 0.5 }}
-            transition={{ duration: 0.35, ease: MOTION_EASE }}
-            className="p-3 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] text-xs space-y-1"
-          >
-            <div className="flex items-center justify-between text-[10px] font-semibold text-[#2563EB]">
-              <span>Caller question (sample)</span>
-            </div>
-            <p className="text-[#0F172A]">
-              &ldquo;Hi, I'd like to book an appointment for a product walkthrough next Tuesday.&rdquo;
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={false}
-            animate={{
-              opacity: step >= 2 || prefersReducedMotion ? 1 : 0.5,
-              y: step >= 2 || prefersReducedMotion ? 0 : 4,
-            }}
-            transition={{ duration: 0.35, ease: MOTION_EASE }}
-            className="p-3 rounded-xl bg-[#FAFAFC] border border-[#E4E4E7] text-xs space-y-1"
-          >
-            <div className="flex items-center justify-between text-[10px] font-semibold text-[#475569]">
-              <span>Voice assistant response (sample)</span>
-            </div>
-            <p className="text-[#0F172A]">
-              &ldquo;Tuesday afternoon has open slots. Would 2:00 PM work for your team, or would you prefer to speak with a specialist first?&rdquo;
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={false}
-            animate={{
-              opacity: step >= 4 || prefersReducedMotion ? 1 : 0.55,
-            }}
-            transition={{ duration: 0.35, ease: MOTION_EASE }}
-            className="p-3 rounded-xl bg-[#FFFFFF] border border-[#DBEAFE] flex items-center justify-between text-xs shadow-subtle"
-          >
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
-              <span className="font-bold text-[#0F172A]">
-                Summary recorded & passed to team
-              </span>
-            </div>
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#2563EB] text-white">
-              Settled
-            </span>
-          </motion.div>
-        </div>
+      <div className="grid sm:grid-cols-2 gap-3">
+        <StickyNote color="yellow" seed="voice-n1" className="w-full min-h-0 pt-5">
+          <StickyNoteTitle className="text-lg">Custom Scripts</StickyNoteTitle>
+          <StickyNoteContent className="text-sm">
+            Configured around your business questions &amp; scheduling prompts.
+          </StickyNoteContent>
+        </StickyNote>
+        <StickyNote color="blue" seed="voice-n2" className="w-full min-h-0 pt-5">
+          <StickyNoteTitle className="text-lg">Clean Escalation</StickyNoteTitle>
+          <StickyNoteContent className="text-sm">
+            Direct transfer path to your team whenever callers need staff help.
+          </StickyNoteContent>
+        </StickyNote>
       </div>
-
-      <p className="text-xs text-[#475569] text-center">
-        Concept preview: Customisation options are discussed and configured around your business conversations.
-      </p>
-    </div>
+    </Paper>
   );
 };
 

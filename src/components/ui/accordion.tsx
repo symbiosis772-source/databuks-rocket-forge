@@ -1,52 +1,151 @@
-import * as React from "react";
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { ChevronDown } from "lucide-react";
+"use client"
 
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { Accordion as AccordionPrimitive } from "radix-ui"
 
-const Accordion = AccordionPrimitive.Root;
+import { Icon } from "@/components/ui/icon"
+import { useInk, useMergedRef } from "@/lib/ink/react"
+import { accordionRuleRecipe, accordionTriggerRecipe } from "@/lib/ink/recipes/accordion-ink"
+import { MARGIN_BRACKET_DRAW, marginBracketRecipe, type MarginBracketParams } from "@/lib/ink/recipes/margin-bracket-ink"
+import { markTouched } from "@/lib/ink/recipes/draw-on-ink"
+import { cn } from "@/lib/utils"
 
-const AccordionItem = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
->(({ className, ...props }, ref) => (
-  <AccordionPrimitive.Item ref={ref} className={cn("border-b", className)} {...props} />
-));
-AccordionItem.displayName = "AccordionItem";
+type BracketKind = MarginBracketParams["kind"] | false
+const BracketContext = React.createContext<BracketKind>("curly")
 
-const AccordionTrigger = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Header className="flex">
-    <AccordionPrimitive.Trigger
-      ref={ref}
-      className={cn(
-        "flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180",
-        className,
-      )}
+const FOLD = `@keyframes ll-accordion-down { from { height: 0; clip-path: inset(0); } to { height: var(--radix-accordion-content-height); clip-path: inset(0); } }
+@keyframes ll-accordion-up { from { height: var(--radix-accordion-content-height); clip-path: inset(0); } to { height: 0; clip-path: inset(0); } }`
+
+const SWIPE = "hover:[&>svg_[data-part=swipe]]:animate-[ll-wipe_var(--ll-dur-sheet)_var(--ll-ease-out)_both]"
+
+function Rule() {
+  const { hostRef, hostProps, node } = useInk({ recipe: accordionRuleRecipe, params: {}, kind: "rule", still: true })
+  return (
+    <span
+      data-slot="accordion-rule"
+      aria-hidden="true"
+      ref={hostRef}
+      {...(node ? hostProps : {})}
+      className="pointer-events-none absolute inset-x-0 bottom-0 block h-2 forced-colors:hidden"
+    >
+      {node}
+    </span>
+  )
+}
+
+function Bracket({ kind }: { kind: Exclude<BracketKind, false> }) {
+  const { hostRef, hostProps, node } = useInk({ recipe: marginBracketRecipe, params: { kind }, kind: "bracket", still: true })
+  return (
+    <span
+      data-slot="accordion-bracket"
+      aria-hidden="true"
+      ref={hostRef}
+      {...(node ? hostProps : {})}
+      className={cn("pointer-events-none absolute inset-y-0 start-0 block w-3.5 forced-colors:hidden", MARGIN_BRACKET_DRAW)}
+    >
+      {node}
+    </span>
+  )
+}
+
+function Accordion({
+  bracket = "curly",
+  onClickCapture,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Root> & {
+  bracket?: BracketKind
+}) {
+  return (
+    <BracketContext.Provider value={bracket}>
+      <style href="ll-accordion" precedence="low">
+        {FOLD}
+      </style>
+      <AccordionPrimitive.Root
+        data-slot="accordion"
+        onClickCapture={(e) => {
+          markTouched(e)
+          onClickCapture?.(e)
+        }}
+        {...props}
+      />
+    </BracketContext.Provider>
+  )
+}
+
+function AccordionItem({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+  return (
+    <AccordionPrimitive.Item
+      data-slot="accordion-item"
+      className={cn("group/accordion-item relative pb-2 last:[&>[data-slot=accordion-rule]]:hidden", className)}
       {...props}
     >
       {children}
-      <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200" />
-    </AccordionPrimitive.Trigger>
-  </AccordionPrimitive.Header>
-));
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
+      <Rule />
+    </AccordionPrimitive.Item>
+  )
+}
 
-const AccordionContent = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Content
-    ref={ref}
-    className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
-    {...props}
-  >
-    <div className={cn("pb-4 pt-0", className)}>{children}</div>
-  </AccordionPrimitive.Content>
-));
+function AccordionTrigger({
+  className,
+  children,
+  seed,
+  ref,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & {
+  seed?: string | number
+}) {
+  const { hostRef, hostProps, node } = useInk({ recipe: accordionTriggerRecipe, params: { disabled: !!props.disabled }, kind: "row", seed, still: true })
+  return (
+    <AccordionPrimitive.Header className="flex">
+      <AccordionPrimitive.Trigger
+        data-slot="accordion-trigger"
+        ref={useMergedRef<HTMLButtonElement>(hostRef, ref)}
+        {...hostProps}
+        className={cn(
+          "group/accordion-trigger relative isolate -mx-2 flex flex-1 items-start justify-between gap-4 px-2 py-3.5 text-start font-hand text-base font-bold transition-[color] disabled:pointer-events-none disabled:text-pencil-text compact:py-2.5 calm:py-2 calm:text-[15px]",
+          "[&_svg:not(.absolute):not([class*='size-'])]:size-4 [&[data-state=open]>[data-chevron]]:rotate-180",
+          SWIPE,
+          className
+        )}
+        {...props}
+      >
+        {node}
+        {children}
+        <Icon name="chevron-down" data-chevron="" size={16} className="pointer-events-none mt-1 shrink-0 transition-transform duration-(--ll-dur-sheet) ease-settle" />
+      </AccordionPrimitive.Trigger>
+    </AccordionPrimitive.Header>
+  )
+}
 
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+const OUTER_PADDING = /^(?:[^\s:]+:)*!?-?(?:p|py|pt|pb)-/
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
+function splitContentClass(className?: string) {
+  const outer: string[] = []
+  const inner: string[] = []
+  for (const token of (className ?? "").split(/\s+/)) {
+    if (!token) continue
+    ;(OUTER_PADDING.test(token) ? outer : inner).push(token)
+  }
+  return { outer: outer.join(" "), inner: inner.join(" ") }
+}
+
+function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+  const bracket = React.useContext(BracketContext)
+  const split = splitContentClass(className)
+  return (
+    <AccordionPrimitive.Content
+      data-slot="accordion-content"
+      className="group/accordion-content text-sm data-[state=closed]:animate-[ll-accordion-up_var(--ll-dur-sheet)_var(--ll-ease-out)] data-[state=open]:animate-[ll-accordion-down_var(--ll-dur-sheet)_var(--ll-ease-out)]"
+      {...props}
+    >
+      <div className={cn("pt-0 pb-4", split.outer)}>
+        <div className={cn("relative in-data-touched:group-data-[state=open]/accordion-content:animate-soak", bracket && "ps-5", split.inner)}>
+          {bracket ? <Bracket kind={bracket} /> : null}
+          {children}
+        </div>
+      </div>
+    </AccordionPrimitive.Content>
+  )
+}
+
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }

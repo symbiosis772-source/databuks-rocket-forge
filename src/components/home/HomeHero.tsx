@@ -1,219 +1,165 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Globe, Layers, Workflow, Bot, CheckCircle2, MapPin } from "lucide-react";
-import { MOTION_EASE } from "@/components/motion/MotionPrimitives";
-import { AmbientSilkCanvas } from "@/components/home/AmbientSilkCanvas";
+import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
+import { Paper } from "@/components/ui/paper";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Lettering } from "@/components/ui/lettering";
+import { Annotate } from "@/components/ui/annotate";
+import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid";
+import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/sticky-note";
+import { IndexCard, IndexCardContent, IndexCardFooter, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
+import { Mascot } from "@/components/ui/mascot";
+import { Sticker } from "@/components/ui/sticker";
+import { Badge } from "@/components/ui/badge";
 
 export const HomeHero: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
   const { openInquiry } = useInquiry();
-  const tiltRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !tiltRef.current) return;
-    if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) return;
-    const rect = tiltRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -py * 7, ry: px * 9 });
-  };
-
-  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
+  const [noteDone, setNoteDone] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FAFAFC] via-[#EFF6FF]/65 to-[#FAFAFC] border-b border-[#E4E4E7] pt-10 pb-16 md:pt-16 md:pb-24">
-      {/* Looping Ambient Light Video */}
-      <video
-        autoPlay={!prefersReducedMotion}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-55"
+    <div className="px-3 sm:px-6 pt-4 pb-8">
+      <Paper
+        as="section"
+        aria-labelledby="hero-title"
+        stock="paper"
+        tilt={false}
+        tape="both"
+        tapeKind="washi-dots"
+        seed="databuks-hero"
+        className="mx-auto max-w-6xl px-6 pt-10 pb-14 sm:px-12 sm:pt-14 sm:pb-16"
       >
-        <source src="/media/hero-ambient-light.webm" type="video/webm" />
-        <source src="/media/hero-ambient-light.mp4" type="video/mp4" />
-      </video>
-
-      {/* Generative 60fps Frosted Silk & Particle Layer */}
-      <AmbientSilkCanvas />
-
-      {/* Soft Pearl Radial Diffusion Overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_25%_30%,rgba(255,255,255,0.75),transparent_70%)]"
-      />
-
-      <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           {/* Left Copy Column */}
-          <div className="lg:col-span-6 space-y-6">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: MOTION_EASE }}
-              className="space-y-5"
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#E4E4E7] shadow-subtle text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-                <span>SOFTWARE &amp; AI STUDIO</span>
-              </div>
-
-              <h1 className="font-heading text-[40px] sm:text-[50px] lg:text-[60px] leading-[1.06] tracking-tight text-[#0F172A] font-extrabold">
-                Websites, apps and AI that{" "}
-                <span className="font-serif italic font-normal text-[#2563EB] underline decoration-[#2563EB]/35 decoration-2 underline-offset-4">
-                  work together.
-                </span>
-              </h1>
-
-              <p className="text-base sm:text-[18px] text-[#475569] leading-[1.65] max-w-xl">
-                DataBuks builds websites, custom software and AI workflows for businesses worldwide.
+          <div className="min-w-0 space-y-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-pencil-text">
+                Software &amp; AI Studio • Worldwide
               </p>
-            </motion.div>
+              <Badge tone="lemon" size="sm">Nagpur → Global</Badge>
+            </div>
 
-            {/* Primary & Secondary CTAs */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: MOTION_EASE }}
-              className="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-1"
+            <Lettering
+              as="h1"
+              id="hero-title"
+              size="xl"
+              tone="marker"
+              wobble={0.35}
+              seed="databuks-hero-h1"
+              className="text-5xl sm:text-6xl lg:text-7xl leading-[0.98]"
             >
-              <button
+              Websites, apps and AI that work together.
+            </Lettering>
+
+            <p className="max-w-xl text-lg sm:text-xl leading-relaxed text-ink-soft">
+              {siteConfig.brand.name} builds{" "}
+              <Annotate type="underline" kind="wavy" color="blue" animate delay={350} seed="hero-ul">
+                websites, custom software
+              </Annotate>{" "}
+              and practical{" "}
+              <Annotate type="highlight" color="yellow" animate delay={750} seed="hero-hi">
+                AI workflows
+              </Annotate>{" "}
+              for businesses and founders worldwide.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <Button
                 type="button"
-                onClick={() => openInquiry("Web Platforms")}
-                className="btn-primary px-7 py-3.5 text-sm sm:text-base group hover:scale-[1.02] active:scale-[0.98]"
+                size="lg"
+                onClick={() => openInquiry("Website Development")}
+                seed="hero-cta-primary"
               >
                 <span>Discuss Your Project</span>
-                <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
-              </button>
+                <Icon name="arrow-right" />
+              </Button>
+              <Button asChild size="lg" variant="outline" seed="hero-cta-work">
+                <Link to="/portfolio">
+                  <Icon name="globe" />
+                  <span>Explore Our Work</span>
+                </Link>
+              </Button>
+            </div>
 
-              <Link
-                to="/portfolio"
-                className="btn-secondary px-6 py-3.5 text-sm sm:text-base"
-              >
-                <span>Explore Our Work</span>
-              </Link>
-            </motion.div>
-
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.45, delay: 0.18 }}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#475569]"
-            >
-              <MapPin className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
-              <span>Based in Nagpur, India. Working worldwide.</span>
-            </motion.p>
+            <p className="pt-1 text-[15px] text-ink-muted">
+              Based in{" "}
+              <Annotate type="circle" color="red" animate delay={1150} seed="hero-nagpur" className="mx-1 font-bold text-ink">
+                Nagpur, India
+              </Annotate>
+              . Written scope &amp; direct engineering handover.
+            </p>
           </div>
 
-          {/* Right Focal Point: Floating Glassmorphic Workspace Showcase with Subtle 3D Tilt */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: MOTION_EASE }}
-            className="lg:col-span-6 w-full"
-            style={{ perspective: "1200px" }}
+          {/* Right Paper & Sticker Collage */}
+          <div
+            className="mx-auto flex max-w-full flex-wrap items-start justify-center gap-6 pt-2 lg:relative lg:block lg:h-[32.5rem] lg:w-full lg:max-w-[27rem] lg:pt-0"
           >
-            <div
-              ref={tiltRef}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={resetTilt}
-              style={{
-                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                transition: "transform 220ms cubic-bezier(0.16, 1, 0.3, 1)",
-              }}
-              className="relative rounded-3xl bg-white/80 backdrop-blur-xl border border-white shadow-elevated p-5 sm:p-7 space-y-5"
+            <Polaroid
+              seed="hero-polaroid"
+              tape="top"
+              tapeKind="washi-stripes"
+              className="w-60 max-w-full lg:absolute lg:start-0 lg:top-0"
             >
-              {/* Subtle Lavender-Blue Ambient Highlight Inside Frame */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-10 -right-10 w-52 h-52 rounded-full bg-gradient-to-br from-[#EFF6FF] to-[#EEF2FF] opacity-80 blur-2xl"
+              <PolaroidImage
+                scene="hills"
+                date="2026"
+                label="Hand-drawn software studio sketch"
+                seed="hero-hills"
               />
+              <PolaroidCaption>shipped for global teams</PolaroidCaption>
+            </Polaroid>
 
-              {/* Glassmorphic Header Chrome */}
-              <div className="relative flex items-center justify-between pb-3.5 border-b border-[#E4E4E7]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
-                  <span className="ml-2 text-xs font-semibold text-[#0F172A]">
-                    Studio Architecture
-                  </span>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-[11px] font-semibold">
-                  Concept preview
-                </span>
-              </div>
+            <StickyNote
+              color="yellow"
+              fastener="pin"
+              done={noteDone}
+              onDoneChange={setNoteDone}
+              doneLabel="Mark checklist item done"
+              seed="hero-todo"
+              className="w-44 lg:absolute lg:start-[14rem] lg:top-16"
+            >
+              <StickyNoteTitle>scope</StickyNoteTitle>
+              <StickyNoteContent className="text-lg">
+                site + portal + CRM webhook synced!
+              </StickyNoteContent>
+            </StickyNote>
 
-              {/* Connected Layer Cards */}
-              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-4 rounded-2xl bg-[#FAFAFC] border border-[#E4E4E7] space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
-                      <Globe className="w-4 h-4" />
-                    </div>
-                    <span className="text-[11px] font-medium text-[#475569]">01 Web &amp; Storefronts</span>
-                  </div>
-                  <div className="text-sm font-bold text-[#0F172A]">Public Web Experience</div>
-                  <div className="space-y-1.5 pt-1">
-                    <div className="h-2 w-5/6 rounded-full bg-[#E2E8F0]" />
-                    <div className="h-2 w-2/3 rounded-full bg-[#DBEAFE]" />
-                  </div>
-                </div>
+            <IndexCard
+              seed="hero-playbook"
+              fastener="clip"
+              flag="sky"
+              hole
+              className="min-h-0 w-64 max-w-full lg:absolute lg:start-6 lg:top-[19.5rem]"
+            >
+              <IndexCardHeader>
+                <IndexCardTitle>How we ship</IndexCardTitle>
+              </IndexCardHeader>
+              <IndexCardContent className="text-base leading-6 space-y-0.5">
+                <p>1. Map the real workflow</p>
+                <p>2. Build &amp; connect tools</p>
+                <p>3. Own your code outright</p>
+              </IndexCardContent>
+              <IndexCardFooter>
+                <span className="ll-num font-type text-xs">card no. 001</span>
+              </IndexCardFooter>
+            </IndexCard>
 
-                <div className="p-4 rounded-2xl bg-[#FAFAFC] border border-[#E4E4E7] space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
-                      <Layers className="w-4 h-4" />
-                    </div>
-                    <span className="text-[11px] font-medium text-[#475569]">02 Portals &amp; ERP</span>
-                  </div>
-                  <div className="text-sm font-bold text-[#0F172A]">Operations Dashboard</div>
-                  <div className="space-y-1.5 pt-1">
-                    <div className="h-2 w-4/5 rounded-full bg-[#2563EB]/25" />
-                    <div className="h-2 w-1/2 rounded-full bg-[#E2E8F0]" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Workflow & AI Strip */}
-              <div className="relative p-4 rounded-2xl bg-gradient-to-r from-[#EFF6FF] to-[#EEF2FF] border border-[#DBEAFE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <Workflow className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-bold text-[#0F172A]">
-                      Connected Enquiry &amp; RAG Pipeline
-                    </div>
-                    <div className="text-[11px] text-[#475569]">
-                      Approved sources → Workflow action → Team handover
-                    </div>
-                  </div>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#DBEAFE] text-[11px] font-semibold text-[#2563EB] self-start sm:self-center">
-                  <Bot className="w-3.5 h-3.5" />
-                  <span>Verified Scope</span>
-                </div>
-              </div>
-
-              {/* Bottom Status Footnote */}
-              <div className="relative flex items-center justify-between text-xs text-[#475569] pt-1">
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#0F172A]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
-                  Full source code &amp; deployment ownership
-                </span>
-                <span className="font-mono text-[11px] text-[#475569]">v1 · Light UI</span>
-              </div>
-            </div>
-          </motion.div>
+            <Mascot
+              pose="wave"
+              size={164}
+              className="h-[164px] w-auto lg:absolute lg:end-0 lg:bottom-0"
+            />
+            <Sticker
+              name="rocket"
+              size={72}
+              rotate={12}
+              className="hidden lg:block lg:absolute lg:-top-3 lg:end-3"
+            />
+          </div>
         </div>
-      </div>
-    </section>
+      </Paper>
+    </div>
   );
 };
 

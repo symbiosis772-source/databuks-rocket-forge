@@ -1,105 +1,114 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
 import { portfolioProjects } from "@/data/portfolioData";
-import { MOTION_EASE, RevealGroup } from "@/components/motion/MotionPrimitives";
+import { Lettering } from "@/components/ui/lettering";
+import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Icon } from "@/components/ui/icon";
+import ImageModal from "@/components/ui/ImageModal";
 
 export const WorkInvitation: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
-  const selected = portfolioProjects.slice(0, 4);
+  const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null);
+  const featured = portfolioProjects.slice(0, 3);
 
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-[#E4E4E7]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 space-y-12">
-        <RevealGroup className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="work-section-heading">
+      <div className="mx-auto max-w-6xl space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-              Selected Work
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
-              Websites, portals and systems we have shipped
-            </h2>
-            <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
-              Verified client deployments with full scope notes, architecture stacks, and live links.
+            <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
+              Selected Client Work
+            </p>
+            <Lettering
+              as="h2"
+              id="work-section-heading"
+              size="lg"
+              tone="teal"
+              wobble={0.3}
+              seed="home-work-h2"
+              className="text-4xl sm:text-5xl"
+            >
+              Websites, portals &amp; systems we&rsquo;ve shipped
+            </Lettering>
+            <p className="text-lg text-ink-soft leading-relaxed">
+              Explore live client software, B2B distributor portals, and publishing platforms built by our team.
             </p>
           </div>
 
-          <Link
-            to="/portfolio"
-            className="btn-secondary px-5 py-2.5 text-sm shrink-0 group self-start md:self-auto"
-          >
-            <span>Explore Full Portfolio (12)</span>
-            <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
-          </Link>
-        </RevealGroup>
+          <Button asChild variant="outline" size="lg" className="shrink-0 self-start md:self-auto">
+            <Link to="/portfolio">
+              <span>Explore Full Portfolio</span>
+              <Icon name="arrow-right" />
+            </Link>
+          </Button>
+        </div>
 
-        {/* Asymmetric Editorial Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {selected.map((proj, idx) => {
-            const colSpan =
-              idx === 0 || idx === 3 ? "md:col-span-7" : "md:col-span-5";
-            return (
-              <motion.article
-                key={proj.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: MOTION_EASE }}
-                className={`${colSpan} group card-interactive overflow-hidden flex flex-col`}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+          {featured.map((project, idx) => (
+            <div key={project.id} className="flex flex-col items-center">
+              <Polaroid
+                as="article"
+                tape="top"
+                tapeKind={idx === 1 ? "masking" : "washi-stripes"}
+                tilt={idx === 0 ? -1.1 : idx === 1 ? 0.6 : 1.0}
+                seed={`work-pol-${project.id}`}
+                className="w-full max-w-sm"
               >
-                <div className="relative h-56 sm:h-64 overflow-hidden bg-[#F1F5F9] border-b border-[#E4E4E7]">
-                  <img
-                    src={proj.image}
-                    alt={proj.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-[11px] font-semibold">
-                        {proj.category}
-                      </span>
-                      <span className="text-xs font-medium text-[#475569]">{proj.industry}</span>
-                    </div>
-                    <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                      {proj.name}
-                    </h3>
-                    <p className="text-sm text-[#475569] leading-relaxed line-clamp-2">
-                      {proj.shortSummary}
-                    </p>
+                <button
+                  type="button"
+                  onClick={() => setModalImage({ src: project.image, alt: project.name })}
+                  className="block w-full text-left cursor-zoom-in focus-ring rounded-sm"
+                  aria-label={`Zoom screenshot of ${project.name}`}
+                >
+                  <PolaroidImage className="aspect-[16/10]">
+                    <img
+                      src={project.image}
+                      alt={`${project.name} screenshot`}
+                      loading="lazy"
+                    />
+                  </PolaroidImage>
+                </button>
+                <PolaroidCaption className="flex-col items-start gap-2 pt-2 text-left w-full">
+                  <div className="flex items-center justify-between w-full gap-2">
+                    <span className="font-script text-2xl font-bold text-ink">{project.name}</span>
+                    <Badge tone="lemon" size="sm">{project.category}</Badge>
                   </div>
-
-                  <div className="flex items-center justify-between pt-3 border-t border-[#E4E4E7]">
+                  <p className="font-hand text-sm font-normal text-ink-soft leading-snug">
+                    {project.tagline}
+                  </p>
+                  <div className="pt-1 flex items-center justify-between w-full">
                     <Link
-                      to={`/portfolio/${proj.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline"
+                      to={`/portfolio/${project.slug}`}
+                      className="text-sm font-bold text-link underline underline-offset-4 hover:ll-swipe inline-flex items-center gap-1"
                     >
-                      <span>View Case Study</span>
-                      <ArrowRight className="w-4 h-4 btn-arrow-shift" />
+                      <span>Read case study</span>
+                      <Icon name="arrow-right" size={14} />
                     </Link>
-
-                    {proj.liveUrl && (
+                    {project.liveUrl && (
                       <a
-                        href={proj.liveUrl}
+                        href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] hover:text-[#0F172A]"
+                        className="text-xs font-type text-ink-muted hover:text-ink underline"
                       >
-                        <span>Live</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        Live site
                       </a>
                     )}
                   </div>
-                </div>
-              </motion.article>
-            );
-          })}
+                </PolaroidCaption>
+              </Polaroid>
+            </div>
+          ))}
         </div>
       </div>
+
+      <ImageModal
+        isOpen={!!modalImage}
+        onClose={() => setModalImage(null)}
+        imageSrc={modalImage?.src || ""}
+        imageAlt={modalImage?.alt || ""}
+      />
     </section>
   );
 };

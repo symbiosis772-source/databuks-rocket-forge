@@ -1,61 +1,119 @@
-import * as React from "react";
-import { OTPInput, OTPInputContext } from "input-otp";
-import { Dot } from "lucide-react";
+"use client"
 
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { OTPInput, OTPInputContext, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 
-const InputOTP = React.forwardRef<React.ElementRef<typeof OTPInput>, React.ComponentPropsWithoutRef<typeof OTPInput>>(
-  ({ className, containerClassName, ...props }, ref) => (
-    <OTPInput
-      ref={ref}
-      containerClassName={cn("flex items-center gap-2 has-[:disabled]:opacity-50", containerClassName)}
-      className={cn("disabled:cursor-not-allowed", className)}
-      {...props}
-    />
-  ),
-);
-InputOTP.displayName = "InputOTP";
+import { Icon } from "@/components/ui/icon"
+import { useInk, useMergedRef } from "@/lib/ink/react"
+import { otpCss, otpSlotRecipe } from "@/lib/ink/recipes/input-otp-ink"
+import { cn } from "@/lib/utils"
 
-const InputOTPGroup = React.forwardRef<React.ElementRef<"div">, React.ComponentPropsWithoutRef<"div">>(
-  ({ className, ...props }, ref) => <div ref={ref} className={cn("flex items-center", className)} {...props} />,
-);
-InputOTPGroup.displayName = "InputOTPGroup";
+const stripSeparators = (pasted: string): string => pasted.replace(/[\s\u2010-\u2015-]+/g, "")
 
-const InputOTPSlot = React.forwardRef<
-  React.ElementRef<"div">,
-  React.ComponentPropsWithoutRef<"div"> & { index: number }
->(({ index, className, ...props }, ref) => {
-  const inputOTPContext = React.useContext(OTPInputContext);
-  const { char, hasFakeCaret, isActive } = inputOTPContext.slots[index];
+const InvalidContext = React.createContext<{ invalid: boolean; disabled: boolean; touched: boolean }>({ invalid: false, disabled: false, touched: false })
 
+function InputOTP({
+  className,
+  containerClassName,
+  invalid,
+  disabled,
+  onChange,
+  pasteTransformer = stripSeparators,
+  ...props
+}: React.ComponentProps<typeof OTPInput> & {
+  containerClassName?: string
+  invalid?: boolean
+}) {
+  const [touched, setTouched] = React.useState(false)
+  const bad = !!invalid || props["aria-invalid"] === true || props["aria-invalid"] === "true"
+  const value = React.useMemo(() => ({ invalid: bad, disabled: !!disabled, touched }), [bad, disabled, touched])
+  return (
+    <InvalidContext.Provider value={value}>
+      <style href="ll-input-otp" precedence="low">
+        {otpCss()}
+      </style>
+      <OTPInput
+        data-slot="input-otp"
+        data-touched={touched ? "" : undefined}
+        aria-invalid={bad || undefined}
+        disabled={disabled}
+        pasteTransformer={pasteTransformer}
+        containerClassName={cn("group/otp flex max-w-full flex-nowrap items-center gap-3 has-disabled:cursor-not-allowed", containerClassName)}
+        className={cn("disabled:cursor-not-allowed", className)}
+        onChange={(v) => {
+          setTouched(true)
+          onChange?.(v)
+        }}
+        {...props}
+      />
+    </InvalidContext.Provider>
+  )
+}
+
+function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="input-otp-group" className={cn("flex min-w-0 items-center gap-1.5 calm:gap-1", className)} {...props} />
+}
+
+function InputOTPSlot({
+  index,
+  className,
+  seed,
+  ref,
+  ...props
+}: React.ComponentProps<"div"> & {
+  index: number
+  seed?: string | number
+}) {
+  const inputOTPContext = React.useContext(OTPInputContext)
+  const { invalid, disabled, touched } = React.useContext(InvalidContext)
+  const { char, hasFakeCaret, isActive, placeholderChar } = inputOTPContext?.slots[index] ?? {}
+  const { hostRef, hostProps, node } = useInk({
+    recipe: otpSlotRecipe,
+    params: { invalid, disabled, active: !!isActive, filled: !!char },
+    kind: "field",
+    seed,
+    still: true,
+  })
   return (
     <div
-      ref={ref}
+      data-slot="input-otp-slot"
+      data-active={isActive}
+      data-filled={char ? "true" : undefined}
+      data-focus-visible={isActive ? "" : undefined}
+      data-invalid={invalid ? "" : undefined}
+      ref={useMergedRef<HTMLDivElement>(hostRef, ref)}
+      {...hostProps}
       className={cn(
-        "relative flex h-10 w-10 items-center justify-center border-y border-r border-input text-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md",
-        isActive && "z-10 ring-2 ring-ring ring-offset-background",
-        className,
+        "relative isolate flex h-12 w-10 min-w-6 items-center justify-center font-script text-[1.75rem] leading-none font-semibold text-(--ll-input-ink) select-none compact:h-10 compact:w-9 calm:h-9 calm:w-8 calm:text-2xl",
+        "data-[active=true]:z-10 forced-colors:border forced-colors:border-[CanvasText]",
+        disabled && "text-pencil-text",
+        className
       )}
       {...props}
     >
-      {char}
+      {node}
+      {char ? (
+        <span key={char} className={cn(touched && "animate-pop")}>
+          {char}
+        </span>
+      ) : (
+        placeholderChar && <span className="text-(--ll-placeholder)">{placeholderChar}</span>
+      )}
       {hasFakeCaret && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="animate-caret-blink h-4 w-px bg-foreground duration-1000" />
-        </div>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <span data-part="caret" />
+        </span>
       )}
     </div>
-  );
-});
-InputOTPSlot.displayName = "InputOTPSlot";
+  )
+}
 
-const InputOTPSeparator = React.forwardRef<React.ElementRef<"div">, React.ComponentPropsWithoutRef<"div">>(
-  ({ ...props }, ref) => (
-    <div ref={ref} role="separator" {...props}>
-      <Dot />
+function InputOTPSeparator({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="input-otp-separator" role="separator" className={cn("shrink-0 text-ink-soft", className)} {...props}>
+      <Icon name="minus" size={20} />
     </div>
-  ),
-);
-InputOTPSeparator.displayName = "InputOTPSeparator";
+  )
+}
 
-export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };
+export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS }

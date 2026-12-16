@@ -1,57 +1,48 @@
-﻿import { Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
-import { Home, Compass, Phone } from "lucide-react";
+import React from "react";
+import { Link } from "react-router-dom";
+import SEO from "@/components/SEO";
+import { Paper } from "@/components/ui/paper";
+import { Lettering } from "@/components/ui/lettering";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Mascot } from "@/components/ui/mascot";
 
-export const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: Non-existent route accessed:", location.pathname);
-  }, [location.pathname]);
-
+const NotFound: React.FC = () => {
   return (
-    <>
-      <Helmet>
-        <title>Page Not Found — DataBuks</title>
-        <meta name="robots" content="noindex, follow" />
-      </Helmet>
-
-      <main className="min-h-[70vh] flex items-center justify-center bg-[#FAFAFC] py-16 px-5 text-[#0F172A] transition-colors duration-200">
-        <div className="max-w-md w-full bg-[#FFFFFF] rounded-2xl p-8 border border-[#E4E4E7] shadow-card text-center space-y-4">
-          <span className="text-4xl font-extrabold font-mono text-[#2563EB] block">
-            404
-          </span>
-          <h1 className="text-2xl font-bold text-[#0F172A] font-sans tracking-tight">
-            Page Not Found
-          </h1>
-          <p className="text-sm text-[#475569] leading-relaxed">
-            The page you requested at{" "}
-            <code className="px-1.5 py-0.5 bg-[#EFF6FF] rounded text-xs font-mono text-[#0F172A] border border-[#E4E4E7]">
-              {location.pathname}
-            </code>{" "}
-            does not exist or has been relocated.
-          </p>
-
-          <div className="pt-4 border-t border-[#E4E4E7] space-y-2">
-            <Link to="/" className="w-full btn-primary px-4 py-2.5 text-xs">
-              <Home className="w-3.5 h-3.5" />
-              <span>Return to Homepage</span>
+    <div className="px-4 py-16 sm:py-24 flex items-center justify-center">
+      <SEO
+        title="Page Not Found — DataBuks"
+        description="The page you requested could not be found."
+        path="/404"
+      />
+      <Paper
+        stock="paper"
+        edge={{ top: "torn", bottom: "torn" }}
+        tape="top"
+        seed="404-sheet"
+        className="max-w-lg w-full p-8 sm:p-12 text-center space-y-5"
+      >
+        <Mascot pose="oops" size={120} className="mx-auto" />
+        <p className="font-type text-xs uppercase text-pencil-text">404 • Missing sheet</p>
+        <Lettering as="h1" size="lg" tone="marker" seed="404-h1" className="text-5xl">
+          Page not found
+        </Lettering>
+        <p className="text-ink-soft text-base">
+          That page isn&rsquo;t on the desk. Let&rsquo;s take you back to the home sheet.
+        </p>
+        <div className="pt-2 flex flex-wrap justify-center gap-3">
+          <Button asChild size="lg">
+            <Link to="/">
+              <Icon name="house" />
+              <span>Return Home</span>
             </Link>
-            <div className="flex gap-2">
-              <Link to="/services" className="flex-1 btn-secondary px-3 py-2 text-xs">
-                <Compass className="w-3.5 h-3.5 text-[#2563EB]" />
-                <span>Services</span>
-              </Link>
-              <Link to="/contact" className="flex-1 btn-secondary px-3 py-2 text-xs">
-                <Phone className="w-3.5 h-3.5 text-[#2563EB]" />
-                <span>Contact</span>
-              </Link>
-            </div>
-          </div>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link to="/contact">Contact Us</Link>
+          </Button>
         </div>
-      </main>
-    </>
+      </Paper>
+    </div>
   );
 };
 

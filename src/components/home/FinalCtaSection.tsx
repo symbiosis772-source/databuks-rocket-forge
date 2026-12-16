@@ -1,51 +1,67 @@
 import React from "react";
-import { ArrowRight, MessageSquare } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
-import { RevealGroup } from "@/components/motion/MotionPrimitives";
 import { useInquiry } from "@/context/InquiryContext";
+import { Ticket, TicketBody, TicketDescription, TicketNumber, TicketStub } from "@/components/ui/ticket";
+import { Lettering } from "@/components/ui/lettering";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Mascot } from "@/components/ui/mascot";
+import { Sticker } from "@/components/ui/sticker";
 
 export const FinalCtaSection: React.FC = () => {
   const { openInquiry } = useInquiry();
 
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAFC]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-        <RevealGroup className="rounded-3xl bg-gradient-to-br from-[#EFF6FF] via-white to-[#EEF2FF] border border-[#DBEAFE] p-8 sm:p-12 md:p-14 shadow-card flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-3 max-w-2xl">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-              Ready to Build
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
-              Let&apos;s build software that{" "}
-              <span className="font-serif italic font-normal text-[#2563EB]">
-                actually moves your business.
-              </span>
-            </h2>
-            <p className="text-base text-[#475569] leading-relaxed">
-              Share your requirements directly with our engineering team. English and Hindi consultations available worldwide.
+    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="final-cta-heading">
+      <div className="relative mx-auto max-w-4xl">
+        <Ticket stock="index-card" stubWidth={128} seed="cta-ticket" className="max-w-none w-full">
+          <TicketBody className="gap-3 px-6 py-8 sm:px-10 sm:py-10">
+            <TicketDescription className="font-type uppercase tracking-wider text-xs text-pencil-text">
+              Admit one new project
+            </TicketDescription>
+            <Lettering
+              as="h2"
+              id="final-cta-heading"
+              size="md"
+              tone="marker"
+              wobble={0.35}
+              seed="cta-title"
+              className="text-4xl sm:text-5xl lg:text-6xl text-start"
+            >
+              Let&rsquo;s build something useful for your business.
+            </Lettering>
+            <p className="max-w-xl font-hand text-lg text-ink-soft leading-relaxed">
+              Share your idea, current workflow bottleneck, or website goals. Talk directly with our engineering team — zero fluff or pushy sales scripts.
             </p>
-          </div>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Button
+                type="button"
+                size="lg"
+                onClick={() => openInquiry("Website Development")}
+              >
+                <span>Discuss Your Project</span>
+                <Icon name="arrow-right" />
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={siteConfig.brand.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <Icon name="message-circle" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </Button>
+            </div>
+          </TicketBody>
+          <TicketStub className="gap-1.5">
+            <Mascot pose="celebrate" size={84} />
+            <TicketNumber>No. 2026</TicketNumber>
+          </TicketStub>
+        </Ticket>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => openInquiry("Web Platforms")}
-              className="btn-primary px-7 py-3.5 text-sm sm:text-base group"
-            >
-              <span>Discuss Your Project</span>
-              <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
-            </button>
-            <a
-              href={siteConfig.brand.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary px-6 py-3.5 text-sm sm:text-base"
-            >
-              <MessageSquare className="w-4 h-4 text-[#2563EB]" aria-hidden="true" />
-              <span>Chat on WhatsApp</span>
-            </a>
-          </div>
-        </RevealGroup>
+        <Sticker
+          name="party-popper"
+          size={76}
+          rotate={-14}
+          className="pointer-events-none hidden sm:block absolute -start-5 -top-8"
+        />
       </div>
     </section>
   );

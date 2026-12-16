@@ -1,109 +1,115 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Bot, Mic, ExternalLink, CheckCircle2 } from "lucide-react";
-import { MOTION_EASE, RevealGroup } from "@/components/motion/MotionPrimitives";
 import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
+import { Notebook, NotebookPage, NotebookTitle } from "@/components/ui/notebook";
+import { Lettering } from "@/components/ui/lettering";
+import { Badge } from "@/components/ui/badge";
+import { Stamp } from "@/components/ui/stamp";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Sticker } from "@/components/ui/sticker";
 
 export const HomeProductsSection: React.FC = () => {
-  const prefersReducedMotion = useReducedMotion();
   const { openInquiry } = useInquiry();
 
   return (
-    <section className="py-16 md:py-24 bg-[#FAFAFC] border-b border-[#E4E4E7]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 space-y-12">
-        <RevealGroup className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="products-section-heading">
+      <div className="mx-auto max-w-6xl space-y-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
-              <span>Products</span>
-              <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-[#2563EB] text-white font-bold">
-                NEW
-              </span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
-              Flagship AI products in development
-            </h2>
-            <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
-              Alongside bespoke client systems, our studio is engineering modular conversational tools shaped around real sales and customer workflows.
+            <div className="flex items-center gap-2">
+              <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
+                Upcoming In-House Products
+              </p>
+              <Badge tone="sky" size="sm">New</Badge>
+            </div>
+            <Lettering
+              as="h2"
+              id="products-section-heading"
+              size="lg"
+              tone="tangerine"
+              wobble={0.3}
+              seed="home-products-h2"
+              className="text-4xl sm:text-5xl"
+            >
+              Flagship AI tools in the lab
+            </Lettering>
+            <p className="text-lg text-ink-soft leading-relaxed">
+              Alongside client work, we are developing modular conversational products built around real business enquiry and voice workflows.
             </p>
           </div>
 
-          <Link
-            to="/products"
-            className="btn-secondary px-5 py-2.5 text-sm shrink-0 group self-start md:self-auto"
-          >
-            <span>Explore Products</span>
-            <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
-          </Link>
-        </RevealGroup>
+          <Button asChild variant="outline" size="lg" className="shrink-0 self-start md:self-auto">
+            <Link to="/products">
+              <span>View Products Page</span>
+              <Icon name="arrow-right" />
+            </Link>
+          </Button>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {siteConfig.inHouseProducts.map((prod, idx) => {
-            const Icon = idx === 0 ? Bot : Mic;
-            return (
-              <motion.article
-                key={prod.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: idx * 0.08, ease: MOTION_EASE }}
-                className="card-interactive p-7 sm:p-8 flex flex-col justify-between space-y-6"
-              >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-[11px] font-bold uppercase">
-                        NEW
-                      </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#475569] text-[11px] font-semibold">
-                        {prod.statusBadge}
-                      </span>
-                    </div>
-                  </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {siteConfig.inHouseProducts.map((prod, idx) => (
+            <Notebook
+              key={prod.id}
+              as="article"
+              binding="spiral"
+              side="start"
+              pages={2}
+              tone={idx === 0 ? "sky" : "tangerine"}
+              seed={`prod-nb-${prod.id}`}
+              className="flex flex-col justify-between relative"
+            >
+              <Sticker
+                name={idx === 0 ? "new" : "beta"}
+                size={60}
+                rotate={idx === 0 ? -8 : 10}
+                className="hidden sm:block absolute -top-5 -end-3 z-20"
+              />
 
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-bold text-[#0F172A]">{prod.name}</h3>
-                    <p className="text-sm font-medium text-[#2563EB]">{prod.headline}</p>
-                    <p className="text-sm text-[#475569] leading-relaxed">{prod.description}</p>
-                  </div>
-
-                  {/* Clean SaaS Concept UI Preview Strip */}
-                  <div className="p-4 rounded-2xl bg-[#FAFAFC] border border-[#E4E4E7] space-y-2.5">
-                    {prod.highlights.map((item) => (
-                      <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F172A]">
-                        <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
+              <NotebookPage className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+                  <NotebookTitle>{prod.name}</NotebookTitle>
+                  <Stamp
+                    text="COMING SOON"
+                    shape="rect"
+                    ink={idx === 0 ? "ink-you" : "red"}
+                    w={156}
+                    h={54}
+                    tilt={-4}
+                  />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5 pt-5 border-t border-[#E4E4E7]">
-                  <button
-                    type="button"
-                    onClick={() => openInquiry(prod.name)}
-                    className="btn-primary px-4 py-2.5 text-xs sm:text-[13px] group whitespace-nowrap"
-                  >
-                    <span>Enquire About {prod.name}</span>
-                    <ArrowRight className="w-4 h-4 btn-arrow-shift" />
-                  </button>
-                  <a
-                    href={prod.prototypeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary px-4 py-2.5 text-xs sm:text-[13px] whitespace-nowrap"
-                  >
+                <p className="font-bold text-ink text-lg leading-snug">{prod.headline}</p>
+                <p className="text-ink-soft text-[16px] leading-7">{prod.description}</p>
+
+                <ul className="space-y-1.5 pt-2">
+                  {prod.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-[15px] text-ink">
+                      <Icon name="check" size={16} className="mt-1.5 shrink-0 text-ink-you" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </NotebookPage>
+
+              <div className="pt-6 mt-6 border-t border-dashed border-pencil-mark flex flex-wrap items-center gap-3">
+                <Button
+                  type="button"
+                  onClick={() => openInquiry(prod.name)}
+                >
+                  <span>Enquire About {prod.name}</span>
+                  <Icon name="arrow-right" />
+                </Button>
+                <Button asChild variant="outline">
+                  <a href={prod.prototypeUrl} target="_blank" rel="noopener noreferrer">
                     <span>{prod.prototypeLabel}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <Icon name="external-link" size={14} />
                   </a>
-                </div>
-              </motion.article>
-            );
-          })}
+                </Button>
+              </div>
+            </Notebook>
+          ))}
         </div>
       </div>
     </section>

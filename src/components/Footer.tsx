@@ -1,161 +1,166 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import logoDark from "@/assets/brand/databuks-logo.png";
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
-import { useInquiry } from "@/context/InquiryContext";
+import { Paper } from "@/components/ui/paper";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Separator } from "@/components/ui/separator";
 
 export const Footer: React.FC = () => {
-  const { openInquiry } = useInquiry();
-
   return (
-    <footer className="bg-[#F4F5F7] border-t border-[#E4E4E7] text-[#0F172A]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 py-14 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E4E4E7]">
+    <div className="px-3 sm:px-6 pt-12 pb-6">
+      <Paper
+        as="footer"
+        stock="kraft"
+        edge={{ top: "torn" }}
+        tilt={false}
+        seed="databuks-footer"
+        className="mx-auto max-w-6xl px-6 pt-14 pb-8 sm:px-10"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-8">
           {/* Brand Summary */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-block focus-ring rounded-lg">
+          <div className="space-y-4">
+            <Link to="/" className="inline-block focus-ring rounded-sm">
               <img
                 src={logoDark}
                 alt="DataBuks"
-                className="w-[155px] h-auto object-contain"
-                width="155"
-                height="40"
+                className="h-10 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm text-[#475569] leading-relaxed max-w-sm">
-              DataBuks builds websites, custom software applications, automation workflows, and AI systems for businesses worldwide.
+            <p className="text-[15px] text-ink-soft leading-relaxed max-w-xs">
+              DataBuks builds websites, custom software, and practical AI workflows for businesses worldwide.
             </p>
-            <button
-              type="button"
-              onClick={() => openInquiry("Web Platforms")}
-              className="btn-primary px-5 py-2.5 text-xs font-semibold"
-            >
-              <span>Discuss Your Project</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            <p className="font-type text-xs text-ink-muted">
+              Based in Nagpur, India. Working worldwide.
+            </p>
           </div>
 
           {/* Services */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#475569]">
-              Services
-            </h3>
-            <ul className="space-y-2.5 text-sm text-[#0F172A]">
+          <div className="space-y-3">
+            <h3 className="font-script text-2xl font-bold text-ink">Services</h3>
+            <ul className="space-y-2 text-[15px] text-ink-soft">
               <li>
-                <Link to="/services/website-development" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/services/website-development" className="hover:ll-swipe px-1 py-0.5 inline-block">
                   Website Development
                 </Link>
               </li>
               <li>
-                <Link to="/services/app-software-development" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/services/app-software-development" className="hover:ll-swipe px-1 py-0.5 inline-block">
                   Apps &amp; Custom Software
                 </Link>
               </li>
               <li>
-                <Link to="/services/business-automation" className="hover:text-[#2563EB] transition-colors">
-                  Automation &amp; Integrations
+                <Link to="/services/business-automation" className="hover:ll-swipe px-1 py-0.5 inline-block">
+                  Business Automation
                 </Link>
               </li>
               <li>
-                <Link to="/services/ai-agents" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/services/ai-agents" className="hover:ll-swipe px-1 py-0.5 inline-block">
                   AI Agents &amp; RAG
-                </Link>
-              </li>
-              <li>
-                <Link to="/ai-solutions" className="hover:text-[#2563EB] transition-colors">
-                  AI Solutions Catalogue
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Studio Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#475569]">
-              Company
-            </h3>
-            <ul className="space-y-2.5 text-sm text-[#0F172A]">
+          {/* Studio & Products */}
+          <div className="space-y-3">
+            <h3 className="font-script text-2xl font-bold text-ink">Studio</h3>
+            <ul className="space-y-2 text-[15px] text-ink-soft">
               <li>
-                <Link to="/portfolio" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/ai-solutions" className="hover:ll-swipe px-1 py-0.5 inline-block">
+                  AI Solutions Catalogue
+                </Link>
+              </li>
+              <li>
+                <Link to="/products" className="hover:ll-swipe px-1 py-0.5 inline-flex items-center gap-1.5">
+                  <span>Products</span>
+                  <Badge tone="sky" size="sm">New</Badge>
+                </Link>
+              </li>
+              <li>
+                <Link to="/portfolio" className="hover:ll-swipe px-1 py-0.5 inline-block">
                   Selected Work
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="hover:text-[#2563EB] transition-colors inline-flex items-center gap-1.5">
-                  <span>Products</span>
-                  <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#DBEAFE]">
-                    NEW
-                  </span>
+                <Link to="/pricing" className="hover:ll-swipe px-1 py-0.5 inline-block">
+                  Pricing &amp; Scoping
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#2563EB] transition-colors">
+                <Link to="/about" className="hover:ll-swipe px-1 py-0.5 inline-block">
                   About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/pricing" className="hover:text-[#2563EB] transition-colors">
-                  Pricing Approach
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-[#2563EB] transition-colors">
-                  Contact
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#475569]">
-              Contact Studio
-            </h3>
-            <div className="space-y-2.5 text-sm text-[#475569]">
-              <p className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
-                <span>{siteConfig.brand.addressSummary}</span>
-              </p>
-              <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
-                <a href={`mailto:${siteConfig.brand.email}`} className="text-[#0F172A] hover:text-[#2563EB] font-medium">
+          {/* Direct Contact */}
+          <div className="space-y-3">
+            <h3 className="font-script text-2xl font-bold text-ink">Connect</h3>
+            <ul className="space-y-2 text-[15px] text-ink-soft">
+              <li>
+                <a href={`mailto:${siteConfig.brand.email}`} className="underline underline-offset-4 hover:ll-swipe font-bold text-link">
                   {siteConfig.brand.email}
                 </a>
-              </p>
-              <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#2563EB] shrink-0" />
+              </li>
+              <li>
+                <a href={`tel:${siteConfig.brand.whatsappNumber}`} className="hover:ll-swipe inline-block">
+                  {siteConfig.brand.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:ll-swipe inline-block font-bold text-ink">
+                  Send Project Enquiry
+                </Link>
+              </li>
+              <li>
                 <a
                   href={siteConfig.brand.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0F172A] hover:text-[#2563EB] font-medium"
+                  className="hover:ll-swipe inline-flex items-center gap-1.5"
                 >
-                  {siteConfig.brand.phoneDisplay} (WhatsApp)
+                  <Icon name="message-circle" size={16} />
+                  <span>Chat on WhatsApp</span>
                 </a>
-              </p>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#475569]">
-          <p>© {new Date().getFullYear()} {siteConfig.brand.legalName}. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <Link to="/privacy" className="hover:text-[#2563EB] transition-colors">
+        <Separator variant="stitched" className="my-6" />
+
+        <div className="flex flex-wrap items-center justify-between gap-4 text-[14px] text-ink">
+          <p>&copy; {new Date().getFullYear()} {siteConfig.brand.legalName}. Every system built with clear written scope.</p>
+          <div className="flex items-center gap-2">
+            <Button asChild variant="ghost" size="icon-sm">
+              <a href={`mailto:${siteConfig.brand.email}`} aria-label="Email DataBuks">
+                <Icon name="mail" />
+              </a>
+            </Button>
+            <Button asChild variant="ghost" size="icon-sm">
+              <a
+                href={siteConfig.brand.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp DataBuks"
+              >
+                <Icon name="message-circle" />
+              </a>
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/privacy" className="underline underline-offset-4 hover:ll-swipe">
               Privacy Policy
             </Link>
-            <a
-              href={siteConfig.brand.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#2563EB] transition-colors font-medium"
-            >
-              WhatsApp Consultation
-            </a>
+            <Badge tone="grass">Nagpur, IN • Worldwide</Badge>
           </div>
         </div>
-      </div>
-    </footer>
+      </Paper>
+    </div>
   );
 };
 
