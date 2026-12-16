@@ -28,17 +28,17 @@ export const Portfolio: React.FC = () => {
         <link rel="canonical" href="https://databuks.org/portfolio" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#F5F2E9] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] transition-colors duration-200">
-        <section className="bg-[#EDE9DE] dark:bg-[#0E1B18] border-b border-[#D7DFD8] dark:border-[#2F4940] py-16 md:py-20 transition-colors duration-200">
+      <main className="min-h-screen bg-[#FAFAFC] text-[#0F172A] transition-colors duration-200">
+        <section className="bg-[#EFF6FF] border-b border-[#E4E4E7] py-16 md:py-20 transition-colors duration-200">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
             <RevealGroup className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] block">
                 Selected Work
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9] font-heading">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A] font-heading">
                 Websites, apps & software delivered for businesses across industries.
               </h1>
-              <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
+              <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
                 Review our delivered projects across real estate, B2B distribution, education, manufacturing, and e-commerce. Real screenshots and straightforward delivery.
               </p>
             </RevealGroup>
@@ -53,8 +53,8 @@ export const Portfolio: React.FC = () => {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors duration-200 focus-ring ${
                     selectedCategory === cat
-                      ? "bg-[#146B58] text-white dark:bg-[#F5F2E9] dark:text-[#0B1513] border-transparent shadow-subtle"
-                      : "bg-[#FFFEFA] dark:bg-[#12221E] text-[#52605B] dark:text-[#B1C7BE] hover:text-[#146B58] dark:hover:text-[#F5F2E9] border-[#D7DFD8] dark:border-[#2F4940]"
+                      ? "bg-[#2563EB] text-white border-transparent shadow-subtle"
+                      : "bg-[#FFFFFF] text-[#475569] hover:text-[#2563EB] border-[#E4E4E7]"
                   }`}
                 >
                   {cat}
@@ -64,18 +64,18 @@ export const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        <section className="py-14 md:py-20 bg-[#F5F2E9] dark:bg-[#0B1513] transition-colors duration-200">
+        <section className="py-14 md:py-20 bg-[#FAFAFC] transition-colors duration-200">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProjects.map((project) => (
                 <SpotlightCard
                   key={project.slug}
-                  className="bg-[#FFFEFA] dark:bg-[#12221E] rounded-2xl border border-[#D7DFD8] dark:border-[#2F4940] shadow-card flex flex-col justify-between group"
+                  className="bg-[#FFFFFF] rounded-2xl border border-[#E4E4E7] shadow-card flex flex-col justify-between group"
                 >
                   <div className="flex flex-col h-full justify-between">
                     <div>
-                      <div className="bg-[#EDE9DE] dark:bg-[#0E1B18] p-3.5 border-b border-[#D7DFD8] dark:border-[#2F4940] relative">
-                        <div className="relative rounded-lg overflow-hidden border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#0B1513]">
+                      <div className="bg-[#EFF6FF] p-3.5 border-b border-[#E4E4E7] relative">
+                        <div className="relative rounded-lg overflow-hidden border border-[#E4E4E7] bg-[#FAFAFC]">
                           <img
                             src={project.image}
                             alt={`${project.name} screenshot`}
@@ -91,10 +91,10 @@ export const Portfolio: React.FC = () => {
                                 caption: `${project.name} — ${project.tagline}`,
                               })
                             }
-                            className="absolute inset-0 bg-[#0B1513]/60 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity focus-ring"
+                            className="absolute inset-0 bg-[#0F172A]/60 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity focus-ring"
                             aria-label={`Enlarge ${project.name} screenshot`}
                           >
-                            <span className="bg-[#146B58] text-white px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1 shadow">
+                            <span className="bg-[#2563EB] text-white px-2.5 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1 shadow">
                               <ZoomIn className="w-3.5 h-3.5" /> Enlarge
                             </span>
                           </button>
@@ -103,33 +103,33 @@ export const Portfolio: React.FC = () => {
 
                       <div className="p-6">
                         <div className="flex items-center gap-2 mb-2">
-                          <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EDE9DE] dark:bg-[#0E1B18] text-[#146B58] dark:text-[#F5F2E9] border border-[#D7DFD8] dark:border-[#2F4940]">
+                          <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EFF6FF] text-[#2563EB] border border-[#E4E4E7]">
                             {project.category}
                           </span>
-                          <span className="text-xs text-[#52605B] dark:text-[#B1C7BE]">• {project.industry}</span>
+                          <span className="text-xs text-[#475569]">• {project.industry}</span>
                         </div>
 
-                        <h2 className="text-xl font-bold text-[#0B1513] dark:text-[#F5F2E9] font-heading">
+                        <h2 className="text-xl font-bold text-[#0F172A] font-heading">
                           <Link to={`/portfolio/${project.slug}`} className="hover:underline focus-ring rounded">
                             {project.name}
                           </Link>
                         </h2>
-                        <p className="text-xs text-[#52605B] dark:text-[#B1C7BE] font-medium mt-0.5">
+                        <p className="text-xs text-[#475569] font-medium mt-0.5">
                           {project.tagline}
                         </p>
 
-                        <p className="text-xs md:text-sm text-[#52605B] dark:text-[#B1C7BE] mt-3 leading-relaxed line-clamp-3">
+                        <p className="text-xs md:text-sm text-[#475569] mt-3 leading-relaxed line-clamp-3">
                           {project.shortSummary}
                         </p>
 
-                        <div className="mt-4 pt-3 border-t border-[#D7DFD8] dark:border-[#2F4940]">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0B1513] dark:text-[#F5F2E9] block mb-1.5">
+                        <div className="mt-4 pt-3 border-t border-[#E4E4E7]">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0F172A] block mb-1.5">
                             Delivered Highlights:
                           </span>
                           <ul className="space-y-1">
                             {project.deliveredCapabilities.slice(0, 2).map((cap, i) => (
-                              <li key={i} className="flex items-start gap-1.5 text-xs text-[#52605B] dark:text-[#B1C7BE]">
-                                <Check className="w-3 h-3 text-[#146B58] dark:text-[#B3F5DA] shrink-0 mt-0.5" />
+                              <li key={i} className="flex items-start gap-1.5 text-xs text-[#475569]">
+                                <Check className="w-3 h-3 text-[#2563EB] shrink-0 mt-0.5" />
                                 <span className="line-clamp-1">{cap}</span>
                               </li>
                             ))}
@@ -138,10 +138,10 @@ export const Portfolio: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="p-6 pt-4 border-t border-[#D7DFD8] dark:border-[#2F4940] flex items-center justify-between">
+                    <div className="p-6 pt-4 border-t border-[#E4E4E7] flex items-center justify-between">
                       <Link
                         to={`/portfolio/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#146B58] dark:text-[#F5F2E9] group-hover:underline focus-ring rounded"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] group-hover:underline focus-ring rounded"
                       >
                         <span>Read case study</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-[3px]" />
@@ -152,7 +152,7 @@ export const Portfolio: React.FC = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs text-[#52605B] dark:text-[#B1C7BE] hover:text-[#146B58] dark:hover:text-[#F5F2E9] focus-ring rounded"
+                          className="inline-flex items-center gap-1 text-xs text-[#475569] hover:text-[#2563EB] focus-ring rounded"
                         >
                           <span>Live link</span>
                           <ExternalLink className="w-3 h-3" />
@@ -166,12 +166,12 @@ export const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        <section className="bg-[#EDE9DE] dark:bg-[#0E1B18] border-t border-[#D7DFD8] dark:border-[#2F4940] py-14 transition-colors duration-200">
+        <section className="bg-[#EFF6FF] border-t border-[#E4E4E7] py-14 transition-colors duration-200">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 text-center max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1513] dark:text-[#F5F2E9] font-heading">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] font-heading">
               Have a similar project in mind?
             </h2>
-            <p className="text-sm md:text-base text-[#52605B] dark:text-[#B1C7BE] mt-2 leading-relaxed">
+            <p className="text-sm md:text-base text-[#475569] mt-2 leading-relaxed">
               We can help you scope requirements, design the interface, and build custom software matching your workflow.
             </p>
             <div className="pt-5">

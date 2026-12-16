@@ -4,89 +4,49 @@
 
 @layer base {
   :root {
-    /* Light Theme: Warm Porcelain & Deep Forest Accents */
-    --background: 45 38% 94%;
-    /* #F5F2E9 */
-    --foreground: 168 31% 6%;
-    /* #0B1513 */
+    /* Light Mode Only: Crisp Alabaster, Pure White & Electric Royal Blue */
+    --background: 240 20% 98%;
+    /* #FAFAFC */
+    --foreground: 222 47% 11%;
+    /* #0F172A */
 
-    --card: 48 100% 99%;
-    /* #FFFEFA */
-    --card-foreground: 168 31% 6%;
-    /* #0B1513 */
+    --card: 0 0% 100%;
+    /* #FFFFFF */
+    --card-foreground: 222 47% 11%;
+    /* #0F172A */
 
-    --popover: 48 100% 99%;
-    /* #FFFEFA */
-    --popover-foreground: 168 31% 6%;
+    --popover: 0 0% 100%;
+    /* #FFFFFF */
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 168 31% 6%;
-    /* #0B1513 */
-    --primary-foreground: 45 38% 94%;
-    /* #F5F2E9 */
+    --primary: 221 83% 53%;
+    /* #2563EB */
+    --primary-foreground: 0 0% 100%;
+    /* #FFFFFF */
 
-    --secondary: 45 27% 90%;
-    --secondary-foreground: 168 31% 6%;
+    --secondary: 214 100% 97%;
+    /* #EFF6FF */
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 45 27% 90%;
-    --muted-foreground: 159 8% 35%;
-    /* #52605B */
+    --muted: 210 40% 96%;
+    /* #F1F5F9 */
+    --muted-foreground: 215 19% 35%;
+    /* #475569 */
 
-    --accent: 167 68% 25%;
-    /* #146B58 */
-    --accent-foreground: 48 100% 99%;
+    --accent: 221 83% 53%;
+    /* #2563EB */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 72% 45%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 128 13% 86%;
-    /* #D7DFD8 */
-    --input: 128 13% 86%;
-    --ring: 167 68% 25%;
-    /* #146B58 */
+    --border: 240 6% 90%;
+    /* #E4E4E7 */
+    --input: 240 6% 90%;
+    --ring: 221 83% 53%;
+    /* #2563EB */
 
     --radius: 0.75rem;
-  }
-
-  .dark {
-    /* Dark Theme: Deep Forest & Luminous Mint */
-    --background: 168 31% 6%;
-    /* #0B1513 */
-    --foreground: 45 38% 94%;
-    /* #F5F2E9 */
-
-    --card: 165 31% 10%;
-    /* #12221E */
-    --card-foreground: 45 38% 94%;
-    /* #F5F2E9 */
-
-    --popover: 165 31% 10%;
-    --popover-foreground: 45 38% 94%;
-
-    --primary: 155 77% 83%;
-    /* #B3F5DA */
-    --primary-foreground: 168 31% 6%;
-    /* #0B1513 */
-
-    --secondary: 165 31% 10%;
-    /* #12221E */
-    --secondary-foreground: 45 38% 94%;
-
-    --muted: 165 31% 10%;
-    --muted-foreground: 155 16% 74%;
-    /* #B1C7BE */
-
-    --accent: 155 77% 83%;
-    /* #B3F5DA */
-    --accent-foreground: 168 31% 6%;
-
-    --destructive: 0 62.8% 38%;
-    --destructive-foreground: 45 38% 94%;
-
-    --border: 159 22% 24%;
-    /* #2F4940 */
-    --input: 159 22% 24%;
-    --ring: 155 77% 83%;
-    /* #B3F5DA */
   }
 
   * {
@@ -96,15 +56,15 @@
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    color-scheme: light;
   }
 
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: #FAFAFC;
+    color: #0F172A;
     @apply font-sans antialiased text-base md:text-[17px];
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
     overflow-x: clip;
-    transition: background-color 180ms ease-out, color 180ms ease-out;
   }
 
   h1,
@@ -113,44 +73,53 @@
   h4,
   h5,
   h6 {
-    @apply font-heading tracking-tight;
+    @apply font-heading tracking-tight text-[#0F172A];
   }
 }
 
-/* Visible Accessible Focus Ring */
 .focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#146B58] dark:focus-visible:ring-[#B3F5DA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F2E9] dark:focus-visible:ring-offset-[#0B1513];
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAFAFC];
 }
 
-/* Primary & Secondary Action System (160-200ms control transitions) */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#F5F2E9] bg-[#0B1513] hover:bg-[#162925] dark:bg-[#B3F5DA] dark:text-[#0B1513] dark:hover:bg-[#9CECD0] rounded-xl shadow-subtle transition-colors duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-all duration-200 focus-ring rounded-xl shadow-sm;
+}
+
+.btn-obsidian {
+  @apply inline-flex items-center justify-center gap-2 font-semibold bg-[#0F172A] hover:bg-[#1E293B] text-white transition-all duration-200 focus-ring rounded-full shadow-sm;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#0B1513] dark:text-[#F5F2E9] bg-transparent hover:bg-[#146B58]/[0.06] dark:hover:bg-[#B3F5DA]/10 border border-[#D7DFD8] dark:border-[#2F4940] hover:border-[#146B58] dark:hover:border-[#B3F5DA] rounded-xl transition-colors duration-200 ease-out focus-ring;
+  @apply inline-flex items-center justify-center gap-2 font-semibold text-[#0F172A] bg-white/85 backdrop-blur-md hover:bg-[#EFF6FF] hover:text-[#2563EB] border border-[#E4E4E7] hover:border-[#DBEAFE] transition-all duration-200 focus-ring rounded-xl;
 }
 
-/* Primary CTA Arrow Shift (3px without shifting label) */
+.card-surface {
+  @apply bg-white border border-[#E4E4E7] rounded-2xl shadow-card transition-all duration-300;
+}
+
+.card-interactive {
+  @apply card-surface hover:-translate-y-1 hover:border-[#DBEAFE] hover:shadow-elevated;
+}
+
 .btn-arrow-shift {
-  @apply transition-transform duration-200 ease-out group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px];
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Subtle surface border transition with keyboard focus equivalence */
-.card-hover {
-  transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
-  @apply hover:-translate-y-[2px] focus-within:-translate-y-[2px] hover:border-[#146B58]/50 dark:hover:border-[#B3F5DA]/55 focus-within:border-[#146B58]/60 dark:focus-within:border-[#B3F5DA]/65 hover:shadow-card focus-within:shadow-card;
+.group:hover .btn-arrow-shift,
+.group:focus-visible .btn-arrow-shift {
+  transform: translateX(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-    transform: none !important;
+  .card-interactive:hover {
+    transform: none;
+  }
+
+  .group:hover .btn-arrow-shift {
+    transform: none;
   }
 }

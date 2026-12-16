@@ -1,10 +1,9 @@
-﻿import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logoLight from "@/assets/brand/databuks-logo-light.png";
 import logoDark from "@/assets/brand/databuks-logo.png";
-import { ChevronDown, Menu, X, ArrowRight, Sun, Moon } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
-import { useTheme } from "@/context/ThemeContext";
+import { useInquiry } from "@/context/InquiryContext";
 
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,12 +11,10 @@ export const Header: React.FC = () => {
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
-  const { theme, toggleTheme } = useTheme();
+  const { openInquiry } = useInquiry();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -47,54 +44,47 @@ export const Header: React.FC = () => {
   const isAboutActive = location.pathname === "/about";
 
   const navLinkClass = (active: boolean) =>
-    `px-2.5 xl:px-3 py-2 text-[14px] xl:text-[15px] font-medium rounded-lg transition-[color,background-color] duration-200 relative focus-ring whitespace-nowrap ${active
-      ? "text-[#146B58] dark:text-[#B3F5DA] font-semibold bg-[#F5F2E9] dark:bg-[#12221E]"
-      : "text-[#52605B] hover:text-[#146B58] hover:bg-[#F5F2E9]/80 dark:text-[#B1C7BE] dark:hover:text-[#F5F2E9] dark:hover:bg-[#12221E]"
+    `px-3 py-1.5 text-[14px] font-medium rounded-full transition-all duration-150 relative focus-ring whitespace-nowrap ${
+      active
+        ? "text-[#2563EB] bg-[#EFF6FF] font-semibold"
+        : "text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
     }`;
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[box-shadow,border-color] duration-200 border-b border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#0B1513] ${isScrolled ? "shadow-subtle" : ""
-        }`}
+      className={`sticky top-0 z-50 transition-all duration-200 border-b ${
+        isScrolled
+          ? "bg-white/85 backdrop-blur-xl border-[#E4E4E7] shadow-subtle"
+          : "bg-[#FAFAFC]/80 backdrop-blur-md border-[#E4E4E7]/70"
+      }`}
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 h-[74px] md:h-[86px] flex items-center justify-between gap-3">
-        {/* Brand Logo */}
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 h-[76px] flex items-center justify-between gap-4">
+        {/* Left: DataBuks Logo */}
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2 group py-1 rounded-lg focus-ring"
+          className="flex shrink-0 items-center gap-2 py-1 rounded-lg focus-ring"
           aria-label="DataBuks Home"
           onClick={() => setMobileMenuOpen(false)}
         >
           <img
             src={logoDark}
             alt="DataBuks"
-            className="w-[140px] sm:w-[155px] lg:w-[165px] xl:w-[190px] h-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] dark:hidden"
-            width="190"
-            height="48"
-          />
-          <img
-            src={logoLight}
-            alt="DataBuks"
-            className="w-[140px] sm:w-[155px] lg:w-[165px] xl:w-[190px] h-auto object-contain transition-transform duration-200 group-hover:scale-[1.02] hidden dark:block"
-            width="190"
-            height="48"
+            className="w-[140px] sm:w-[155px] lg:w-[168px] h-auto object-contain"
+            width="168"
+            height="42"
           />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 whitespace-nowrap" aria-label="Main Navigation">
+        {/* Center: Clean Horizontal Nav */}
+        <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap" aria-label="Main Navigation">
           <Link
             to="/"
             className={navLinkClass(isHomeActive)}
             aria-current={isHomeActive ? "page" : undefined}
           >
             Home
-            {isHomeActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
-            )}
           </Link>
 
-          {/* Services Dropdown */}
           <div
             className="relative"
             ref={dropdownRef}
@@ -111,64 +101,36 @@ export const Header: React.FC = () => {
             >
               <span>Services</span>
               <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${servicesDropdownOpen
-                    ? "rotate-180 text-[#146B58] dark:text-[#B3F5DA]"
-                    : "text-[#52605B] dark:text-[#B1C7BE]"
-                  }`}
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                  servicesDropdownOpen ? "rotate-180 text-[#2563EB]" : "text-[#475569]"
+                }`}
               />
-              {isServicesActive && (
-                <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
-              )}
             </button>
 
             {servicesDropdownOpen && (
-              <div
-                className="absolute top-full left-0 w-80 lg:w-96 bg-[#FFFEFA] dark:bg-[#12221E] rounded-xl shadow-dropdown border border-[#D7DFD8] dark:border-[#2F4940] py-3 px-2 mt-1.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
-                role="menu"
-              >
-                <div className="px-3 pb-2 mb-1 border-b border-[#D7DFD8] dark:border-[#2F4940] flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#52605B] dark:text-[#B1C7BE]">
-                    Services
-                  </span>
-                  <Link
-                    to="/services"
-                    className="text-xs font-semibold text-[#146B58] dark:text-[#B3F5DA] hover:underline inline-flex items-center gap-1 group focus-ring rounded"
-                  >
-                    <span>All Services</span>
-                    <ArrowRight className="w-3 h-3 transition-transform duration-200 group-hover:translate-x-[3px]" />
-                  </Link>
-                </div>
-                <div className="space-y-1">
-                  {services.map((item) => (
+              <div className="absolute left-0 top-full pt-2 w-[360px] z-50">
+                <div className="bg-white border border-[#E4E4E7] rounded-2xl shadow-dropdown p-2.5 space-y-1">
+                  {services.map((svc) => (
                     <Link
-                      key={item.path}
-                      to={item.path}
-                      className="block p-2.5 rounded-lg hover:bg-[#F5F2E9] dark:hover:bg-[#0B1513] transition-colors duration-150 group focus-ring"
-                      role="menuitem"
+                      key={svc.path}
+                      to={svc.path}
+                      className="block p-3 rounded-xl hover:bg-[#EFF6FF] transition-colors group"
                     >
-                      <div className="text-[14px] font-semibold text-[#0B1513] dark:text-[#F5F2E9] group-hover:text-[#146B58] dark:group-hover:text-[#B3F5DA] transition-colors">
-                        {item.name}
+                      <div className="text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB]">
+                        {svc.name}
                       </div>
-                      <div className="text-xs text-[#52605B] dark:text-[#B1C7BE] mt-0.5 leading-relaxed line-clamp-2">
-                        {item.description}
+                      <div className="text-xs text-[#475569] line-clamp-1 mt-0.5">
+                        {svc.description}
                       </div>
                     </Link>
                   ))}
-                  <div className="pt-1.5 mt-1.5 border-t border-[#D7DFD8] dark:border-[#2F4940]">
+                  <div className="pt-1.5 mt-1.5 border-t border-[#E4E4E7]">
                     <Link
-                      to="/ai-solutions"
-                      className="flex items-center justify-between p-2.5 rounded-lg bg-[#F5F2E9] dark:bg-[#0B1513] hover:bg-[#EAECE7] dark:hover:bg-[#172B26] border border-transparent hover:border-[#146B58]/30 dark:hover:border-[#B3F5DA]/40 transition-all duration-150 group focus-ring"
-                      role="menuitem"
+                      to="/services"
+                      className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF]"
                     >
-                      <div>
-                        <div className="text-[13px] font-bold text-[#146B58] dark:text-[#B3F5DA]">
-                          Custom AI Solutions
-                        </div>
-                        <div className="text-[11px] text-[#52605B] dark:text-[#B1C7BE] mt-0.5">
-                          Explore RAG systems, AI agents & automation
-                        </div>
-                      </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#146B58] dark:text-[#B3F5DA] group-hover:translate-x-[3px] transition-transform duration-200" />
+                      <span>View All Services</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -182,9 +144,6 @@ export const Header: React.FC = () => {
             aria-current={isAiSolutionsActive ? "page" : undefined}
           >
             AI Solutions
-            {isAiSolutionsActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
-            )}
           </Link>
 
           <Link
@@ -193,12 +152,9 @@ export const Header: React.FC = () => {
             aria-current={isProductsActive ? "page" : undefined}
           >
             <span>Products</span>
-            <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-[#146B58]/10 text-[#146B58] dark:bg-[#B3F5DA]/15 dark:text-[#B3F5DA] rounded-full">
-              Soon
+            <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#DBEAFE]">
+              NEW
             </span>
-            {isProductsActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
-            )}
           </Link>
 
           <Link
@@ -207,9 +163,6 @@ export const Header: React.FC = () => {
             aria-current={isWorkActive ? "page" : undefined}
           >
             Work
-            {isWorkActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
-            )}
           </Link>
 
           <Link
@@ -218,180 +171,90 @@ export const Header: React.FC = () => {
             aria-current={isAboutActive ? "page" : undefined}
           >
             About
-            {isAboutActive && (
-              <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#146B58] dark:bg-[#B3F5DA] rounded-full" />
-            )}
           </Link>
         </nav>
 
-        {/* Right CTA & Theme Toggle */}
-        <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
+        {/* Right: High-Contrast Dark Obsidian Pill CTA */}
+        <div className="hidden lg:flex items-center shrink-0">
           <button
             type="button"
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#12221E] text-[#0B1513] dark:text-[#B3F5DA] hover:border-[#146B58] dark:hover:border-[#B3F5DA] transition-colors duration-200 focus-ring shrink-0"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {theme === "dark" ? (
-              <Sun className="w-4 h-4 text-[#B3F5DA]" />
-            ) : (
-              <Moon className="w-4 h-4 text-[#0B1513]" />
-            )}
-          </button>
-
-          <Link
-            to="/contact"
-            className="btn-primary px-4 xl:px-5 py-2.5 text-xs xl:text-sm whitespace-nowrap shrink-0 group"
+            onClick={() => openInquiry("Web Platforms")}
+            className="btn-obsidian px-5 py-2.5 text-[13.5px] group hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>Discuss Your Project</span>
-            <ArrowRight className="w-3.5 h-3.5 btn-arrow-shift" aria-hidden="true" />
-          </Link>
+            <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
+          </button>
         </div>
 
-        {/* Mobile & Tablet Header Actions */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Mobile Actions */}
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
-            onClick={toggleTheme}
-            className="p-2 rounded-lg border border-[#D7DFD8] dark:border-[#2F4940] bg-[#F5F2E9] dark:bg-[#12221E] text-[#0B1513] dark:text-[#B3F5DA] hover:border-[#146B58] dark:hover:border-[#B3F5DA] focus-ring"
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            onClick={() => openInquiry("Web Platforms")}
+            className="btn-obsidian px-3.5 py-2 text-xs"
           >
-            {theme === "dark" ? (
-              <Sun className="w-4 h-4 text-[#B3F5DA]" />
-            ) : (
-              <Moon className="w-4 h-4 text-[#0B1513]" />
-            )}
-          </button>
-
-          <Link to="/contact" className="btn-primary px-3 py-1.5 text-xs">
             Enquire
-          </Link>
-
+          </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#0B1513] dark:text-[#F5F2E9] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E] rounded-lg focus-ring shrink-0"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
+            className="p-2 rounded-lg text-[#0F172A] hover:bg-[#F1F5F9] focus-ring"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile & Tablet Menu Drawer */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] px-5 py-6 space-y-5 animate-in slide-in-from-top-2 duration-150 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto">
-          <div className="space-y-1.5">
-            <Link
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isHomeActive
-                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
-                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
-                }`}
-              aria-current={isHomeActive ? "page" : undefined}
-            >
+        <div className="lg:hidden bg-white border-t border-[#E4E4E7] px-5 py-5 space-y-4 max-h-[82vh] overflow-y-auto shadow-dropdown">
+          <nav className="space-y-1" aria-label="Mobile Navigation">
+            <Link to="/" className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF]">
               Home
             </Link>
-
-            <div className="pt-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#52605B] dark:text-[#B1C7BE] px-3 mb-1.5">
-                Services
-              </div>
-              <div className="space-y-1 pl-2">
-                {services.map((item) => (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block py-2 px-3 text-sm font-medium text-[#0B1513] dark:text-[#F5F2E9] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E] rounded-md"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-                <Link
-                  to="/services"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center gap-1 py-1.5 px-3 text-xs font-semibold text-[#146B58] dark:text-[#B3F5DA] hover:underline"
-                >
-                  All services overview <ArrowRight className="w-3 h-3" />
+            <Link to="/services" className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF]">
+              Services
+            </Link>
+            <div className="pl-4 space-y-1 border-l border-[#E4E4E7] ml-3 py-1">
+              {services.map((s) => (
+                <Link key={s.path} to={s.path} className="block py-1.5 text-xs text-[#475569] hover:text-[#2563EB]">
+                  {s.name}
                 </Link>
-              </div>
+              ))}
             </div>
-
-            <Link
-              to="/ai-solutions"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isAiSolutionsActive
-                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
-                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
-                }`}
-              aria-current={isAiSolutionsActive ? "page" : undefined}
-            >
+            <Link to="/ai-solutions" className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF]">
               AI Solutions
             </Link>
-
-            <Link
-              to="/products"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isProductsActive
-                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
-                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
-                }`}
-              aria-current={isProductsActive ? "page" : undefined}
-            >
+            <Link to="/products" className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF]">
               <span>Products</span>
-              <span className="px-2 py-0.5 text-xs font-semibold uppercase tracking-wider bg-[#146B58]/10 text-[#146B58] dark:bg-[#B3F5DA]/15 dark:text-[#B3F5DA] rounded-full">
-                Coming soon
+              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#EFF6FF] text-[#2563EB] border border-[#DBEAFE]">
+                NEW
               </span>
             </Link>
-
-            <Link
-              to="/portfolio"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isWorkActive
-                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
-                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
-                }`}
-              aria-current={isWorkActive ? "page" : undefined}
-            >
-              Work & Case Studies
+            <Link to="/portfolio" className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF]">
+              Work
             </Link>
-
-            <Link
-              to="/about"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block py-2.5 px-3 rounded-lg text-base font-semibold transition-colors ${isAboutActive
-                  ? "text-[#146B58] dark:text-[#B3F5DA] bg-[#F5F2E9] dark:bg-[#12221E]"
-                  : "text-[#52605B] dark:text-[#B1C7BE] hover:bg-[#F5F2E9] dark:hover:bg-[#12221E]"
-                }`}
-              aria-current={isAboutActive ? "page" : undefined}
-            >
-              About DataBuks
+            <Link to="/about" className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF]">
+              About
             </Link>
-          </div>
-
-          <div className="pt-4 border-t border-[#D7DFD8] dark:border-[#2F4940] space-y-3">
-            <Link
-              to="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full btn-primary px-5 py-3 text-sm group"
-            >
-              <span>Discuss Your Project</span>
-              <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
+            <Link to="/contact" className="block px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0F172A] hover:bg-[#EFF6FF]">
+              Contact Page
             </Link>
+          </nav>
 
-            <a
-              href={siteConfig.brand.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full btn-secondary px-5 py-3 text-sm"
-            >
-              <span>Chat on WhatsApp</span>
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              openInquiry("Web Platforms");
+            }}
+            className="btn-primary w-full py-3 text-sm"
+          >
+            <span>Discuss Your Project</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       )}
     </header>

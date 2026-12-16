@@ -1,4 +1,4 @@
-﻿import React, { useEffect } from "react";
+import React, { useEffect } from "react";
 import { X } from "lucide-react";
 
 interface ImageModalProps {
@@ -34,30 +34,30 @@ export const ImageModal: React.FC<ImageModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-[#0B1513]/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-[#0F172A]/60 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={imageAlt}
     >
       <div
-        className="relative max-w-5xl w-full bg-[#FFFEFA] dark:bg-[#12221E] rounded-2xl overflow-hidden shadow-2xl border border-[#D7DFD8] dark:border-[#2F4940]"
+        className="relative max-w-5xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#E4E4E7]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-4 py-3 bg-[#EDE9DE] dark:bg-[#0E1B18] text-[#0B1513] dark:text-[#F5F2E9] border-b border-[#D7DFD8] dark:border-[#2F4940]">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#FAFAFC] text-[#0F172A] border-b border-[#E4E4E7]">
           <p className="text-sm font-medium truncate pr-4">
             {caption || imageAlt}
           </p>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-[#52605B] dark:text-[#B1C7BE] hover:text-[#0B1513] dark:hover:text-[#F5F2E9] hover:bg-[#FFFEFA] dark:hover:bg-[#12221E] rounded-lg transition-colors focus-ring"
+            className="p-1.5 text-[#475569] hover:text-[#0F172A] hover:bg-[#EFF6FF] rounded-lg transition-colors focus-ring"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-2 md:p-4 bg-[#F5F2E9] dark:bg-[#0B1513] flex items-center justify-center max-h-[80vh] overflow-auto">
+        <div className="p-2 md:p-4 bg-[#FAFAFC] flex items-center justify-center max-h-[80vh] overflow-auto">
           <img
             src={imageSrc}
             alt={imageAlt}

@@ -1,103 +1,111 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { RevealGroup } from "@/components/motion/MotionPrimitives";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Globe, Layers, Workflow, Cpu } from "lucide-react";
+import { MOTION_EASE, RevealGroup } from "@/components/motion/MotionPrimitives";
+
+const BENTO_SERVICES = [
+  {
+    title: "Web Platforms",
+    path: "/services/website-development",
+    icon: Globe,
+    description:
+      "Fast, editorial websites, landing pages, and e-commerce storefronts structured to convert visitors into qualified enquiries.",
+    examples: "Business sites • Product catalogs • Storefronts",
+  },
+  {
+    title: "Custom Software",
+    path: "/services/app-software-development",
+    icon: Layers,
+    description:
+      "Role-based customer portals, distributor dashboards, and internal ERPs engineered around your team's daily tasks.",
+    examples: "Client portals • Dealer ERPs • Booking tools",
+  },
+  {
+    title: "AI & Automation",
+    path: "/services/business-automation",
+    icon: Workflow,
+    description:
+      "Connect your forms, CRMs, WhatsApp notifications, and RAG document search to eliminate repetitive manual updates.",
+    examples: "CRM routing • Knowledge search • Alerts",
+  },
+  {
+    title: "Product Engineering",
+    path: "/services/ai-agents",
+    icon: Cpu,
+    description:
+      "End-to-end SaaS MVPs, bounded AI agent integrations, and scalable API architecture shipped cleanly with full code handover.",
+    examples: "SaaS MVPs • AI workflows • Clean APIs",
+  },
+];
 
 export const HomeServices: React.FC = () => {
-  const services = [
-    {
-      number: "01",
-      title: "Websites",
-      path: "/services/website-development",
-      linkLabel: "Explore website development",
-      outcome: "Give visitors clarity on what you offer and a direct path to get in touch.",
-      example: "Example: Business websites, product catalogues and conversion-focused enquiry pages.",
-    },
-    {
-      number: "02",
-      title: "Apps & Custom Software",
-      path: "/services/app-software-development",
-      linkLabel: "Explore custom software",
-      outcome: "Give customers or your team a system shaped around how work actually runs.",
-      example: "Example: Booking portals, client dashboards and custom operational applications.",
-    },
-    {
-      number: "03",
-      title: "Automation",
-      path: "/services/business-automation",
-      linkLabel: "Explore business automation",
-      outcome: "Connect your tools so updates, notifications and handoffs happen without manual re-entry.",
-      example: "Example: Enquiry routing to CRM, invoice syncing and scheduled status updates.",
-    },
-    {
-      number: "04",
-      title: "AI Agents & RAG",
-      path: "/services/ai-agents",
-      linkLabel: "Explore AI agents & RAG",
-      outcome: "Put approved company knowledge and bounded workflows to work with human oversight.",
-      example: "Example: Internal document assistants, support lookup and structured enquiry triage.",
-    },
-  ];
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section
-      id="services"
-      className="bg-[#FFFEFA] dark:bg-[#12221E] py-16 md:py-24 border-b border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200"
-    >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-        <RevealGroup className="max-w-2xl space-y-3 mb-10 md:mb-12">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block">
-            Services
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] lg:leading-[1.12] font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9]">
-            Four practical ways we build for your business.
-          </h2>
-          <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
-            From your public website to internal systems, automations and AI assistants grounded in your business data.
-          </p>
+    <section className="py-16 md:py-24 bg-[#FAFAFC] border-b border-[#E4E4E7]">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 space-y-12">
+        <RevealGroup className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-semibold uppercase tracking-wider">
+              Capabilities
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A]">
+              Four practical ways we build for growth
+            </h2>
+            <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
+              Practical software systems tailored to your business model, without bloated retainers or technical complexity.
+            </p>
+          </div>
+
+          <Link
+            to="/services"
+            className="btn-secondary px-5 py-2.5 text-sm shrink-0 group self-start md:self-auto"
+          >
+            <span>Explore All Services</span>
+            <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
+          </Link>
         </RevealGroup>
 
-        {/* Four Open Editorial Rows with Fine Dividers */}
-        <div className="border-y border-[#D7DFD8] dark:border-[#2F4940] divide-y divide-[#D7DFD8] dark:divide-[#2F4940]">
-          {services.map((service) => (
-            <div
-              key={service.path}
-              className="group relative transition-colors duration-200 hover:bg-[#F5F2E9] focus-within:bg-[#F5F2E9] dark:hover:bg-[#0B1513]/65 dark:focus-within:bg-[#0B1513]/65 -mx-3 sm:-mx-4 px-3 sm:px-4 rounded-xl"
-            >
-              <Link
-                to={service.path}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 py-6 sm:py-8 items-start lg:items-center focus-ring rounded-xl"
+        {/* 4-Column Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {BENTO_SERVICES.map((svc, idx) => {
+            const Icon = svc.icon;
+            return (
+              <motion.div
+                key={svc.title}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: MOTION_EASE }}
               >
-                {/* Index & Title */}
-                <div className="lg:col-span-4 flex items-baseline gap-4">
-                  <span className="text-xs font-mono font-semibold text-[#146B58] dark:text-[#B3F5DA] shrink-0">
-                    {service.number}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9] group-hover:text-[#146B58] dark:group-hover:text-[#B3F5DA] transition-colors duration-200">
-                    {service.title}
-                  </h3>
-                </div>
+                <Link
+                  to={svc.path}
+                  className="group card-interactive p-6 h-full flex flex-col justify-between space-y-6"
+                >
+                  <div className="space-y-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] flex items-center justify-center transition-colors duration-200 group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB]">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
 
-                {/* Business Outcome + Practical Example */}
-                <div className="lg:col-span-5 space-y-1.5 pl-8 lg:pl-0">
-                  <p className="text-base text-[#0B1513] dark:text-[#F5F2E9] leading-relaxed">
-                    {service.outcome}
-                  </p>
-                  <p className="text-sm text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
-                    {service.example}
-                  </p>
-                </div>
+                    <div className="space-y-2">
+                      <h3 className="text-xl font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        {svc.title}
+                      </h3>
+                      <p className="text-sm text-[#475569] leading-relaxed">
+                        {svc.description}
+                      </p>
+                    </div>
+                  </div>
 
-                {/* Clear Route Link */}
-                <div className="lg:col-span-3 flex lg:justify-end pl-8 lg:pl-0 pt-1 lg:pt-0">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#146B58] dark:text-[#B3F5DA] group-hover:underline">
-                    <span>{service.linkLabel}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px]" />
-                  </span>
-                </div>
-              </Link>
-            </div>
-          ))}
+                  <div className="pt-4 border-t border-[#E4E4E7] flex items-center justify-between gap-2 text-xs">
+                    <span className="text-[#475569] font-medium leading-snug">{svc.examples}</span>
+                    <ArrowRight className="w-4 h-4 text-[#2563EB] shrink-0 btn-arrow-shift" />
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

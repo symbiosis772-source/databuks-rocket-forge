@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import {
   WebsiteServiceIllustration,
   AppServiceIllustration,
@@ -71,17 +71,15 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
   const active = details[slug] || details["website-development"];
 
   return (
-    <div className="rounded-2xl border border-[#D7DFD8] dark:border-[#2F4940] bg-[#FFFEFA] dark:bg-[#12221E] p-5 sm:p-7 shadow-card space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#D7DFD8] dark:border-[#2F4940]">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA]">
+    <div className="rounded-3xl border border-[#E4E4E7] bg-white p-5 sm:p-8 shadow-card space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E4E4E7]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
           {active.label}
         </span>
 
         {slug === "app-software-development" ? (
           <div className="flex items-center gap-2.5">
-            <span className="text-xs text-[#52605B] dark:text-[#B1C7BE]">
-              Concept preview
-            </span>
+            <span className="text-xs text-[#475569]">Concept preview</span>
             <div className="inline-flex items-center gap-1.5" role="tablist" aria-label="Application state preview">
               <button
                 type="button"
@@ -89,10 +87,9 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
                 aria-selected={appState === "portal"}
                 aria-label="Primary portal state"
                 onClick={() => setAppState("portal")}
-                className={`w-2.5 h-2.5 rounded-full transition-colors duration-200 focus-ring ${appState === "portal"
-                    ? "bg-[#146B58] dark:bg-[#B3F5DA]"
-                    : "bg-[#D7DFD8] dark:bg-[#2F4940]"
-                  }`}
+                className={`w-2.5 h-2.5 rounded-full transition-colors duration-200 focus-ring ${
+                  appState === "portal" ? "bg-[#2563EB]" : "bg-[#E4E4E7]"
+                }`}
               />
               <button
                 type="button"
@@ -100,17 +97,14 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
                 aria-selected={appState === "dashboard"}
                 aria-label="Operational dashboard state"
                 onClick={() => setAppState("dashboard")}
-                className={`w-2.5 h-2.5 rounded-full transition-colors duration-200 focus-ring ${appState === "dashboard"
-                    ? "bg-[#146B58] dark:bg-[#B3F5DA]"
-                    : "bg-[#D7DFD8] dark:bg-[#2F4940]"
-                  }`}
+                className={`w-2.5 h-2.5 rounded-full transition-colors duration-200 focus-ring ${
+                  appState === "dashboard" ? "bg-[#2563EB]" : "bg-[#E4E4E7]"
+                }`}
               />
             </div>
           </div>
         ) : (
-          <span className="text-xs text-[#52605B] dark:text-[#B1C7BE]">
-            Concept preview
-          </span>
+          <span className="text-xs text-[#475569]">Concept preview</span>
         )}
       </div>
 
@@ -121,16 +115,16 @@ export const ServiceExplanatoryVisual: React.FC<ServiceExplanatoryVisualProps> =
           {active.steps.map((stepText, idx) => (
             <div
               key={stepText}
-              className="p-4 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] border border-[#D7DFD8] dark:border-[#2F4940] flex items-center gap-3.5 text-sm font-medium text-[#0B1513] dark:text-[#F5F2E9]"
+              className="p-4 rounded-xl bg-[#FAFAFC] border border-[#E4E4E7] flex items-center gap-3.5 text-sm font-medium text-[#0F172A]"
             >
-              <span className="w-7 h-7 rounded-lg bg-[#146B58]/10 dark:bg-[#B3F5DA]/20 text-[#146B58] dark:text-[#B3F5DA] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              <span className="w-7 h-7 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] font-mono text-xs font-bold flex items-center justify-center shrink-0">
                 {idx + 1}
               </span>
               <span>{stepText}</span>
             </div>
           ))}
 
-          <p className="text-xs sm:text-sm text-[#52605B] dark:text-[#B1C7BE] pt-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#475569] pt-2 leading-relaxed">
             {active.caption}
           </p>
         </div>

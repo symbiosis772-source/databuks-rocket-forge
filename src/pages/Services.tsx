@@ -1,12 +1,14 @@
-﻿import React from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Globe, Layers, Workflow, Bot, ArrowRight, CheckCircle2 } from "lucide-react";
 import { RevealGroup } from "@/components/motion/MotionPrimitives";
-import imgWebsites from "@/assets/services/service-websites.webp";
-import imgApps from "@/assets/services/service-apps.webp";
-import imgAutomation from "@/assets/services/service-automation.webp";
-import imgAi from "@/assets/services/service-ai.webp";
+import {
+  WebsiteServiceIllustration,
+  AppServiceIllustration,
+  AutomationServiceIllustration,
+  AiServiceIllustration,
+} from "@/components/illustrations/ServiceIllustrations";
 
 export const Services: React.FC = () => {
   const services = [
@@ -15,8 +17,7 @@ export const Services: React.FC = () => {
       slug: "website-development",
       path: "/services/website-development",
       icon: Globe,
-      image: imgWebsites,
-      imageAlt: "Deep-forest studio workstation displaying responsive desktop and docked smartphone website layouts in cream and mint UI blocks",
+      renderVisual: () => <WebsiteServiceIllustration compact />,
       tagline: "Present your business clearly and give customers an easy way to enquire, book or buy.",
       description:
         "Fast, responsive business websites, B2B catalogues, and e-commerce storefronts designed for clarity across desktop and mobile devices.",
@@ -32,8 +33,7 @@ export const Services: React.FC = () => {
       slug: "app-software-development",
       path: "/services/app-software-development",
       icon: Layers,
-      image: imgApps,
-      imageAlt: "Studio display and angled tablet synchronized with custom dark-mode operational dashboard panels and navigation sidebar",
+      renderVisual: () => <AppServiceIllustration compact />,
       tagline: "Build a product for your customers or a system that helps your team work better.",
       description:
         "Custom web applications, distributor portals, operations dashboards, and startup MVPs built with clear role-based permissions.",
@@ -49,8 +49,7 @@ export const Services: React.FC = () => {
       slug: "business-automation",
       path: "/services/business-automation",
       icon: Workflow,
-      image: imgAutomation,
-      imageAlt: "Wide studio monitor and laptop displaying connected API automation workflow nodes with soft mint pathway links",
+      renderVisual: () => <AutomationServiceIllustration compact />,
       tagline: "Connect your tools and reduce repetitive steps across sales and operations.",
       description:
         "Automate lead capture, dispatch notifications, invoice delivery, and daily management reporting between your existing tools.",
@@ -66,8 +65,7 @@ export const Services: React.FC = () => {
       slug: "ai-agents",
       path: "/services/ai-agents",
       icon: Bot,
-      image: imgAi,
-      imageAlt: "Studio workstation displaying stacked knowledge source documents linked to grounded RAG retrieval output and companion code queries",
+      renderVisual: () => <AiServiceIllustration compact />,
       tagline: "Add useful AI capabilities to your business workflows, with clear boundaries and human handover.",
       description:
         "Practical knowledge assistants, document parsers, and intelligent enquiry qualification systems built with clear sourcing and human escalation.",
@@ -83,127 +81,93 @@ export const Services: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Software & Website Services — DataBuks</title>
+        <title>Software &amp; Website Services — DataBuks</title>
         <meta
           name="description"
-          content="Explore custom website development, web applications, business automation and practical AI agents built by DataBuks for businesses and founders worldwide."
+          content="Explore custom website development, web applications, business automation and practical AI agents built by DataBuks for businesses worldwide."
         />
         <link rel="canonical" href="https://databuks.org/services" />
       </Helmet>
 
-      <main className="min-h-screen bg-[#F5F2E9] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] transition-colors duration-200">
-        <section className="bg-[#FFFEFA] dark:bg-[#12221E] border-b border-[#D7DFD8] dark:border-[#2F4940] py-16 md:py-20 transition-colors duration-200">
+      <main className="min-h-screen bg-[#FAFAFC] text-[#0F172A]">
+        <section className="bg-gradient-to-b from-white to-[#EFF6FF]/45 border-b border-[#E4E4E7] py-16 md:py-20">
           <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
             <RevealGroup className="max-w-3xl space-y-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] text-xs font-bold uppercase tracking-wider">
                 Capabilities
               </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B1513] dark:text-[#F5F2E9] font-heading">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A]">
                 Software development and business automation services.
               </h1>
-              <p className="text-base sm:text-[17px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
+              <p className="text-base sm:text-[17px] text-[#475569] leading-relaxed">
                 From your first business website to custom operational software and automated workflows, we deliver practical software shaped around how your team works.
               </p>
             </RevealGroup>
           </div>
         </section>
 
-        {/* Four Large Editorial Rows with Fine Dividers & Right-Aligned Visuals */}
-        <section className="py-12 md:py-16 bg-[#F5F2E9] dark:bg-[#0B1513] transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8">
-            <div className="border-y border-[#D7DFD8] dark:border-[#2F4940] divide-y divide-[#D7DFD8] dark:divide-[#2F4940]">
-              {services.map((s, index) => {
-                const Icon = s.icon;
-                return (
-                  <article
-                    key={s.slug}
-                    className="group relative py-10 md:py-12 -mx-3 sm:-mx-5 px-3 sm:px-5 rounded-2xl transition-colors duration-200 hover:bg-[#FFFEFA] focus-within:bg-[#FFFEFA] dark:hover:bg-[#12221E] dark:focus-within:bg-[#12221E]"
-                  >
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                      <div className="lg:col-span-5 space-y-4">
-                        <div className="flex items-center gap-3">
-                          <div className="w-11 h-11 rounded-xl bg-[#F5F2E9] dark:bg-[#0B1513] text-[#146B58] dark:text-[#B3F5DA] border border-[#D7DFD8] dark:border-[#2F4940] flex items-center justify-center shrink-0">
-                            <Icon className="w-5 h-5" aria-hidden="true" />
-                          </div>
-                          <div>
-                            <span className="text-xs font-mono text-[#52605B] dark:text-[#B1C7BE]">
-                              Service 0{index + 1}
-                            </span>
-                            <h2 className="text-2xl font-bold text-[#0B1513] dark:text-[#F5F2E9] font-heading">
-                              <Link to={s.path} className="hover:text-[#146B58] dark:hover:text-[#B3F5DA] focus-ring rounded">
-                                {s.title}
-                              </Link>
-                            </h2>
-                          </div>
+        <section className="py-12 md:py-16">
+          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 space-y-6">
+            {services.map((s, index) => {
+              const Icon = s.icon;
+              return (
+                <article
+                  key={s.slug}
+                  className="card-interactive p-6 sm:p-8"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div className="lg:col-span-5 space-y-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#DBEAFE] flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
-
-                        <p className="text-sm sm:text-base font-semibold text-[#0B1513] dark:text-[#F5F2E9]">
-                          {s.tagline}
-                        </p>
-
-                        <p className="text-sm sm:text-[15px] text-[#52605B] dark:text-[#B1C7BE] leading-relaxed">
-                          {s.description}
-                        </p>
-
-                        <div className="pt-2">
-                          <Link
-                            to={s.path}
-                            className="btn-primary px-5 py-2.5 text-sm inline-flex items-center gap-2"
-                          >
-                            <span>Explore {s.title}</span>
-                            <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
-                          </Link>
+                        <div>
+                          <span className="text-xs font-mono text-[#475569]">
+                            Service 0{index + 1}
+                          </span>
+                          <h2 className="text-2xl font-bold text-[#0F172A]">
+                            <Link to={s.path} className="hover:text-[#2563EB] focus-ring rounded">
+                              {s.title}
+                            </Link>
+                          </h2>
                         </div>
                       </div>
 
-                      <div className="lg:col-span-4 bg-[#FFFEFA] dark:bg-[#12221E] group-hover:bg-[#F5F2E9] dark:group-hover:bg-[#0B1513] p-5 sm:p-6 rounded-xl border border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[#146B58] dark:text-[#B3F5DA] block mb-3">
-                          Typical Deliverables:
-                        </span>
-                        <ul className="space-y-2.5">
-                          {s.deliverables.map((item, idx) => (
-                            <li key={idx} className="flex items-start gap-2 text-xs md:text-sm text-[#0B1513] dark:text-[#F5F2E9]">
-                              <CheckCircle2 className="w-4 h-4 text-[#146B58] dark:text-[#B3F5DA] shrink-0 mt-0.5" aria-hidden="true" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <p className="text-sm sm:text-base font-semibold text-[#0F172A]">
+                        {s.tagline}
+                      </p>
 
-                      <div className="lg:col-span-3">
-                        <div className="rounded-xl overflow-hidden border border-[#D7DFD8] dark:border-[#2F4940] bg-[#0B1513]">
-                          <img
-                            src={s.image}
-                            alt={s.imageAlt}
-                            width="800"
-                            height="600"
-                            loading="lazy"
-                            className="w-full h-auto aspect-[4/3] object-cover"
-                          />
-                        </div>
+                      <p className="text-sm text-[#475569] leading-relaxed">
+                        {s.description}
+                      </p>
+
+                      <div className="pt-2">
+                        <Link to={s.path} className="btn-primary px-5 py-2.5 text-sm group">
+                          <span>Explore {s.title}</span>
+                          <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
+                        </Link>
                       </div>
                     </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
-        <section className="bg-[#FFFEFA] dark:bg-[#12221E] text-[#0B1513] dark:text-[#F5F2E9] py-14 md:py-16 border-t border-[#D7DFD8] dark:border-[#2F4940] transition-colors duration-200">
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-6 md:px-8 text-center max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#0B1513] dark:text-[#F5F2E9]">
-              Have a project in mind?
-            </h2>
-            <p className="text-[#52605B] dark:text-[#B1C7BE] text-sm md:text-base mt-2.5 leading-relaxed">
-              Tell us what you want to build or automate. We’ll discuss scope, provide a written estimate, and outline clear delivery milestones.
-            </p>
-            <div className="pt-6">
-              <Link to="/contact" className="btn-primary px-6 py-3.5 text-sm group">
-                <span>Discuss Your Project</span>
-                <ArrowRight className="w-4 h-4 btn-arrow-shift" aria-hidden="true" />
-              </Link>
-            </div>
+                    <div className="lg:col-span-4 bg-[#FAFAFC] p-5 rounded-xl border border-[#E4E4E7]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] block mb-3">
+                        Typical Deliverables
+                      </span>
+                      <ul className="space-y-2.5 text-sm text-[#0F172A]">
+                        {s.deliverables.map((d) => (
+                          <li key={d} className="flex items-start gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="lg:col-span-3">{s.renderVisual()}</div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       </main>
