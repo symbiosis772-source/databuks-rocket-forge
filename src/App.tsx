@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Paper } from "@/components/ui/paper";
 import { ThemeProvider } from "./context/ThemeContext";
 import { InquiryProvider } from "./context/InquiryContext";
+import { SmoothMotionProvider } from "./components/motion/SmoothMotionProvider";
 import ScrollToTop from "./components/ScrollToTop";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -32,12 +33,13 @@ export const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
       <InquiryProvider>
-        <InkProvider tier="lo" density="comfortable" defs>
+        <SmoothMotionProvider>
+          <InkProvider tier="lo" density="comfortable" defs>
           <TooltipProvider>
             <Toaster />
             <BrowserRouter>
               <ScrollToTop />
-              <div className="min-h-screen flex flex-col">
+              <div className="min-h-screen flex flex-col overflow-x-clip">
                 <Header />
                 <main className="flex-1">
                   <Suspense
@@ -88,7 +90,8 @@ export const App = () => (
               </div>
             </BrowserRouter>
           </TooltipProvider>
-        </InkProvider>
+          </InkProvider>
+        </SmoothMotionProvider>
       </InquiryProvider>
     </ThemeProvider>
   </QueryClientProvider>

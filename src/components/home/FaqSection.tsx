@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useRef } from "react";
 import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
+import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
 import { Lettering } from "@/components/ui/lettering";
 import { Paper } from "@/components/ui/paper";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -39,24 +40,26 @@ const HOMEPAGE_FAQS = [
 
 export const FaqSection: React.FC = () => {
   const { openInquiry } = useInquiry();
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapSectionReveal(sectionRef);
 
   return (
-    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="faq-heading">
-      <div className="mx-auto max-w-6xl grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] items-start">
-        <div className="space-y-8">
-          <header className="space-y-4">
+    <section ref={sectionRef} className="py-10 sm:py-14 px-3 sm:px-6" aria-labelledby="faq-heading">
+      <div className="mx-auto max-w-6xl grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] items-start">
+        <div data-gsap-reveal className="min-w-0 space-y-6">
+          <header className="space-y-3">
             <Lettering
               as="h2"
               id="faq-heading"
               size="lg"
               tone="grass"
-              wobble={0.35}
+              wobble={0.3}
               seed="faq-h2"
-              className="text-4xl sm:text-5xl"
+              className="text-3xl sm:text-5xl leading-[1.05]"
             >
               Questions, answered
             </Lettering>
-            <p className="text-lg text-ink-soft leading-relaxed">
+            <p className="text-base sm:text-lg text-ink-soft leading-relaxed">
               Clear answers about scope, code ownership, automation safety, and working with DataBuks.
             </p>
           </header>
@@ -93,30 +96,32 @@ export const FaqSection: React.FC = () => {
         </div>
 
         {/* Ruled Notebook FAQ Accordion Sheet */}
-        <Paper
+        <div data-gsap-reveal className="min-w-0">
+          <Paper
           stock="paper"
           rules="ruled"
-          tape="corner"
+          tape="top"
           tapeKind="masking"
           seed="faq-ruled-sheet"
-          className="pt-4 pe-5 pb-8 ps-14 text-[17px] leading-7"
+          className="min-w-0 pt-5 pe-4 ps-6 sm:pe-6 sm:ps-14 pb-8 text-[16px] sm:text-[17px] leading-7"
         >
-          <p className="font-type text-sm leading-7 text-pencil-text">
+          <p className="font-type text-xs sm:text-sm leading-7 text-pencil-text">
             Frequently asked • Studio notes
           </p>
           <Accordion type="single" collapsible defaultValue="q1" className="w-full">
             {HOMEPAGE_FAQS.map((item) => (
               <AccordionItem key={item.id} value={item.id} className="pb-0 [&>[data-slot=accordion-rule]]:hidden">
-                <AccordionTrigger className="min-h-14 items-end pt-6 pb-0 text-[17px] leading-7 font-bold text-ink text-left [&:not(:focus-visible)]:outline-transparent [&>[data-chevron]]:mt-0 [&>[data-chevron]]:mb-1.5">
+                <AccordionTrigger className="py-4 text-[15px] sm:text-[17px] leading-snug font-bold text-ink text-left [&:not(:focus-visible)]:outline-transparent">
                   {item.q}
                 </AccordionTrigger>
-                <AccordionContent className="pb-0 pt-2 text-[16px] leading-7 text-ink-soft">
+                <AccordionContent className="pb-3 pt-1 text-[15px] sm:text-[16px] leading-relaxed text-ink-soft">
                   <p>{item.a}</p>
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         </Paper>
+        </div>
       </div>
     </section>
   );

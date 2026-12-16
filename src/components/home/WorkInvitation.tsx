@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { portfolioProjects } from "@/data/portfolioData";
+import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
 import { Lettering } from "@/components/ui/lettering";
 import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid";
 import { Button } from "@/components/ui/button";
@@ -11,11 +12,13 @@ import ImageModal from "@/components/ui/ImageModal";
 export const WorkInvitation: React.FC = () => {
   const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null);
   const featured = portfolioProjects.slice(0, 3);
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapSectionReveal(sectionRef);
 
   return (
-    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="work-section-heading">
+    <section ref={sectionRef} className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="work-section-heading">
       <div className="mx-auto max-w-6xl space-y-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
+        <div data-gsap-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
           <div className="max-w-2xl space-y-3">
             <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
               Selected Client Work
@@ -46,7 +49,7 @@ export const WorkInvitation: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           {featured.map((project, idx) => (
-            <div key={project.id} className="flex flex-col items-center">
+            <div key={project.id} data-gsap-reveal className="flex flex-col items-center">
               <Polaroid
                 as="article"
                 tape="top"

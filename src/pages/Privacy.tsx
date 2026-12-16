@@ -23,7 +23,7 @@ export const Privacy: React.FC = () => {
         tapeKind="masking"
         tilt={false}
         seed="privacy-doc"
-        className="mx-auto max-w-4xl pt-8 pb-12 pe-6 sm:pe-12 ps-14 sm:ps-16 space-y-6 text-ink text-[16px] leading-7"
+        className="mx-auto max-w-4xl pt-8 pb-12 px-5 sm:pe-12 sm:ps-16 space-y-6 text-ink text-[15px] sm:text-[16px] leading-7"
       >
         <div className="space-y-2">
           <Link to="/" className="font-type text-xs uppercase text-pencil-text hover:underline inline-block">

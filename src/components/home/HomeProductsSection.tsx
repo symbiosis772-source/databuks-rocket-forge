@@ -1,7 +1,10 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
+import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
+import salesWorkflowImg from "@/assets/services/service-automation.webp";
+import voiceMicImg from "@/assets/tech-voice-mic.webp";
 import { Notebook, NotebookPage, NotebookTitle } from "@/components/ui/notebook";
 import { Lettering } from "@/components/ui/lettering";
 import { Badge } from "@/components/ui/badge";
@@ -12,12 +15,14 @@ import { Sticker } from "@/components/ui/sticker";
 
 export const HomeProductsSection: React.FC = () => {
   const { openInquiry } = useInquiry();
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapSectionReveal(sectionRef);
 
   return (
-    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="products-section-heading">
-      <div className="mx-auto max-w-6xl space-y-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 px-2">
-          <div className="max-w-2xl space-y-3">
+    <section ref={sectionRef} className="py-10 sm:py-14 px-3 sm:px-6" aria-labelledby="products-section-heading">
+      <div className="mx-auto max-w-6xl space-y-8 sm:space-y-10">
+        <div data-gsap-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-5 px-1 sm:px-2">
+          <div className="min-w-0 max-w-2xl space-y-2.5">
             <div className="flex items-center gap-2">
               <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
                 Upcoming In-House Products
@@ -31,11 +36,11 @@ export const HomeProductsSection: React.FC = () => {
               tone="tangerine"
               wobble={0.3}
               seed="home-products-h2"
-              className="text-4xl sm:text-5xl"
+              className="text-3xl sm:text-5xl leading-[1.05]"
             >
               Flagship AI tools in the lab
             </Lettering>
-            <p className="text-lg text-ink-soft leading-relaxed">
+            <p className="text-base sm:text-lg text-ink-soft leading-relaxed">
               Alongside client work, we are developing modular conversational products built around real business enquiry and voice workflows.
             </p>
           </div>
@@ -48,52 +53,61 @@ export const HomeProductsSection: React.FC = () => {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
           {siteConfig.inHouseProducts.map((prod, idx) => (
-            <Notebook
-              key={prod.id}
+            <div key={prod.id} data-gsap-reveal className="min-w-0">
+              <Notebook
               as="article"
               binding="spiral"
               side="start"
               pages={2}
               tone={idx === 0 ? "sky" : "tangerine"}
               seed={`prod-nb-${prod.id}`}
-              className="flex flex-col justify-between relative"
+              className="flex flex-col justify-between relative min-w-0 ps-10 pe-4 sm:ps-14 sm:pe-6"
             >
               <Sticker
                 name={idx === 0 ? "new" : "beta"}
-                size={60}
+                size={58}
                 rotate={idx === 0 ? -8 : 10}
                 className="hidden sm:block absolute -top-5 -end-3 z-20"
               />
 
-              <NotebookPage className="space-y-4">
+              <NotebookPage className="space-y-3.5 min-w-0">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-                  <NotebookTitle>{prod.name}</NotebookTitle>
+                  <NotebookTitle className="text-2xl sm:text-[1.75rem]">{prod.name}</NotebookTitle>
                   <Stamp
                     text="COMING SOON"
                     shape="rect"
                     ink={idx === 0 ? "ink-you" : "red"}
-                    w={156}
-                    h={54}
+                    w={136}
+                    h={46}
                     tilt={-4}
                   />
                 </div>
 
-                <p className="font-bold text-ink text-lg leading-snug">{prod.headline}</p>
-                <p className="text-ink-soft text-[16px] leading-7">{prod.description}</p>
+                <div className="rounded-sm overflow-hidden border border-pencil-mark/60 bg-desk-deep/20 aspect-[16/9]">
+                  <img
+                    src={idx === 0 ? salesWorkflowImg : voiceMicImg}
+                    alt={idx === 0 ? "Sales Agent lead qualification and CRM routing display" : "Studio condenser microphone for Customizable Voice Agent"}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
 
-                <ul className="space-y-1.5 pt-2">
+                <p className="font-bold text-ink text-base sm:text-lg leading-snug">{prod.headline}</p>
+                <p className="text-ink-soft text-[15px] sm:text-[16px] leading-relaxed">{prod.description}</p>
+
+                <ul className="space-y-1.5 pt-1">
                   {prod.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[15px] text-ink">
-                      <Icon name="check" size={16} className="mt-1.5 shrink-0 text-ink-you" />
+                    <li key={item} className="flex items-start gap-2 text-sm sm:text-[15px] text-ink">
+                      <Icon name="check" size={16} className="mt-1 shrink-0 text-ink-you" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </NotebookPage>
 
-              <div className="pt-6 mt-6 border-t border-dashed border-pencil-mark flex flex-wrap items-center gap-3">
+              <div className="pt-5 mt-5 border-t border-dashed border-pencil-mark flex flex-wrap items-center gap-3">
                 <Button
                   type="button"
                   onClick={() => openInquiry(prod.name)}
@@ -109,6 +123,7 @@ export const HomeProductsSection: React.FC = () => {
                 </Button>
               </div>
             </Notebook>
+            </div>
           ))}
         </div>
       </div>

@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
+import TechNetwork3D from "@/components/motion/TechNetwork3D";
+import { useGsapSectionReveal } from "@/components/motion/SmoothMotionProvider";
 import { Folder, FolderTabs, FolderTab, FolderContent } from "@/components/ui/folder";
 import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card";
 import { Badge } from "@/components/ui/badge";
@@ -23,8 +25,8 @@ const WORKFLOWS = [
   },
   {
     id: "agent",
-    tab: "AI Enquiry Triage",
-    title: "Enquiry Classification & Routing",
+    tab: "Enquiry Triage",
+    title: "AI Enquiry Triage & Routing",
     subtitle: "Capture customer intent, extract structured details from messages, and prepare ready-to-reply CRM tickets for staff review.",
     badge: "AI Agent",
     steps: [
@@ -35,7 +37,7 @@ const WORKFLOWS = [
   },
   {
     id: "automation",
-    tab: "CRM Automation",
+    tab: "CRM Sync",
     title: "Form-to-Workspace Sync",
     subtitle: "Validate enquiries, log records cleanly into Google Sheets or HubSpot, trigger alerts, and keep tracking completely transparent.",
     badge: "Automation",
@@ -48,10 +50,13 @@ const WORKFLOWS = [
 ];
 
 export const HomeAiSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  useGsapSectionReveal(sectionRef);
+
   return (
-    <section className="py-12 sm:py-16 px-3 sm:px-6" aria-labelledby="ai-showcase-heading">
-      <div className="mx-auto max-w-6xl grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-10 items-start">
-        <div className="space-y-5 lg:pt-6">
+    <section ref={sectionRef} className="py-10 sm:py-14 px-3 sm:px-6" aria-labelledby="ai-showcase-heading">
+      <div className="mx-auto max-w-6xl grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-8 lg:gap-10 items-start">
+        <div data-gsap-reveal className="min-w-0 space-y-4 sm:space-y-5 lg:pt-4">
           <p className="font-type text-xs sm:text-sm uppercase tracking-wider text-ink-soft">
             AI Solutions Architecture
           </p>
@@ -59,21 +64,32 @@ export const HomeAiSection: React.FC = () => {
             as="h2"
             id="ai-showcase-heading"
             size="lg"
-            tone="grape"
+            tone="teal"
             wobble={0.3}
             seed="home-ai-h2"
-            className="text-4xl sm:text-5xl"
+            className="text-3xl sm:text-5xl leading-[1.04]"
           >
             Your business knowledge, connected to useful AI.
           </Lettering>
-          <p className="text-lg text-ink-soft leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-soft leading-relaxed">
             Custom knowledge assistants, AI agents, and connected automations grounded on{" "}
             <Annotate type="highlight" color="yellow" seed="ai-sec-hi">
               your approved documents
             </Annotate>{" "}
             — never vague guesses.
           </p>
-          <div className="pt-2 flex flex-wrap gap-3">
+
+          <div className="rounded-sm overflow-hidden border border-pencil-mark bg-graph p-3 max-w-md shadow-hair">
+            <div className="flex items-center justify-between text-[11px] font-type text-pencil-text pb-1">
+              <span>THREE.JS RAG CONSTELLATION</span>
+              <span className="text-ink-you font-bold">INTERACTIVE</span>
+            </div>
+            <div className="h-40 sm:h-44 w-full">
+              <TechNetwork3D variant="ai" />
+            </div>
+          </div>
+
+          <div className="pt-1 flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link to="/ai-solutions">
                 <span>Explore AI Catalogue</span>
@@ -89,48 +105,50 @@ export const HomeAiSection: React.FC = () => {
         </div>
 
         {/* Manila File Folder Showcase */}
-        <Folder stock="kraft" defaultValue="rag" className="max-w-none">
-          <FolderTabs aria-label="AI workflow examples">
+        <div data-gsap-reveal className="min-w-0 w-full">
+          <Folder stock="kraft" defaultValue="rag" className="max-w-none w-full">
+            <FolderTabs aria-label="AI workflow examples">
+              {WORKFLOWS.map((wf) => (
+                <FolderTab key={wf.id} value={wf.id}>
+                  {wf.tab}
+                </FolderTab>
+              ))}
+            </FolderTabs>
+
             {WORKFLOWS.map((wf) => (
-              <FolderTab key={wf.id} value={wf.id}>
-                {wf.tab}
-              </FolderTab>
-            ))}
-          </FolderTabs>
-
-          {WORKFLOWS.map((wf) => (
-            <FolderContent key={wf.id} value={wf.id} seed={`folder-${wf.id}`} className="space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="font-script text-3xl font-bold text-ink">{wf.title}</h3>
-                  <p className="text-[15px] text-ink-soft mt-1 leading-relaxed">{wf.subtitle}</p>
+              <FolderContent key={wf.id} value={wf.id} seed={`folder-${wf.id}`} className="space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-script text-2xl sm:text-3xl font-bold text-ink">{wf.title}</h3>
+                    <p className="text-sm sm:text-[15px] text-ink-soft mt-1 leading-relaxed">{wf.subtitle}</p>
+                  </div>
+                  <Badge tone="teal" className="shrink-0">{wf.badge}</Badge>
                 </div>
-                <Badge tone="teal">{wf.badge}</Badge>
-              </div>
 
-              <div className="grid sm:grid-cols-3 gap-4 pt-1">
-                {wf.steps.map((step) => (
-                  <IndexCard
-                    key={step.n}
-                    tilt={false}
-                    seed={`wf-${wf.id}-${step.n}`}
-                    className="min-h-0 max-w-none px-4 pb-5"
-                  >
-                    <IndexCardHeader className="h-10">
-                      <IndexCardTitle className="text-lg text-ink-you font-type">
-                        Step {step.n}
-                      </IndexCardTitle>
-                    </IndexCardHeader>
-                    <IndexCardContent className="leading-snug space-y-1">
-                      <p className="font-bold text-ink text-sm">{step.title}</p>
-                      <p className="text-xs text-ink-soft">{step.detail}</p>
-                    </IndexCardContent>
-                  </IndexCard>
-                ))}
-              </div>
-            </FolderContent>
-          ))}
-        </Folder>
+                <div className="grid sm:grid-cols-3 gap-3.5 pt-1">
+                  {wf.steps.map((step) => (
+                    <IndexCard
+                      key={step.n}
+                      tilt={false}
+                      seed={`wf-${wf.id}-${step.n}`}
+                      className="min-h-0 max-w-none px-4 pb-5"
+                    >
+                      <IndexCardHeader className="h-9">
+                        <IndexCardTitle className="text-base sm:text-lg text-ink-you font-type">
+                          Step {step.n}
+                        </IndexCardTitle>
+                      </IndexCardHeader>
+                      <IndexCardContent className="leading-snug space-y-1">
+                        <p className="font-bold text-ink text-sm">{step.title}</p>
+                        <p className="text-xs text-ink-soft">{step.detail}</p>
+                      </IndexCardContent>
+                    </IndexCard>
+                  ))}
+                </div>
+              </FolderContent>
+            ))}
+          </Folder>
+        </div>
       </div>
     </section>
   );

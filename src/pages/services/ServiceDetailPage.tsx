@@ -154,7 +154,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ forcedSlug
           </div>
 
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] gap-8 items-start">
-            <Paper stock="paper" rules="ruled" tape="top" seed={`svc-del-${data.slug}`} className="p-6 sm:p-8 ps-14 space-y-4">
+            <Paper stock="paper" rules="ruled" tape="top" seed={`svc-del-${data.slug}`} className="p-5 sm:p-8 sm:ps-14 space-y-4">
               <p className="font-type text-xs uppercase text-pencil-text">Deliverables &amp; Process</p>
               <h2 className="font-script text-3xl font-bold text-ink">Typical deliverables included</h2>
               <ul className="grid sm:grid-cols-2 gap-3 pt-1">
@@ -224,7 +224,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ forcedSlug
       {/* 5. Service FAQs */}
       <section className="px-3 sm:px-6 py-8">
         <div className="mx-auto max-w-4xl">
-          <Paper stock="paper" rules="ruled" tape="corner" seed={`svc-faq-${data.slug}`} className="p-6 sm:p-8 ps-14">
+          <Paper stock="paper" rules="ruled" tape="top" seed={`svc-faq-${data.slug}`} className="p-5 sm:p-8 sm:ps-14">
             <h2 className="font-script text-3xl font-bold text-ink mb-4">
               {data.name} FAQs
             </h2>

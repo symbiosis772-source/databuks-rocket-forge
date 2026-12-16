@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { siteConfig } from "@/config/siteConfig";
 import { useInquiry } from "@/context/InquiryContext";
+import studioDetailImg from "@/assets/studio-detail.webp";
+import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid";
 import { Paper } from "@/components/ui/paper";
 import { Lettering } from "@/components/ui/lettering";
 import { Notebook, NotebookPage, NotebookTitle } from "@/components/ui/notebook";
@@ -10,7 +12,6 @@ import { StickyNote, StickyNoteContent, StickyNoteTitle } from "@/components/ui/
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Mascot } from "@/components/ui/mascot";
 import { Receipt, ReceiptHeader, ReceiptLine, ReceiptLines, ReceiptTotal } from "@/components/ui/receipt";
 import FinalCtaSection from "@/components/home/FinalCtaSection";
 
@@ -68,7 +69,12 @@ export const About: React.FC = () => {
             </div>
 
             <div className="flex justify-center">
-              <Mascot pose="write" size={168} />
+              <Polaroid tape="top" tilt={1.0} seed="about-studio-pol" className="w-full max-w-xs">
+                <PolaroidImage className="aspect-[4/3]">
+                  <img src={studioDetailImg} alt="DataBuks studio desk and software engineering tools" />
+                </PolaroidImage>
+                <PolaroidCaption className="text-sm">Nagpur studio • Working worldwide</PolaroidCaption>
+              </Polaroid>
             </div>
           </div>
         </Paper>

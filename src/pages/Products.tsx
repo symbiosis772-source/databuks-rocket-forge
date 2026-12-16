@@ -69,13 +69,13 @@ export const Products: React.FC = () => {
                 <div className="grid lg:grid-cols-2 gap-8 items-center">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h2 className="font-script text-4xl font-bold text-ink">{prod.name}</h2>
+                      <h2 className="font-script text-3xl sm:text-4xl font-bold text-ink">{prod.name}</h2>
                       <Stamp
                         text="COMING SOON"
                         shape="rect"
                         ink={idx === 0 ? "ink-you" : "red"}
-                        w={156}
-                        h={54}
+                        w={136}
+                        h={46}
                         tilt={-4}
                       />
                     </div>
