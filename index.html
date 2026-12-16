@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon.ico" />
+
+  <!-- Pre-paint Theme Initialization: Eliminates any flash of unstyled content -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('databuks-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = 'dark';
+        } else {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Google Fonts: Space Grotesk (Display), Instrument Sans (Body & Controls), Instrument Serif (Hero Accent), Noto Sans Devanagari (Fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <title>DataBuks — Technology That Works For Your Business</title>
+  <meta name="description"
+    content="DataBuks builds websites, custom applications and connected workflows for businesses and founders worldwide—helping you serve customers and simplify everyday operations. Based in Nagpur, India. Working worldwide.">
+  <meta name="keywords"
+    content="website development Nagpur, custom software development India, business automation, AI agents India, web apps, MVP development">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DataBuks — Software Development & Automation Studio" />
+  <meta property="og:description"
+    content="We help businesses and founders worldwide build useful websites, custom applications and AI-powered workflows." />
+  <meta property="og:url" content="https://databuks.org/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DataBuks — Software Development & Automation Studio" />
+  <meta name="twitter:description"
+    content="We help businesses and founders worldwide build useful websites, custom applications and AI-powered workflows." />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "DataBuks",
+      "legalName": "DataBuks Technology Services",
+      "url": "https://databuks.org/",
+      "logo": "https://databuks.org/assets/brand/databuks-logo.png",
+      "description": "Custom websites, web applications, business automation, and AI workflows for businesses and founders worldwide.",
+      "telephone": "+91 8788606608",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nagpur",
+        "addressRegion": "Maharashtra",
+        "addressCountry": "IN"
+      },
+      "priceRange": "$$"
+    }
+    </script>
+</head>
+
+<body
+  class="bg-[#F5F2E9] dark:bg-[#0B1513] text-[#0B1513] dark:text-[#F5F2E9] antialiased selection:bg-[#146B58]/15 dark:selection:bg-[#B3F5DA]/25 selection:text-[#0B1513] dark:selection:text-[#F5F2E9]">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
